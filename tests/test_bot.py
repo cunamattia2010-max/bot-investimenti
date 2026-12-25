@@ -30,10 +30,10 @@ class TestBot(unittest.TestCase):
     def test_saldo_minimo_e_stop(self):
         s = nuovo()
         self.giro(s, 10)
-        self.assertEqual(len(s["posizioni"]), 3)
+        self.assertEqual(len(s["posizioni"]), CFG["max_posizioni"])
         self.assertGreaterEqual(s["saldo"], 15)
         self.giro(s, 9)
-        self.assertEqual(sum(o["tipo"] == "vendita" for o in s["operazioni"]), 3)
+        self.assertEqual(sum(o["tipo"] == "vendita" for o in s["operazioni"]), CFG["max_posizioni"])
         self.assertGreaterEqual(s["saldo"], 15)
 
     def test_caso_casuale_non_scende_sotto_il_minimo(self):
@@ -58,7 +58,7 @@ class TestBot(unittest.TestCase):
         with mock.patch.object(bot, "scarica", finto), mock.patch.dict("os.environ", {"TELEGRAM_TOKEN": "x:y"}, clear=True):
             bot.invia_messaggi(s)
             self.assertEqual(bot.trova_chat(s, "x:y"), "123456789")
-        self.assertEqual(len(inviati), 4)
+        self.assertEqual(len(inviati), CFG["max_posizioni"] + 1)
         self.assertNotIn("123456789", json.dumps(s))
 
     def test_lettura_mercato_e_candele(self):
