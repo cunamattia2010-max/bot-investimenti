@@ -1,19 +1,29 @@
 {
  "capitale": 50,
- "saldo": 23.262303998959638,
+ "saldo": 18.262303998959638,
  "posizioni": {
   "USELESSEUR": {
    "moneta": "USELESS",
-   "quantita": 214.01619658229976,
-   "costo": 25.0,
-   "prezzo_acquisto": 0.11587908016327718,
-   "prezzo_attuale": 0.11778,
+   "quantita": 256.1643950867185,
+   "costo": 30.0,
+   "prezzo_acquisto": 0.11617539584267925,
+   "prezzo_attuale": 0.11737,
    "massimo": 0.11778,
    "aperta": 1798224587.092277,
-   "commissione_acquisto": 0.2
+   "commissione_acquisto": 0.24000000000000002
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-25T20:10:58+00:00",
+   "tipo": "acquisto",
+   "moneta": "USELESS",
+   "euro": 5.0,
+   "prezzo": 0.11768,
+   "motivo": "mossa obbligatoria: è la più forte che posso comprare adesso.",
+   "commissione": 0.04,
+   "dettaglio": "Commissione: 0,04 € (0,80%), inclusa nell'importo"
+  },
   {
    "quando": "2026-12-25T20:01:09+00:00",
    "tipo": "acquisto",
@@ -385,12 +395,16 @@
   [
    "2026-12-25T20:01:09+00:00",
    48.47
+  ],
+  [
+   "2026-12-25T20:10:58+00:00",
+   48.33
   ]
  ],
  "analizzate": 39,
- "valore_totale": 48.47,
+ "valore_totale": 48.33,
  "saldo_minimo": 15,
- "ultimo_controllo": "2026-12-25T20:01:09+00:00",
+ "ultimo_controllo": "2026-12-25T20:10:58+00:00",
  "chat": "nXqhNtbbzH1lUg==",
- "commissioni_totali": 1.1254188561863154
+ "commissioni_totali": 1.1654188561863155
 }
