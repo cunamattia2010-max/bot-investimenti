@@ -1,8 +1,74 @@
 {
  "capitale": 50,
- "saldo": 50,
- "posizioni": {},
- "operazioni": [],
+ "saldo": 15.0,
+ "posizioni": {
+  "MONEUR": {
+   "moneta": "MON",
+   "quantita": 1050.8792497069169,
+   "costo": 9.0,
+   "prezzo_acquisto": 0.00853,
+   "prezzo_attuale": 0.00851,
+   "massimo": 0.00853
+  },
+  "PEPEEUR": {
+   "moneta": "PEPE",
+   "quantita": 2403861.6251005633,
+   "costo": 9.0,
+   "prezzo_acquisto": 3.729e-06,
+   "prezzo_attuale": 3.726e-06,
+   "massimo": 3.729e-06
+  },
+  "TRUMPEUR": {
+   "moneta": "TRUMP",
+   "quantita": 12.259299781181621,
+   "costo": 9.0,
+   "prezzo_acquisto": 0.7312,
+   "prezzo_attuale": 0.7304,
+   "massimo": 0.7312
+  },
+  "TONEUR": {
+   "moneta": "TON",
+   "quantita": 11.402404121350887,
+   "costo": 8.0,
+   "prezzo_acquisto": 0.6988,
+   "prezzo_attuale": 0.698,
+   "massimo": 0.6988
+  }
+ },
+ "operazioni": [
+  {
+   "quando": "2026-12-25T12:46:02+00:00",
+   "tipo": "acquisto",
+   "moneta": "TON",
+   "euro": 8.0,
+   "prezzo": 0.6988,
+   "motivo": "è in salita (+1.8% in 24 ore, +1.5% in 6 ore) e gli scambi sono 2.3 volte la media."
+  },
+  {
+   "quando": "2026-12-25T12:46:02+00:00",
+   "tipo": "acquisto",
+   "moneta": "TRUMP",
+   "euro": 9.0,
+   "prezzo": 0.7312,
+   "motivo": "è in salita (+2.2% in 24 ore, +0.4% in 6 ore) e gli scambi sono 3.9 volte la media."
+  },
+  {
+   "quando": "2026-12-25T12:46:02+00:00",
+   "tipo": "acquisto",
+   "moneta": "PEPE",
+   "euro": 9.0,
+   "prezzo": 3.729e-06,
+   "motivo": "è in salita (+2.1% in 24 ore, +2.8% in 6 ore) e gli scambi sono 2.0 volte la media."
+  },
+  {
+   "quando": "2026-12-25T12:46:02+00:00",
+   "tipo": "acquisto",
+   "moneta": "MON",
+   "euro": 9.0,
+   "prezzo": 0.00853,
+   "motivo": "è in salita (+6.7% in 24 ore, +5.4% in 6 ore) e gli scambi sono 1.0 volte la media."
+  }
+ ],
  "pause": {},
  "da_inviare": [],
  "storico": [
@@ -13,11 +79,15 @@
   [
    "2026-12-25T12:42:43+00:00",
    50
+  ],
+  [
+   "2026-12-25T12:46:02+00:00",
+   49.81
   ]
  ],
- "analizzate": 31,
- "valore_totale": 50,
+ "analizzate": 48,
+ "valore_totale": 49.81,
  "saldo_minimo": 15,
- "ultimo_controllo": "2026-12-25T12:42:43+00:00",
+ "ultimo_controllo": "2026-12-25T12:46:02+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
