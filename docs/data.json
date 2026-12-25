@@ -1,19 +1,39 @@
 {
  "capitale": 50,
- "saldo": 24.28065648511602,
+ "saldo": 15.280656485116019,
  "posizioni": {
   "XXMRZEUR": {
    "moneta": "XMR",
    "quantita": 0.062126504401330516,
    "costo": 24.0,
    "prezzo_acquisto": 383.2180842849758,
-   "prezzo_attuale": 384.99,
+   "prezzo_attuale": 384.92,
    "massimo": 388.02,
    "aperta": 1798234842.1970325,
    "commissione_acquisto": 0.19200000000000003
+  },
+  "ICPEUR": {
+   "moneta": "ICP",
+   "quantita": 6.516788321167883,
+   "costo": 9.0,
+   "prezzo_acquisto": 1.37,
+   "prezzo_attuale": 1.369,
+   "massimo": 1.37,
+   "aperta": 1798239040.5089734,
+   "commissione_acquisto": 0.07200000000000001
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-25T22:50:40+00:00",
+   "tipo": "acquisto",
+   "moneta": "ICP",
+   "euro": 9.0,
+   "prezzo": 1.37,
+   "motivo": "è in salita (+1.3% in 24 ore, +1.4% in 6 ore) e gli scambi sono 1.5 volte la media.",
+   "commissione": 0.072,
+   "dettaglio": "Commissione: 0,07 € (0,80%), inclusa nell'importo"
+  },
   {
    "quando": "2026-12-25T22:40:41+00:00",
    "tipo": "vendita",
@@ -620,12 +640,16 @@
   [
    "2026-12-25T22:40:41+00:00",
    48.2
+  ],
+  [
+   "2026-12-25T22:50:40+00:00",
+   48.12
   ]
  ],
  "analizzate": 40,
- "valore_totale": 48.2,
+ "valore_totale": 48.12,
  "saldo_minimo": 15,
- "ultimo_controllo": "2026-12-25T22:40:41+00:00",
+ "ultimo_controllo": "2026-12-25T22:50:40+00:00",
  "chat": "nXqhNtbbzH1lUg==",
- "commissioni_totali": 2.129631376235964
+ "commissioni_totali": 2.201631376235964
 }
