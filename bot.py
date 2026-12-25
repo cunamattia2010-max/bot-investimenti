@@ -1,9 +1,10 @@
-"""Simulatore di investimento: prezzi veri di Kraken, soldi finti. Nessun ordine reale."""
+"""Simulatore di investimento: prezzi veri di Revolut X, soldi finti. Nessun ordine reale."""
 import base64
 import hashlib
 import json
 import os
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -11,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "docs" / "data.json"
-API = "https://api.kraken.com/0/public/"
+API = "https://revx.revolut.com/api/1.0/public/"
 # valute e stablecoin: non hanno senso per cercare crescita
 ESCLUSE = {"USDT", "USDC", "DAI", "EURT", "EURC", "PYUSD", "TUSD", "USDG", "RLUSD", "USDS", "USDE",
            "FDUSD", "EURQ", "USDQ", "USDR", "EURR", "EUROP", "GBP", "USD", "CHF", "CAD", "AUD",
@@ -24,32 +25,34 @@ def scarica(url, dati=None):
         return json.load(risposta)
 
 
-def kraken(metodo, **parametri):
-    risposta = scarica(API + metodo + "?" + urllib.parse.urlencode(parametri))
-    if risposta.get("error"):
-        raise RuntimeError(f"Kraken: {risposta['error']}")
-    return risposta["result"]
+def revolut(percorso, **parametri):
+    """Dati pubblici di Revolut X: non serve un conto. Al massimo una richiesta al secondo."""
+    url = API + percorso + "?" + urllib.parse.urlencode(dict(parametri, region="EEA"))
+    for tentativo in range(3):
+        time.sleep(1.1)
+        try:
+            return scarica(url)["data"]
+        except urllib.error.HTTPError as errore:
+            if errore.code != 429 or tentativo == 2:
+                raise
+            time.sleep(5)
 
 
 def mercato():
-    """Tutte le coppie in euro, con prezzo di acquisto, di vendita e volume."""
-    coppie = kraken("AssetPairs")
-    prezzi = kraken("Ticker")
+    """Tutte le coppie in euro di Revolut X, con prezzo di acquisto, di vendita e volume."""
     risultato = {}
-    for chiave, info in coppie.items():
-        nome = info.get("wsname", "")
-        if not nome.endswith("/EUR") or info.get("status", "online") != "online" or chiave not in prezzi:
+    for t in revolut("tickers"):
+        nome = t.get("symbol", "").replace("/", "-")
+        if not nome.endswith("-EUR"):
             continue
-        moneta = nome.split("/")[0]
-        if moneta in ESCLUSE:
+        moneta = nome.split("-")[0]
+        compra, vendi_a = float(t.get("ask") or 0), float(t.get("bid") or 0)
+        if moneta in ESCLUSE or compra <= 0 or vendi_a <= 0:
             continue
-        t = prezzi[chiave]
-        risultato[chiave] = {
-            "moneta": "BTC" if moneta == "XBT" else moneta,
-            "compra": float(t["a"][0]),
-            "vendi": float(t["b"][0]),
-            "volume_euro": float(t["v"][1]) * float(t["p"][1]),
-        }
+        volume = float(t.get("quote_volume_24h") or 0) or float(t.get("volume_24h") or 0) * vendi_a
+        risultato[nome] = {"moneta": moneta, "compra": compra, "vendi": vendi_a, "volume_euro": volume}
+    if not risultato:
+        raise RuntimeError("Revolut X non ha restituito coppie in euro.")
     return risultato
 
 
@@ -71,12 +74,14 @@ def rsi(chiusure, periodo=14):
 def analizza(coppia, minuti=15):
     """Indicatori calcolati sulle candele già chiuse."""
     ora = 60 // minuti  # candele in un'ora
-    risultato = kraken("OHLC", pair=coppia, interval=minuti)
-    candele = next(v for k, v in risultato.items() if k != "last")[:-1]
+    adesso_ms = int(time.time() * 1000)
+    candele = revolut("candles/" + coppia, interval=minuti, since=adesso_ms - 4 * 86400 * 1000, until=adesso_ms)
+    candele = sorted((c for c in candele if int(c["start"]) + minuti * 60000 <= adesso_ms),
+                     key=lambda c: int(c["start"]))
     if len(candele) < 72 * ora:
         return None
-    chiusure = [float(c[4]) for c in candele]
-    volumi = [float(c[6]) for c in candele]
+    chiusure = [float(c["close"]) for c in candele]
+    volumi = [float(c["volume"]) for c in candele]
     media_volume = sum(volumi[-72 * ora:]) / (72 * ora)
     return {
         "prezzo": chiusure[-1],
@@ -91,16 +96,20 @@ def analizza(coppia, minuti=15):
 
 def punteggio(a):
     """None = non comprare. Più alto = occasione migliore."""
-    in_salita = a["prezzo"] > a["veloce"] > a["lenta"]
-    if not in_salita or not 45 <= a["rsi"] <= 78:
+    in_salita = a["prezzo"] > a["lenta"] and a["veloce"] > a["lenta"]
+    if not in_salita or not 40 <= a["rsi"] <= 78:
         return None
-    if not 0.5 <= a["crescita_24h"] <= 20 or a["crescita_6h"] <= 0 or a["spinta_volume"] < 0.7:
+    if not -1 <= a["crescita_24h"] <= 25 or a["crescita_6h"] <= 0 or a["spinta_volume"] < 0.4:
         return None
     return a["crescita_6h"] + a["crescita_24h"] / 3 + min(a["spinta_volume"], 4)
 
 
 def euro(x):
     return f"{x:.2f}".replace(".", ",") + " €"
+
+
+def comm(x):
+    return f"{x:.3f}".replace(".", ",") + " €"
 
 
 def perc(x):
@@ -112,8 +121,8 @@ def dettaglio_vendita(spesa, comm_acquisto, comm_vendita, esito):
     totale = comm_acquisto + comm_vendita
     lordo = esito + totale
     return (f"Movimento del prezzo: {euro(lordo)} ({perc(lordo / spesa * 100)})\n"
-            f"Commissioni: {euro(totale)} ({perc(-totale / spesa * 100)}), di cui "
-            f"{euro(comm_acquisto)} all'acquisto e {euro(comm_vendita)} alla vendita\n"
+            f"Commissioni: {comm(totale)} ({perc(-totale / spesa * 100)}), di cui "
+            f"{comm(comm_acquisto)} all'acquisto e {comm(comm_vendita)} alla vendita\n"
             f"Risultato finale: {euro(esito)} ({perc(esito / spesa * 100)})")
 
 
@@ -194,52 +203,12 @@ def compra(stato, cfg, coppia, m, spesa, motivo, adesso, ora):
                                       "massimo": m["compra"], "aperta": ora,
                                       "commissione_acquisto": commissione}
     registra(stato, "acquisto", m["moneta"], spesa, m["compra"], motivo, adesso, commissione,
-             f"Commissione: {euro(commissione)} ({perc(cfg['commissione_percento'])[1:]}), inclusa nell'importo")
+             f"Commissione: {comm(commissione)} ({perc(cfg['commissione_percento'])[1:]}), inclusa nell'importo")
 
 
 def liquide_in_ordine(cfg, monete):
     return sorted((c for c, m in monete.items() if m["volume_euro"] >= cfg["volume_minimo_24h_euro"]),
                   key=lambda c: monete[c]["volume_euro"], reverse=True)[:cfg["monete_da_analizzare"]]
-
-
-def forza(a):
-    """Quanto è forte una moneta adesso (può essere negativo)."""
-    return (a["crescita_6h"] + a["crescita_24h"] / 3 + min(a["spinta_volume"], 4) / 2
-            + (a["veloce"] / a["lenta"] - 1) * 200)
-
-
-def azione_forzata(stato, cfg, monete, adesso, ora):
-    """Regola scelta dalla proprietaria: a ogni controllo almeno un movimento."""
-    voti = {}
-    for coppia in set(liquide_in_ordine(cfg, monete)) | (set(stato["posizioni"]) & set(monete)):
-        try:
-            a = analizza(coppia, cfg["minuti_candela"])
-        except Exception as errore:
-            print(f"Analisi saltata per {coppia}: {errore}")
-            continue
-        time.sleep(1)
-        if a:
-            voti[coppia] = forza(a)
-    spesa = int(min(cfg["importo_azione_forzata"], stato["saldo"] - cfg["saldo_minimo"]) * 100) / 100
-    posto = len(stato["posizioni"]) < cfg["max_posizioni"]
-    comprabili = [c for c in liquide_in_ordine(cfg, monete)
-                  if c in voti and (c in stato["posizioni"] or (posto and stato["pause"].get(c, 0) <= ora))
-                  and (monete[c]["compra"] - monete[c]["vendi"]) / monete[c]["compra"] <= 0.01]
-    migliore = max(comprabili, key=voti.get, default=None) if spesa >= cfg["acquisto_minimo"] else None
-    tenute = [c for c in stato["posizioni"] if c in monete]
-    if not tenute and not migliore and spesa >= cfg["acquisto_minimo"]:
-        # non ho niente e sono tutte in pausa: per non stare fermo ignoro la pausa
-        migliore = max((c for c in voti if c in monete), key=voti.get, default=None)
-    if migliore and (voti[migliore] > 0 or not tenute):
-        compra(stato, cfg, migliore, monete[migliore], spesa,
-               "mossa obbligatoria: è la più forte che posso comprare adesso.", adesso, ora)
-    elif tenute:
-        peggiore = min(tenute, key=lambda c: voti.get(c, 0))
-        prezzo = monete[peggiore]["vendi"]
-        frazione = 0.5 if stato["posizioni"][peggiore]["quantita"] * prezzo >= 8 else 1
-        quanto = "metà" if frazione < 1 else "tutto"
-        vendi(stato, cfg, peggiore, prezzo, frazione,
-              f"mossa obbligatoria: è la più debole che ho, ne vendo {quanto}.", adesso, ora)
 
 
 def disponibile(stato, cfg):
@@ -265,7 +234,6 @@ def acquisti(stato, cfg, monete, adesso, ora):
         except Exception as errore:
             print(f"Analisi saltata per {coppia}: {errore}")
             continue
-        time.sleep(1)  # rispetta i limiti di Kraken
         voto = punteggio(a) if a else None
         if voto is not None:
             candidate.append((voto, coppia, a))
@@ -339,11 +307,8 @@ def ciclo(stato, cfg):
     ora = time.time()
     adesso = datetime.now(timezone.utc).isoformat(timespec="seconds")
     monete = mercato()
-    ultima = stato["operazioni"][0] if stato["operazioni"] else None
     vendite(stato, cfg, monete, adesso, ora)
     acquisti(stato, cfg, monete, adesso, ora)
-    if cfg.get("almeno_una_azione") and (stato["operazioni"][0] if stato["operazioni"] else None) is ultima:
-        azione_forzata(stato, cfg, monete, adesso, ora)
     stato["valore_totale"] = round(stato["saldo"] + sum(
         p["quantita"] * p["prezzo_attuale"] for p in stato["posizioni"].values()), 2)
     stato["saldo_minimo"] = cfg["saldo_minimo"]

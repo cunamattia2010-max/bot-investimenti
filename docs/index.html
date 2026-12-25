@@ -36,9 +36,10 @@ function disegna(punti) {
   const box = el("div", "", "box");
   box.innerHTML = `<svg viewBox="0 0 300 100" preserveAspectRatio="none"><polyline fill="none" stroke="currentColor" stroke-width="2" points="${pts}"/></svg>`;
 }
+const euroComm = x => x.toLocaleString("it-IT", {style: "currency", currency: "EUR", maximumFractionDigits: 3});
 const conSegno = x => (x > 0.004 ? "+" : "") + euro(Math.abs(x) < 0.005 ? 0 : x);
 // risultato netto, poi tra parentesi il movimento dei prezzi meno le commissioni
-const conCommissioni = (netto, comm) => `${conSegno(netto)} (${conSegno(netto + comm)} − ${euro(comm)} di commissioni)`;
+const conCommissioni = (netto, comm) => `${conSegno(netto)} (${conSegno(netto + comm)} − ${euroComm(comm)} di commissioni)`;
 // quanto è cambiato il valore totale rispetto al controllo prima dell'ultima operazione
 function dallUltima(s) {
   const op = s.operazioni[0];
@@ -66,7 +67,7 @@ async function carica() {
     el("div", `In totale da ${euro(s.capitale)}: ${conCommissioni(diff, s.commissioni_totali || 0)}`, diff >= 0 ? "su" : "giu", top);
     el("div", `Saldo libero: ${euro(s.saldo)} (minimo protetto ${euro(s.saldo_minimo)})`, "", top);
     el("small", `Ultimo controllo: ${data(s.ultimo_controllo)} · ${s.analizzate} monete analizzate`, "", top);
-    el("div", `Commissioni pagate in totale: ${euro(s.commissioni_totali || 0)}`, "", top);
+    el("div", `Commissioni pagate in totale: ${euroComm(s.commissioni_totali || 0)}`, "", top);
     disegna(s.storico);
     dallUltima(s);
     el("h2", "Cosa possiedo");
@@ -88,7 +89,7 @@ async function carica() {
       if (o.dettaglio) el("div", o.dettaglio, "", b).style.whiteSpace = "pre-line";
       el("small", data(o.quando), "", b);
     }
-    el("p", "Soldi virtuali, prezzi veri di Kraken. Non è un consiglio di investimento.");
+    el("p", "Soldi virtuali, prezzi veri di Revolut X. Non è un consiglio di investimento.");
   } catch (e) {
     app.textContent = "Dati non ancora disponibili: riprova tra qualche minuto.";
   }

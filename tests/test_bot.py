@@ -8,7 +8,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import bot  # noqa: E402
 
-CFG = dict(json.loads((bot.ROOT / "config.json").read_text()), almeno_una_azione=False)
+CFG = json.loads((bot.ROOT / "config.json").read_text())
 SALITA = {"prezzo": 110, "veloce": 108, "lenta": 100, "rsi": 60, "crescita_24h": 5, "crescita_6h": 2, "spinta_volume": 2}
 
 
@@ -56,9 +56,9 @@ class TestBot(unittest.TestCase):
         vendita = next(o for o in s["operazioni"] if o["tipo"] == "vendita")
         acquisto = next(o for o in s["operazioni"] if o["tipo"] == "acquisto" and o["moneta"] == vendita["moneta"])
         # incasso = quantita * 9, commissione di vendita 0,8%
-        lordo = acquisto["euro"] * 0.992 / 10 * 9
-        self.assertAlmostEqual(vendita["commissione"], lordo * 0.008, places=3)
-        self.assertAlmostEqual(vendita["euro"], lordo * 0.992, places=1)
+        lordo = acquisto["euro"] * 0.9991 / 10 * 9
+        self.assertAlmostEqual(vendita["commissione"], lordo * 0.0009, places=3)
+        self.assertAlmostEqual(vendita["euro"], lordo * 0.9991, places=1)
 
     def test_guadagno_e_moneta_ferma(self):
         s = nuovo()
@@ -71,20 +71,6 @@ class TestBot(unittest.TestCase):
             p["aperta"] -= 4 * 3600
         self.giro(s, 10)
         self.assertEqual(sum("ferma" in o["motivo"] for o in s["operazioni"]), CFG["max_posizioni"])
-
-    def test_almeno_una_azione_a_ogni_controllo(self):
-        random.seed(2)
-        s, prezzo = nuovo(), 10.0
-        with mock.patch.dict(CFG, {"almeno_una_azione": True}):
-            for i in range(1500):
-                prezzo *= random.uniform(0.98, 1.02)
-                if not s["posizioni"] and s["saldo"] < 20:
-                    break  # soldi finiti: non si può più comprare
-                prima = s["commissioni_totali"]
-                debole = dict(SALITA, rsi=40, crescita_6h=random.uniform(-3, 3))
-                self.giro(s, prezzo, debole)
-                self.assertGreater(s["commissioni_totali"], prima, f"nessuna azione al giro {i}")
-                self.assertGreaterEqual(s["saldo"], 15 - 1e-9)
 
     def test_telegram(self):
         s, inviati = nuovo(), []
@@ -103,19 +89,17 @@ class TestBot(unittest.TestCase):
         self.assertNotIn("123456789", json.dumps(s))
 
     def test_lettura_mercato_e_candele(self):
-        def finto(metodo, **p):
-            if metodo == "AssetPairs":
-                return {"XXBTZEUR": {"wsname": "XBT/EUR"}, "USDTEUR": {"wsname": "USDT/EUR"}}
-            if metodo == "Ticker":
-                t = {"a": ["2"], "b": ["1"], "v": ["0", "10"], "p": ["0", "3"]}
-                return {"XXBTZEUR": t, "USDTEUR": t}
-            return {"XXBTZEUR": [[i, 0, 0, 0, str(100 + i), 0, "5"] for i in range(300)], "last": 1}
+        inizio = int(__import__("time").time() * 1000) - 301 * 900000
 
-        with mock.patch.object(bot, "kraken", finto):
-            self.assertEqual(list(bot.mercato()), ["XXBTZEUR"])
-            a = bot.analizza("XXBTZEUR", 15)
-            self.assertEqual(a["prezzo"], 398)
-            self.assertAlmostEqual(a["crescita_24h"], (398 / 302 - 1) * 100)
+        def finto(percorso, **p):
+            if percorso == "tickers":
+                t = {"ask": "2", "bid": "1", "volume_24h": "10", "quote_volume_24h": ""}
+                return [dict(t, symbol="BTC/EUR"), dict(t, symbol="BTC/USD"), dict(t, symbol="USDT-EUR")]
+            return [{"start": inizio + i * 900000, "close": str(100 + i), "volume": "5"} for i in range(300)]
+
+        with mock.patch.object(bot, "revolut", finto):
+            self.assertEqual(list(bot.mercato()), ["BTC-EUR"])
+            self.assertEqual(bot.analizza("BTC-EUR", 15)["prezzo"], 399)
 
 
 if __name__ == "__main__":
