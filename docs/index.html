@@ -36,6 +36,19 @@ function disegna(punti) {
   const box = el("div", "", "box");
   box.innerHTML = `<svg viewBox="0 0 300 100" preserveAspectRatio="none"><polyline fill="none" stroke="currentColor" stroke-width="2" points="${pts}"/></svg>`;
 }
+// quanto è cambiato il valore totale rispetto al controllo prima dell'ultima operazione
+function dallUltima(s) {
+  const op = s.operazioni[0];
+  if (!op) return;
+  const i = s.storico.findIndex(p => p[0] >= op.quando);
+  if (i < 1) return;
+  const prima = s.storico[i - 1][1];
+  const d = Math.round((s.valore_totale - prima) * 100) / 100;
+  const segno = d > 0 ? "+" : "";
+  const percento = (d / prima * 100).toLocaleString("it-IT", {maximumFractionDigits: 2});
+  el("div", `Dall'ultima operazione: ${segno}${euro(d)} (${segno}${percento}%)`,
+     "box " + (d > 0 ? "su" : d < 0 ? "giu" : ""));
+}
 async function carica() {
   try {
     const r = await fetch("data.json?" + Date.now());
@@ -51,6 +64,7 @@ async function carica() {
     el("small", `Ultimo controllo: ${data(s.ultimo_controllo)} · ${s.analizzate} monete analizzate`, "", top);
     el("div", `Commissioni pagate in totale: ${euro(s.commissioni_totali || 0)}`, "", top);
     disegna(s.storico);
+    dallUltima(s);
     el("h2", "Cosa possiedo");
     const pos = Object.values(s.posizioni);
     if (!pos.length) el("div", "Niente per ora: aspetto l'occasione giusta.", "box");
