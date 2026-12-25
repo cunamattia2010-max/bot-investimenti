@@ -1,29 +1,39 @@
 {
  "capitale": 50,
- "saldo": 24.031472444260196,
+ "saldo": 19.031472444260196,
  "posizioni": {
   "USELESSEUR": {
    "moneta": "USELESS",
-   "quantita": 128.08219754335926,
-   "costo": 15.0,
-   "prezzo_acquisto": 0.11617539584267925,
-   "prezzo_attuale": 0.11569,
+   "quantita": 170.62443958813154,
+   "costo": 20.0,
+   "prezzo_acquisto": 0.11627877019195819,
+   "prezzo_attuale": 0.11627,
    "massimo": 0.11778,
    "aperta": 1798224587.092277,
-   "commissione_acquisto": 0.12000000000000001
+   "commissione_acquisto": 0.16
   },
   "BATEUR": {
    "moneta": "BAT",
    "quantita": 137.29048131631555,
    "costo": 9.0,
    "prezzo_acquisto": 0.06503,
-   "prezzo_attuale": 0.06489,
-   "massimo": 0.06503,
+   "prezzo_attuale": 0.06534,
+   "massimo": 0.06534,
    "aperta": 1798230658.894718,
    "commissione_acquisto": 0.07200000000000001
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-25T20:40:42+00:00",
+   "tipo": "acquisto",
+   "moneta": "USELESS",
+   "euro": 5.0,
+   "prezzo": 0.11659,
+   "motivo": "mossa obbligatoria: è la più forte che posso comprare adesso.",
+   "commissione": 0.04,
+   "dettaglio": "Commissione: 0,04 € (0,80%), inclusa nell'importo"
+  },
   {
    "quando": "2026-12-25T20:30:58+00:00",
    "tipo": "acquisto",
@@ -437,12 +447,16 @@
   [
    "2026-12-25T20:30:58+00:00",
    47.76
+  ],
+  [
+   "2026-12-25T20:40:42+00:00",
+   47.84
   ]
  ],
  "analizzate": 39,
- "valore_totale": 47.76,
+ "valore_totale": 47.84,
  "saldo_minimo": 15,
- "ultimo_controllo": "2026-12-25T20:30:58+00:00",
+ "ultimo_controllo": "2026-12-25T20:40:42+00:00",
  "chat": "nXqhNtbbzH1lUg==",
- "commissioni_totali": 1.3565250533258362
+ "commissioni_totali": 1.3965250533258362
 }
