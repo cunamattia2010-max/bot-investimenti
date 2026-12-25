@@ -1,17 +1,102 @@
 {
  "capitale": 50,
- "saldo": 50,
- "posizioni": {},
- "operazioni": [],
- "pause": {},
- "storico": [],
- "commissioni_totali": 0,
- "da_inviare": [
-  "🔄 Ripartito da zero con 50,00 € virtuali. Ora uso prezzi e monete di Revolut X, commissione 0,09%, senza mossa obbligatoria."
+ "saldo": 15.0,
+ "posizioni": {
+  "DASH-EUR": {
+   "moneta": "DASH",
+   "quantita": 0.3157933553417152,
+   "costo": 9.0,
+   "prezzo_acquisto": 28.474,
+   "prezzo_attuale": 28.281,
+   "massimo": 28.474,
+   "aperta": 1798239952.5265195,
+   "commissione_acquisto": 0.0081
+  },
+  "LINK-EUR": {
+   "moneta": "LINK",
+   "quantita": 1.2111934267241378,
+   "costo": 9.0,
+   "prezzo_acquisto": 7.424,
+   "prezzo_attuale": 7.413,
+   "massimo": 7.424,
+   "aperta": 1798239952.5265195,
+   "commissione_acquisto": 0.0081
+  },
+  "ICP-EUR": {
+   "moneta": "ICP",
+   "quantita": 6.5092659620674675,
+   "costo": 9.0,
+   "prezzo_acquisto": 1.3814,
+   "prezzo_attuale": 1.3748,
+   "massimo": 1.3814,
+   "aperta": 1798239952.5265195,
+   "commissione_acquisto": 0.0081
+  },
+  "BTC-EUR": {
+   "moneta": "BTC",
+   "quantita": 0.0001707337913120749,
+   "costo": 8.0,
+   "prezzo_acquisto": 46814.4,
+   "prezzo_attuale": 46719.03,
+   "massimo": 46814.4,
+   "aperta": 1798239952.5265195,
+   "commissione_acquisto": 0.0072
+  }
+ },
+ "operazioni": [
+  {
+   "quando": "2026-12-25T23:05:52+00:00",
+   "tipo": "acquisto",
+   "moneta": "BTC",
+   "euro": 8.0,
+   "prezzo": 46814.4,
+   "motivo": "è in salita (+1.6% in 24 ore, +0.5% in 6 ore) e gli scambi sono 1.1 volte la media.",
+   "commissione": 0.0072,
+   "dettaglio": "Commissione: 0,007 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-25T23:05:52+00:00",
+   "tipo": "acquisto",
+   "moneta": "ICP",
+   "euro": 9.0,
+   "prezzo": 1.3814,
+   "motivo": "è in salita (+1.0% in 24 ore, +1.1% in 6 ore) e gli scambi sono 0.7 volte la media.",
+   "commissione": 0.0081,
+   "dettaglio": "Commissione: 0,008 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-25T23:05:52+00:00",
+   "tipo": "acquisto",
+   "moneta": "LINK",
+   "euro": 9.0,
+   "prezzo": 7.424,
+   "motivo": "è in salita (-0.3% in 24 ore, +0.7% in 6 ore) e gli scambi sono 5.7 volte la media.",
+   "commissione": 0.0081,
+   "dettaglio": "Commissione: 0,008 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-25T23:05:52+00:00",
+   "tipo": "acquisto",
+   "moneta": "DASH",
+   "euro": 9.0,
+   "prezzo": 28.474,
+   "motivo": "è in salita (+1.5% in 24 ore, +0.7% in 6 ore) e gli scambi sono 4.7 volte la media.",
+   "commissione": 0.0081,
+   "dettaglio": "Commissione: 0,008 € (0,09%), inclusa nell'importo"
+  }
  ],
- "valore_totale": 50,
+ "pause": {},
+ "storico": [
+  [
+   "2026-12-25T23:05:52+00:00",
+   49.83
+  ]
+ ],
+ "commissioni_totali": 0.0315,
+ "da_inviare": [],
+ "valore_totale": 49.83,
  "saldo_minimo": 15,
- "analizzate": 0,
- "ultimo_controllo": "2026-12-25T23:01:13+00:00",
+ "analizzate": 39,
+ "ultimo_controllo": "2026-12-25T23:05:52+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
