@@ -56,6 +56,7 @@ try {
   testo("Dati non disponibili", 13, "#ffffff");
 }
 
+widget.refreshAfterDate = new Date(Date.now() + 5 * 60 * 1000);
 Script.setWidget(widget);
 if (!config.runsInWidget) await widget.presentMedium();
 Script.complete();
