@@ -1,19 +1,39 @@
 {
  "capitale": 50,
- "saldo": 33.00441232079923,
+ "saldo": 39.34519174402338,
  "posizioni": {
-  "USELESSEUR": {
-   "moneta": "USELESS",
-   "quantita": 126.61286545206048,
-   "costo": 15.0,
-   "prezzo_acquisto": 0.11752360194102096,
-   "prezzo_attuale": 0.11999,
-   "massimo": 0.11999,
-   "aperta": 1798224587.092277,
-   "commissione_acquisto": 0.12000000000000001
+  "XXMRZEUR": {
+   "moneta": "XMR",
+   "quantita": 0.023521353110098273,
+   "costo": 9.0,
+   "prezzo_acquisto": 379.57,
+   "prezzo_attuale": 377.77,
+   "massimo": 379.57,
+   "aperta": 1798234842.1970325,
+   "commissione_acquisto": 0.07200000000000001
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-25T21:40:42+00:00",
+   "tipo": "acquisto",
+   "moneta": "XMR",
+   "euro": 9.0,
+   "prezzo": 379.57,
+   "motivo": "è in salita (+4.8% in 24 ore, +4.4% in 6 ore) e gli scambi sono 6.5 volte la media.",
+   "commissione": 0.072,
+   "dettaglio": "Commissione: 0,07 € (0,80%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-25T21:40:42+00:00",
+   "tipo": "vendita",
+   "moneta": "USELESS",
+   "euro": 15.34,
+   "prezzo": 0.12214,
+   "motivo": "il prezzo è salito del 3.9%: incasso il guadagno.",
+   "commissione": 0.1237,
+   "dettaglio": "Movimento del prezzo: 0,58 € (+3,90%)\nCommissioni: 0,24 € (-1,62%), di cui 0,12 € all'acquisto e 0,12 € alla vendita\nRisultato finale: 0,34 € (+2,27%)"
+  },
   {
    "quando": "2026-12-25T21:31:01+00:00",
    "tipo": "vendita",
@@ -300,7 +320,8 @@
   "PEPEEUR": 1798229787.4671369,
   "TRUMPEUR": 1798229787.4671369,
   "TONEUR": 1798229787.4671369,
-  "BATEUR": 1798240241.8622217
+  "BATEUR": 1798240241.8622217,
+  "USELESSEUR": 1798242042.1970325
  },
  "da_inviare": [],
  "storico": [
@@ -511,12 +532,16 @@
   [
    "2026-12-25T21:31:01+00:00",
    48.2
+  ],
+  [
+   "2026-12-25T21:40:42+00:00",
+   48.23
   ]
  ],
  "analizzate": 40,
- "valore_totale": 48.2,
+ "valore_totale": 48.23,
  "saldo_minimo": 15,
- "ultimo_controllo": "2026-12-25T21:31:01+00:00",
+ "ultimo_controllo": "2026-12-25T21:40:42+00:00",
  "chat": "nXqhNtbbzH1lUg==",
- "commissioni_totali": 1.6698552136205058
+ "commissioni_totali": 1.8655711767110232
 }
