@@ -68,23 +68,24 @@ def rsi(chiusure, periodo=14):
     return 100 * su / (su + giu) if su + giu else 50
 
 
-def analizza(coppia):
-    """Indicatori calcolati sulle candele orarie già chiuse."""
-    risultato = kraken("OHLC", pair=coppia, interval=60)
+def analizza(coppia, minuti=15):
+    """Indicatori calcolati sulle candele già chiuse."""
+    ora = 60 // minuti  # candele in un'ora
+    risultato = kraken("OHLC", pair=coppia, interval=minuti)
     candele = next(v for k, v in risultato.items() if k != "last")[:-1]
-    if len(candele) < 72:
+    if len(candele) < 72 * ora:
         return None
     chiusure = [float(c[4]) for c in candele]
     volumi = [float(c[6]) for c in candele]
-    media_volume = sum(volumi[-72:]) / 72
+    media_volume = sum(volumi[-72 * ora:]) / (72 * ora)
     return {
         "prezzo": chiusure[-1],
         "veloce": media(chiusure[-100:], 12),
         "lenta": media(chiusure[-200:], 48),
         "rsi": rsi(chiusure),
-        "crescita_24h": (chiusure[-1] / chiusure[-25] - 1) * 100,
-        "crescita_6h": (chiusure[-1] / chiusure[-7] - 1) * 100,
-        "spinta_volume": (sum(volumi[-6:]) / 6) / media_volume if media_volume else 0,
+        "crescita_24h": (chiusure[-1] / chiusure[-24 * ora - 1] - 1) * 100,
+        "crescita_6h": (chiusure[-1] / chiusure[-6 * ora - 1] - 1) * 100,
+        "spinta_volume": (sum(volumi[-6 * ora:]) / (6 * ora)) / media_volume if media_volume else 0,
     }
 
 
@@ -139,12 +140,17 @@ def vendite(stato, cfg, monete, adesso, ora):
         motivo = None
         if variazione <= -cfg["stop_perdita_percento"]:
             motivo = f"il prezzo è sceso del {-variazione:.1f}% dall'acquisto: limito la perdita."
+        elif variazione >= cfg["presa_guadagno_percento"]:
+            motivo = f"il prezzo è salito del {variazione:.1f}%: incasso il guadagno."
         elif guadagno_massimo >= cfg["attiva_protezione_guadagno_percento"] and calo >= cfg["calo_dal_massimo_percento"]:
             motivo = f"era salito e ora ha perso il {calo:.1f}% dal massimo: proteggo il risultato."
         else:
-            a = analizza(coppia)
-            if a and a["veloce"] < a["lenta"]:
+            a = analizza(coppia, cfg["minuti_candela"])
+            if a and a["veloce"] < a["lenta"] * 0.995:
                 motivo = "l'andamento si è girato al ribasso."
+            elif (ora - pos.get("aperta", 0) >= cfg["max_ore_ferma"] * 3600
+                  and variazione < cfg["guadagno_minimo_per_tenere_percento"]):
+                motivo = f"è ferma da oltre {cfg['max_ore_ferma']} ore: libero i soldi per cercare di meglio."
         if not motivo:
             continue
         incasso = pos["quantita"] * prezzo * (1 - cfg["commissione_percento"] / 100)
@@ -177,7 +183,7 @@ def acquisti(stato, cfg, monete, adesso, ora):
         if (m["compra"] - m["vendi"]) / m["compra"] > 0.01:  # differenza troppo alta
             continue
         try:
-            a = analizza(coppia)
+            a = analizza(coppia, cfg["minuti_candela"])
         except Exception as errore:
             print(f"Analisi saltata per {coppia}: {errore}")
             continue
@@ -194,7 +200,7 @@ def acquisti(stato, cfg, monete, adesso, ora):
         stato["saldo"] -= spesa
         stato["posizioni"][coppia] = {"moneta": m["moneta"], "quantita": quantita, "costo": spesa,
                                       "prezzo_acquisto": m["compra"], "prezzo_attuale": m["vendi"],
-                                      "massimo": m["compra"],
+                                      "massimo": m["compra"], "aperta": ora,
                                       "commissione_acquisto": spesa * cfg["commissione_percento"] / 100}
         registra(stato, "acquisto", m["moneta"], spesa, m["compra"],
                  f"è in salita ({a['crescita_24h']:+.1f}% in 24 ore, {a['crescita_6h']:+.1f}% in 6 ore) "

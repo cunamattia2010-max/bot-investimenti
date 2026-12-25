@@ -24,7 +24,7 @@ def nuovo():
 class TestBot(unittest.TestCase):
     def giro(self, stato, prezzo, analisi=SALITA):
         with mock.patch.object(bot, "mercato", lambda: monete(prezzo)), \
-             mock.patch.object(bot, "analizza", lambda c: analisi):
+             mock.patch.object(bot, "analizza", lambda c, m=15: analisi):
             bot.ciclo(stato, CFG)
 
     def test_saldo_minimo_e_stop(self):
@@ -59,6 +59,18 @@ class TestBot(unittest.TestCase):
         self.assertAlmostEqual(vendita["commissione"], lordo * 0.008, places=3)
         self.assertAlmostEqual(vendita["euro"], lordo * 0.992, places=1)
 
+    def test_guadagno_e_moneta_ferma(self):
+        s = nuovo()
+        self.giro(s, 10)
+        self.giro(s, 10.4)
+        self.assertTrue(any("incasso il guadagno" in o["motivo"] for o in s["operazioni"]))
+        s = nuovo()
+        self.giro(s, 10)
+        for p in s["posizioni"].values():
+            p["aperta"] -= 4 * 3600
+        self.giro(s, 10)
+        self.assertEqual(sum("ferma" in o["motivo"] for o in s["operazioni"]), CFG["max_posizioni"])
+
     def test_telegram(self):
         s, inviati = nuovo(), []
         self.giro(s, 10)
@@ -86,7 +98,9 @@ class TestBot(unittest.TestCase):
 
         with mock.patch.object(bot, "kraken", finto):
             self.assertEqual(list(bot.mercato()), ["XXBTZEUR"])
-            self.assertEqual(bot.analizza("XXBTZEUR")["prezzo"], 398)
+            a = bot.analizza("XXBTZEUR", 15)
+            self.assertEqual(a["prezzo"], 398)
+            self.assertAlmostEqual(a["crescita_24h"], (398 / 302 - 1) * 100)
 
 
 if __name__ == "__main__":
