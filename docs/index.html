@@ -38,7 +38,7 @@ function disegna(punti) {
 }
 const conSegno = x => (x > 0.004 ? "+" : "") + euro(Math.abs(x) < 0.005 ? 0 : x);
 // risultato netto, poi tra parentesi il movimento dei prezzi meno le commissioni
-const conCommissioni = (netto, comm) => `${conSegno(netto)} (${conSegno(netto + comm)} meno ${euro(comm)} di commissioni)`;
+const conCommissioni = (netto, comm) => `${conSegno(netto)} (${conSegno(netto + comm)} − ${euro(comm)} di commissioni)`;
 // quanto è cambiato il valore totale rispetto al controllo prima dell'ultima operazione
 function dallUltima(s) {
   const op = s.operazioni[0];
