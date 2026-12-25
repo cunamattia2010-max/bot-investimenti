@@ -1,19 +1,29 @@
 {
  "capitale": 50,
- "saldo": 39.34519174402338,
+ "saldo": 34.34519174402338,
  "posizioni": {
   "XXMRZEUR": {
    "moneta": "XMR",
-   "quantita": 0.023521353110098273,
-   "costo": 9.0,
-   "prezzo_acquisto": 379.57,
-   "prezzo_attuale": 377.77,
+   "quantita": 0.03662779006179471,
+   "costo": 14.0,
+   "prezzo_acquisto": 379.1656547274506,
+   "prezzo_attuale": 377.61,
    "massimo": 379.57,
    "aperta": 1798234842.1970325,
-   "commissione_acquisto": 0.07200000000000001
+   "commissione_acquisto": 0.11200000000000002
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-25T21:50:41+00:00",
+   "tipo": "acquisto",
+   "moneta": "XMR",
+   "euro": 5.0,
+   "prezzo": 378.44,
+   "motivo": "mossa obbligatoria: è la più forte che posso comprare adesso.",
+   "commissione": 0.04,
+   "dettaglio": "Commissione: 0,04 € (0,80%), inclusa nell'importo"
+  },
   {
    "quando": "2026-12-25T21:40:42+00:00",
    "tipo": "acquisto",
@@ -536,12 +546,16 @@
   [
    "2026-12-25T21:40:42+00:00",
    48.23
+  ],
+  [
+   "2026-12-25T21:50:41+00:00",
+   48.18
   ]
  ],
  "analizzate": 40,
- "valore_totale": 48.23,
+ "valore_totale": 48.18,
  "saldo_minimo": 15,
- "ultimo_controllo": "2026-12-25T21:40:42+00:00",
+ "ultimo_controllo": "2026-12-25T21:50:41+00:00",
  "chat": "nXqhNtbbzH1lUg==",
- "commissioni_totali": 1.8655711767110232
+ "commissioni_totali": 1.9055711767110233
 }
