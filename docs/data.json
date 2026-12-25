@@ -1,29 +1,39 @@
 {
  "capitale": 50,
- "saldo": 25.34519174402338,
+ "saldo": 20.34519174402338,
  "posizioni": {
   "XXMRZEUR": {
    "moneta": "XMR",
-   "quantita": 0.03662779006179471,
-   "costo": 14.0,
-   "prezzo_acquisto": 379.1656547274506,
-   "prezzo_attuale": 380.62,
-   "massimo": 380.62,
+   "quantita": 0.04935912300155189,
+   "costo": 19.0,
+   "prezzo_acquisto": 381.85443447622447,
+   "prezzo_attuale": 388.02,
+   "massimo": 388.02,
    "aperta": 1798234842.1970325,
-   "commissione_acquisto": 0.11200000000000002
+   "commissione_acquisto": 0.15200000000000002
   },
   "MONEUR": {
    "moneta": "MON",
    "quantita": 1060.332541567696,
    "costo": 9.0,
    "prezzo_acquisto": 0.00842,
-   "prezzo_attuale": 0.00841,
-   "massimo": 0.00842,
+   "prezzo_attuale": 0.00843,
+   "massimo": 0.00843,
    "aperta": 1798236067.6279483,
    "commissione_acquisto": 0.07200000000000001
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-25T22:10:46+00:00",
+   "tipo": "acquisto",
+   "moneta": "XMR",
+   "euro": 5.0,
+   "prezzo": 389.59,
+   "motivo": "mossa obbligatoria: è la più forte che posso comprare adesso.",
+   "commissione": 0.04,
+   "dettaglio": "Commissione: 0,04 € (0,80%), inclusa nell'importo"
+  },
   {
    "quando": "2026-12-25T22:01:07+00:00",
    "tipo": "acquisto",
@@ -574,12 +584,16 @@
   [
    "2026-12-25T22:01:07+00:00",
    48.2
+  ],
+  [
+   "2026-12-25T22:10:46+00:00",
+   48.44
   ]
  ],
- "analizzate": 40,
- "valore_totale": 48.2,
+ "analizzate": 39,
+ "valore_totale": 48.44,
  "saldo_minimo": 15,
- "ultimo_controllo": "2026-12-25T22:01:07+00:00",
+ "ultimo_controllo": "2026-12-25T22:10:46+00:00",
  "chat": "nXqhNtbbzH1lUg==",
- "commissioni_totali": 1.9775711767110233
+ "commissioni_totali": 2.0175711767110234
 }
