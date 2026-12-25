@@ -1,45 +1,48 @@
 {
  "capitale": 50,
- "saldo": 15.00279319109027,
- "posizioni": {
-  "PEPEEUR": {
-   "moneta": "PEPE",
-   "quantita": 2394207.562349155,
-   "costo": 9.0,
-   "prezzo_acquisto": 3.729e-06,
-   "prezzo_attuale": 3.652e-06,
-   "massimo": 3.729e-06,
-   "commissione_acquisto": 0.07200000000000001
-  },
-  "TRUMPEUR": {
-   "moneta": "TRUMP",
-   "quantita": 12.210065645514224,
-   "costo": 9.0,
-   "prezzo_acquisto": 0.7312,
-   "prezzo_attuale": 0.7179,
-   "massimo": 0.7312,
-   "commissione_acquisto": 0.07200000000000001
-  },
-  "TONEUR": {
-   "moneta": "TON",
-   "quantita": 11.35661133371494,
-   "costo": 8.0,
-   "prezzo_acquisto": 0.6988,
-   "prezzo_attuale": 0.6832,
-   "massimo": 0.6988,
-   "commissione_acquisto": 0.064
-  },
-  "BATEUR": {
-   "moneta": "BAT",
-   "quantita": 131.64569640062598,
-   "costo": 8.48,
-   "prezzo_acquisto": 0.0639,
-   "prezzo_attuale": 0.0639,
-   "massimo": 0.0639,
-   "commissione_acquisto": 0.06784000000000001
-  }
- },
+ "saldo": 48.44196583185655,
+ "posizioni": {},
  "operazioni": [
+  {
+   "quando": "2026-12-25T18:16:27+00:00",
+   "tipo": "vendita",
+   "moneta": "BAT",
+   "euro": 8.36,
+   "prezzo": 0.06404,
+   "motivo": "è ferma da oltre 3 ore: libero i soldi per cercare di meglio.",
+   "commissione": 0.0674,
+   "dettaglio": "Movimento del prezzo: 0,02 € (+0,22%)\nCommissioni: 0,14 € (-1,60%), di cui 0,07 € all'acquisto e 0,07 € alla vendita\nRisultato finale: -0,12 € (-1,38%)"
+  },
+  {
+   "quando": "2026-12-25T18:16:27+00:00",
+   "tipo": "vendita",
+   "moneta": "TON",
+   "euro": 7.69,
+   "prezzo": 0.6824,
+   "motivo": "l'andamento si è girato al ribasso.",
+   "commissione": 0.062,
+   "dettaglio": "Movimento del prezzo: -0,19 € (-2,33%)\nCommissioni: 0,13 € (-1,57%), di cui 0,06 € all'acquisto e 0,06 € alla vendita\nRisultato finale: -0,31 € (-3,90%)"
+  },
+  {
+   "quando": "2026-12-25T18:16:27+00:00",
+   "tipo": "vendita",
+   "moneta": "TRUMP",
+   "euro": 8.7,
+   "prezzo": 0.7183,
+   "motivo": "l'andamento si è girato al ribasso.",
+   "commissione": 0.0702,
+   "dettaglio": "Movimento del prezzo: -0,16 € (-1,75%)\nCommissioni: 0,14 € (-1,58%), di cui 0,07 € all'acquisto e 0,07 € alla vendita\nRisultato finale: -0,30 € (-3,33%)"
+  },
+  {
+   "quando": "2026-12-25T18:16:27+00:00",
+   "tipo": "vendita",
+   "moneta": "PEPE",
+   "euro": 8.69,
+   "prezzo": 3.658e-06,
+   "motivo": "è ferma da oltre 3 ore: libero i soldi per cercare di meglio.",
+   "commissione": 0.0701,
+   "dettaglio": "Movimento del prezzo: -0,17 € (-1,89%)\nCommissioni: 0,14 € (-1,58%), di cui 0,07 € all'acquisto e 0,07 € alla vendita\nRisultato finale: -0,31 € (-3,47%)"
+  },
   {
    "quando": "2026-12-25T13:48:06+00:00",
    "tipo": "acquisto",
@@ -102,7 +105,11 @@
   }
  ],
  "pause": {
-  "MONEUR": 1798213686.6550589
+  "MONEUR": 1798213686.6550589,
+  "PEPEEUR": 1798229787.4671369,
+  "TRUMPEUR": 1798229787.4671369,
+  "TONEUR": 1798229787.4671369,
+  "BATEUR": 1798229787.4671369
  },
  "da_inviare": [],
  "storico": [
@@ -221,11 +228,15 @@
   [
    "2026-12-25T18:10:39+00:00",
    48.68
+  ],
+  [
+   "2026-12-25T18:16:27+00:00",
+   48.44
   ]
  ],
  "analizzate": 41,
- "valore_totale": 48.68,
+ "valore_totale": 48.44,
  "saldo_minimo": 15,
- "ultimo_controllo": "2026-12-25T18:10:39+00:00",
+ "ultimo_controllo": "2026-12-25T18:16:27+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
