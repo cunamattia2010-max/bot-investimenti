@@ -49,7 +49,7 @@ async function carica() {
     el("div", `${diff >= 0 ? "+" : ""}${euro(diff)} rispetto a ${euro(s.capitale)}`, diff >= 0 ? "su" : "giu", top);
     el("div", `Saldo libero: ${euro(s.saldo)} (minimo protetto ${euro(s.saldo_minimo)})`, "", top);
     el("small", `Ultimo controllo: ${data(s.ultimo_controllo)} · ${s.analizzate} monete analizzate`, "", top);
-    el("div", `Commissioni pagate in totale: ${euro(s.operazioni.reduce((t, o) => t + (o.commissione || 0), 0))}`, "", top);
+    el("div", `Commissioni pagate in totale: ${euro(s.commissioni_totali || 0)}`, "", top);
     disegna(s.storico);
     el("h2", "Cosa possiedo");
     const pos = Object.values(s.posizioni);

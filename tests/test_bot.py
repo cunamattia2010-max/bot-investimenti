@@ -8,7 +8,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import bot  # noqa: E402
 
-CFG = json.loads((bot.ROOT / "config.json").read_text())
+CFG = dict(json.loads((bot.ROOT / "config.json").read_text()), almeno_una_azione=False)
 SALITA = {"prezzo": 110, "veloce": 108, "lenta": 100, "rsi": 60, "crescita_24h": 5, "crescita_6h": 2, "spinta_volume": 2}
 
 
@@ -17,7 +17,8 @@ def monete(prezzo):
 
 
 def nuovo():
-    return {"capitale": 50, "saldo": 50, "posizioni": {}, "operazioni": [], "pause": {}, "da_inviare": [], "storico": []}
+    return {"capitale": 50, "saldo": 50, "posizioni": {}, "operazioni": [], "pause": {}, "da_inviare": [], "storico": [],
+            "commissioni_totali": 0}
 
 
 @mock.patch("time.sleep", lambda s: None)
@@ -70,6 +71,20 @@ class TestBot(unittest.TestCase):
             p["aperta"] -= 4 * 3600
         self.giro(s, 10)
         self.assertEqual(sum("ferma" in o["motivo"] for o in s["operazioni"]), CFG["max_posizioni"])
+
+    def test_almeno_una_azione_a_ogni_controllo(self):
+        random.seed(2)
+        s, prezzo = nuovo(), 10.0
+        with mock.patch.dict(CFG, {"almeno_una_azione": True}):
+            for i in range(1500):
+                prezzo *= random.uniform(0.98, 1.02)
+                if not s["posizioni"] and s["saldo"] < 20:
+                    break  # soldi finiti: non si può più comprare
+                prima = s["commissioni_totali"]
+                debole = dict(SALITA, rsi=40, crescita_6h=random.uniform(-3, 3))
+                self.giro(s, prezzo, debole)
+                self.assertGreater(s["commissioni_totali"], prima, f"nessuna azione al giro {i}")
+                self.assertGreaterEqual(s["saldo"], 15 - 1e-9)
 
     def test_telegram(self):
         s, inviati = nuovo(), []

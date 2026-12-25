@@ -14,5 +14,7 @@
   "presa_guadagno_percento": 3,
   "max_ore_ferma": 3,
   "guadagno_minimo_per_tenere_percento": 1,
-  "minuti_candela": 15
+  "minuti_candela": 15,
+  "almeno_una_azione": true,
+  "importo_azione_forzata": 5
 }

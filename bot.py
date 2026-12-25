@@ -121,6 +121,7 @@ def registra(stato, tipo, moneta, importo, prezzo, motivo, adesso, commissione, 
     stato["operazioni"].insert(0, {"quando": adesso, "tipo": tipo, "moneta": moneta,
                                    "euro": round(importo, 2), "prezzo": prezzo, "motivo": motivo,
                                    "commissione": round(commissione, 4), "dettaglio": dettaglio})
+    stato["commissioni_totali"] += commissione
     del stato["operazioni"][200:]
     icona = "🟢 HO COMPRATO" if tipo == "acquisto" else "🔴 HO VENDUTO"
     stato["da_inviare"].append(f"{icona} {moneta} per {euro(importo)} (soldi virtuali)\n"
@@ -153,14 +154,92 @@ def vendite(stato, cfg, monete, adesso, ora):
                 motivo = f"è ferma da oltre {cfg['max_ore_ferma']} ore: libero i soldi per cercare di meglio."
         if not motivo:
             continue
-        incasso = pos["quantita"] * prezzo * (1 - cfg["commissione_percento"] / 100)
-        esito = incasso - pos["costo"]
-        stato["saldo"] += incasso
+        vendi(stato, cfg, coppia, prezzo, 1, motivo, adesso, ora)
+
+
+def vendi(stato, cfg, coppia, prezzo, frazione, motivo, adesso, ora):
+    """Vende tutta la posizione (frazione 1) o solo una parte."""
+    pos = stato["posizioni"][coppia]
+    quantita = pos["quantita"] * frazione
+    spesa = pos["costo"] * frazione
+    comm_acquisto = pos["commissione_acquisto"] * frazione
+    comm_vendita = quantita * prezzo * cfg["commissione_percento"] / 100
+    incasso = quantita * prezzo - comm_vendita
+    stato["saldo"] += incasso
+    if frazione >= 1:
         del stato["posizioni"][coppia]
         stato["pause"][coppia] = ora + cfg["ore_pausa_dopo_vendita"] * 3600
-        comm_vendita = pos["quantita"] * prezzo * cfg["commissione_percento"] / 100
-        registra(stato, "vendita", pos["moneta"], incasso, prezzo, motivo, adesso, comm_vendita,
-                 dettaglio_vendita(pos["costo"], pos["commissione_acquisto"], comm_vendita, esito))
+    else:
+        pos["quantita"] -= quantita
+        pos["costo"] -= spesa
+        pos["commissione_acquisto"] -= comm_acquisto
+    registra(stato, "vendita", pos["moneta"], incasso, prezzo, motivo, adesso, comm_vendita,
+             dettaglio_vendita(spesa, comm_acquisto, comm_vendita, incasso - spesa))
+
+
+def compra(stato, cfg, coppia, m, spesa, motivo, adesso, ora):
+    """Apre una posizione nuova o aggiunge soldi a una che c'è già."""
+    commissione = spesa * cfg["commissione_percento"] / 100
+    quantita = (spesa - commissione) / m["compra"]
+    stato["saldo"] -= spesa
+    pos = stato["posizioni"].get(coppia)
+    if pos:
+        pos["quantita"] += quantita
+        pos["costo"] += spesa
+        pos["commissione_acquisto"] += commissione
+        pos["prezzo_acquisto"] = (pos["costo"] - pos["commissione_acquisto"]) / pos["quantita"]
+    else:
+        stato["posizioni"][coppia] = {"moneta": m["moneta"], "quantita": quantita, "costo": spesa,
+                                      "prezzo_acquisto": m["compra"], "prezzo_attuale": m["vendi"],
+                                      "massimo": m["compra"], "aperta": ora,
+                                      "commissione_acquisto": commissione}
+    registra(stato, "acquisto", m["moneta"], spesa, m["compra"], motivo, adesso, commissione,
+             f"Commissione: {euro(commissione)} ({perc(cfg['commissione_percento'])[1:]}), inclusa nell'importo")
+
+
+def liquide_in_ordine(cfg, monete):
+    return sorted((c for c, m in monete.items() if m["volume_euro"] >= cfg["volume_minimo_24h_euro"]),
+                  key=lambda c: monete[c]["volume_euro"], reverse=True)[:cfg["monete_da_analizzare"]]
+
+
+def forza(a):
+    """Quanto è forte una moneta adesso (può essere negativo)."""
+    return (a["crescita_6h"] + a["crescita_24h"] / 3 + min(a["spinta_volume"], 4) / 2
+            + (a["veloce"] / a["lenta"] - 1) * 200)
+
+
+def azione_forzata(stato, cfg, monete, adesso, ora):
+    """Regola scelta dalla proprietaria: a ogni controllo almeno un movimento."""
+    voti = {}
+    for coppia in set(liquide_in_ordine(cfg, monete)) | (set(stato["posizioni"]) & set(monete)):
+        try:
+            a = analizza(coppia, cfg["minuti_candela"])
+        except Exception as errore:
+            print(f"Analisi saltata per {coppia}: {errore}")
+            continue
+        time.sleep(1)
+        if a:
+            voti[coppia] = forza(a)
+    spesa = int(min(cfg["importo_azione_forzata"], stato["saldo"] - cfg["saldo_minimo"]) * 100) / 100
+    posto = len(stato["posizioni"]) < cfg["max_posizioni"]
+    comprabili = [c for c in liquide_in_ordine(cfg, monete)
+                  if c in voti and (c in stato["posizioni"] or (posto and stato["pause"].get(c, 0) <= ora))
+                  and (monete[c]["compra"] - monete[c]["vendi"]) / monete[c]["compra"] <= 0.01]
+    migliore = max(comprabili, key=voti.get, default=None) if spesa >= cfg["acquisto_minimo"] else None
+    tenute = [c for c in stato["posizioni"] if c in monete]
+    if not tenute and not migliore and spesa >= cfg["acquisto_minimo"]:
+        # non ho niente e sono tutte in pausa: per non stare fermo ignoro la pausa
+        migliore = max((c for c in voti if c in monete), key=voti.get, default=None)
+    if migliore and (voti[migliore] > 0 or not tenute):
+        compra(stato, cfg, migliore, monete[migliore], spesa,
+               "mossa obbligatoria: è la più forte che posso comprare adesso.", adesso, ora)
+    elif tenute:
+        peggiore = min(tenute, key=lambda c: voti.get(c, 0))
+        prezzo = monete[peggiore]["vendi"]
+        frazione = 0.5 if stato["posizioni"][peggiore]["quantita"] * prezzo >= 8 else 1
+        quanto = "metà" if frazione < 1 else "tutto"
+        vendi(stato, cfg, peggiore, prezzo, frazione,
+              f"mossa obbligatoria: è la più debole che ho, ne vendo {quanto}.", adesso, ora)
 
 
 def disponibile(stato, cfg):
@@ -170,8 +249,7 @@ def disponibile(stato, cfg):
 
 
 def acquisti(stato, cfg, monete, adesso, ora):
-    liquide = sorted((c for c, m in monete.items() if m["volume_euro"] >= cfg["volume_minimo_24h_euro"]),
-                     key=lambda c: monete[c]["volume_euro"], reverse=True)[:cfg["monete_da_analizzare"]]
+    liquide = liquide_in_ordine(cfg, monete)
     stato["analizzate"] = len(liquide)
     if len(stato["posizioni"]) >= cfg["max_posizioni"] or disponibile(stato, cfg) < cfg["acquisto_minimo"]:
         return
@@ -195,19 +273,9 @@ def acquisti(stato, cfg, monete, adesso, ora):
         spesa = disponibile(stato, cfg)
         if len(stato["posizioni"]) >= cfg["max_posizioni"] or spesa < cfg["acquisto_minimo"]:
             break
-        m = monete[coppia]
-        quantita = spesa * (1 - cfg["commissione_percento"] / 100) / m["compra"]
-        stato["saldo"] -= spesa
-        stato["posizioni"][coppia] = {"moneta": m["moneta"], "quantita": quantita, "costo": spesa,
-                                      "prezzo_acquisto": m["compra"], "prezzo_attuale": m["vendi"],
-                                      "massimo": m["compra"], "aperta": ora,
-                                      "commissione_acquisto": spesa * cfg["commissione_percento"] / 100}
-        registra(stato, "acquisto", m["moneta"], spesa, m["compra"],
-                 f"è in salita ({a['crescita_24h']:+.1f}% in 24 ore, {a['crescita_6h']:+.1f}% in 6 ore) "
-                 f"e gli scambi sono {a['spinta_volume']:.1f} volte la media.", adesso,
-                 spesa * cfg["commissione_percento"] / 100,
-                 f"Commissione: {euro(spesa * cfg['commissione_percento'] / 100)} "
-                 f"({perc(cfg['commissione_percento'])[1:]}), inclusa nell'importo")
+        compra(stato, cfg, coppia, monete[coppia], spesa,
+               f"è in salita ({a['crescita_24h']:+.1f}% in 24 ore, {a['crescita_6h']:+.1f}% in 6 ore) "
+               f"e gli scambi sono {a['spinta_volume']:.1f} volte la media.", adesso, ora)
 
 
 def chiave_chat(token):
@@ -263,6 +331,7 @@ def carica(cfg):
     # se cambia il capitale in config.json, la differenza si aggiunge (o toglie) al saldo
     stato["saldo"] += cfg["capitale_iniziale"] - stato["capitale"]
     stato["capitale"] = cfg["capitale_iniziale"]
+    stato.setdefault("commissioni_totali", sum(o.get("commissione", 0) for o in stato["operazioni"]))
     return stato
 
 
@@ -270,8 +339,11 @@ def ciclo(stato, cfg):
     ora = time.time()
     adesso = datetime.now(timezone.utc).isoformat(timespec="seconds")
     monete = mercato()
+    ultima = stato["operazioni"][0] if stato["operazioni"] else None
     vendite(stato, cfg, monete, adesso, ora)
     acquisti(stato, cfg, monete, adesso, ora)
+    if cfg.get("almeno_una_azione") and (stato["operazioni"][0] if stato["operazioni"] else None) is ultima:
+        azione_forzata(stato, cfg, monete, adesso, ora)
     stato["valore_totale"] = round(stato["saldo"] + sum(
         p["quantita"] * p["prezzo_attuale"] for p in stato["posizioni"].values()), 2)
     stato["saldo_minimo"] = cfg["saldo_minimo"]
