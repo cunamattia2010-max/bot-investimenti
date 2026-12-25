@@ -102,13 +102,28 @@ def euro(x):
     return f"{x:.2f}".replace(".", ",") + " €"
 
 
-def registra(stato, tipo, moneta, importo, prezzo, motivo, adesso):
+def perc(x):
+    return f"{x:+.2f}".replace(".", ",") + "%"
+
+
+def dettaglio_vendita(spesa, comm_acquisto, comm_vendita, esito):
+    """Separa quanto ha fatto il prezzo da quanto sono costate le commissioni."""
+    totale = comm_acquisto + comm_vendita
+    lordo = esito + totale
+    return (f"Movimento del prezzo: {euro(lordo)} ({perc(lordo / spesa * 100)})\n"
+            f"Commissioni: {euro(totale)} ({perc(-totale / spesa * 100)}), di cui "
+            f"{euro(comm_acquisto)} all'acquisto e {euro(comm_vendita)} alla vendita\n"
+            f"Risultato finale: {euro(esito)} ({perc(esito / spesa * 100)})")
+
+
+def registra(stato, tipo, moneta, importo, prezzo, motivo, adesso, commissione, dettaglio):
     stato["operazioni"].insert(0, {"quando": adesso, "tipo": tipo, "moneta": moneta,
-                                   "euro": round(importo, 2), "prezzo": prezzo, "motivo": motivo})
+                                   "euro": round(importo, 2), "prezzo": prezzo, "motivo": motivo,
+                                   "commissione": round(commissione, 4), "dettaglio": dettaglio})
     del stato["operazioni"][200:]
     icona = "🟢 HO COMPRATO" if tipo == "acquisto" else "🔴 HO VENDUTO"
     stato["da_inviare"].append(f"{icona} {moneta} per {euro(importo)} (soldi virtuali)\n"
-                               f"Prezzo: {prezzo:g} €\nPerché: {motivo}\nSaldo libero: {euro(stato['saldo'])}")
+                               f"Prezzo: {prezzo:g} €\n{dettaglio}\nPerché: {motivo}\nSaldo libero: {euro(stato['saldo'])}")
 
 
 def vendite(stato, cfg, monete, adesso, ora):
@@ -137,9 +152,9 @@ def vendite(stato, cfg, monete, adesso, ora):
         stato["saldo"] += incasso
         del stato["posizioni"][coppia]
         stato["pause"][coppia] = ora + cfg["ore_pausa_dopo_vendita"] * 3600
-        parola = "Guadagno" if esito >= 0 else "Perdita"
-        registra(stato, "vendita", pos["moneta"], incasso, prezzo,
-                 f"{motivo} {parola}: {euro(abs(esito))}.", adesso)
+        comm_vendita = pos["quantita"] * prezzo * cfg["commissione_percento"] / 100
+        registra(stato, "vendita", pos["moneta"], incasso, prezzo, motivo, adesso, comm_vendita,
+                 dettaglio_vendita(pos["costo"], pos["commissione_acquisto"], comm_vendita, esito))
 
 
 def disponibile(stato, cfg):
@@ -179,10 +194,14 @@ def acquisti(stato, cfg, monete, adesso, ora):
         stato["saldo"] -= spesa
         stato["posizioni"][coppia] = {"moneta": m["moneta"], "quantita": quantita, "costo": spesa,
                                       "prezzo_acquisto": m["compra"], "prezzo_attuale": m["vendi"],
-                                      "massimo": m["compra"]}
+                                      "massimo": m["compra"],
+                                      "commissione_acquisto": spesa * cfg["commissione_percento"] / 100}
         registra(stato, "acquisto", m["moneta"], spesa, m["compra"],
                  f"è in salita ({a['crescita_24h']:+.1f}% in 24 ore, {a['crescita_6h']:+.1f}% in 6 ore) "
-                 f"e gli scambi sono {a['spinta_volume']:.1f} volte la media.", adesso)
+                 f"e gli scambi sono {a['spinta_volume']:.1f} volte la media.", adesso,
+                 spesa * cfg["commissione_percento"] / 100,
+                 f"Commissione: {euro(spesa * cfg['commissione_percento'] / 100)} "
+                 f"({perc(cfg['commissione_percento'])[1:]}), inclusa nell'importo")
 
 
 def chiave_chat(token):

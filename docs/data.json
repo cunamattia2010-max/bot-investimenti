@@ -4,35 +4,39 @@
  "posizioni": {
   "MONEUR": {
    "moneta": "MON",
-   "quantita": 1050.8792497069169,
+   "quantita": 1046.6588511137163,
    "costo": 9.0,
    "prezzo_acquisto": 0.00853,
    "prezzo_attuale": 0.00851,
-   "massimo": 0.00853
+   "massimo": 0.00853,
+   "commissione_acquisto": 0.07200000000000001
   },
   "PEPEEUR": {
    "moneta": "PEPE",
-   "quantita": 2403861.6251005633,
+   "quantita": 2394207.562349155,
    "costo": 9.0,
    "prezzo_acquisto": 3.729e-06,
    "prezzo_attuale": 3.726e-06,
-   "massimo": 3.729e-06
+   "massimo": 3.729e-06,
+   "commissione_acquisto": 0.07200000000000001
   },
   "TRUMPEUR": {
    "moneta": "TRUMP",
-   "quantita": 12.259299781181621,
+   "quantita": 12.210065645514224,
    "costo": 9.0,
    "prezzo_acquisto": 0.7312,
    "prezzo_attuale": 0.7304,
-   "massimo": 0.7312
+   "massimo": 0.7312,
+   "commissione_acquisto": 0.07200000000000001
   },
   "TONEUR": {
    "moneta": "TON",
-   "quantita": 11.402404121350887,
+   "quantita": 11.35661133371494,
    "costo": 8.0,
    "prezzo_acquisto": 0.6988,
    "prezzo_attuale": 0.698,
-   "massimo": 0.6988
+   "massimo": 0.6988,
+   "commissione_acquisto": 0.064
   }
  },
  "operazioni": [
@@ -42,7 +46,9 @@
    "moneta": "TON",
    "euro": 8.0,
    "prezzo": 0.6988,
-   "motivo": "è in salita (+1.8% in 24 ore, +1.5% in 6 ore) e gli scambi sono 2.3 volte la media."
+   "motivo": "è in salita (+1.8% in 24 ore, +1.5% in 6 ore) e gli scambi sono 2.3 volte la media.",
+   "commissione": 0.064,
+   "dettaglio": "Commissione: 0,064 € (0,80%), inclusa nell'importo"
   },
   {
    "quando": "2026-12-25T12:46:02+00:00",
@@ -50,7 +56,9 @@
    "moneta": "TRUMP",
    "euro": 9.0,
    "prezzo": 0.7312,
-   "motivo": "è in salita (+2.2% in 24 ore, +0.4% in 6 ore) e gli scambi sono 3.9 volte la media."
+   "motivo": "è in salita (+2.2% in 24 ore, +0.4% in 6 ore) e gli scambi sono 3.9 volte la media.",
+   "commissione": 0.072,
+   "dettaglio": "Commissione: 0,072 € (0,80%), inclusa nell'importo"
   },
   {
    "quando": "2026-12-25T12:46:02+00:00",
@@ -58,7 +66,9 @@
    "moneta": "PEPE",
    "euro": 9.0,
    "prezzo": 3.729e-06,
-   "motivo": "è in salita (+2.1% in 24 ore, +2.8% in 6 ore) e gli scambi sono 2.0 volte la media."
+   "motivo": "è in salita (+2.1% in 24 ore, +2.8% in 6 ore) e gli scambi sono 2.0 volte la media.",
+   "commissione": 0.072,
+   "dettaglio": "Commissione: 0,072 € (0,80%), inclusa nell'importo"
   },
   {
    "quando": "2026-12-25T12:46:02+00:00",
@@ -66,11 +76,15 @@
    "moneta": "MON",
    "euro": 9.0,
    "prezzo": 0.00853,
-   "motivo": "è in salita (+6.7% in 24 ore, +5.4% in 6 ore) e gli scambi sono 1.0 volte la media."
+   "motivo": "è in salita (+6.7% in 24 ore, +5.4% in 6 ore) e gli scambi sono 1.0 volte la media.",
+   "commissione": 0.072,
+   "dettaglio": "Commissione: 0,072 € (0,80%), inclusa nell'importo"
   }
  ],
  "pause": {},
- "da_inviare": [],
+ "da_inviare": [
+  "ℹ️ Commissioni corrette a 0,80% (prima usavo 0,40%, troppo bassa).\nSui tuoi acquisti:\nMON: 0,072 €\nPEPE: 0,072 €\nTRUMP: 0,072 €\nTON: 0,064 €\nTotale: 0,28 €"
+ ],
  "storico": [
   [
    "2026-12-25T12:19:12+00:00",

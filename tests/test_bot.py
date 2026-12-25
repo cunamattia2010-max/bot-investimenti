@@ -45,6 +45,20 @@ class TestBot(unittest.TestCase):
             self.giro(s, prezzo)
             self.assertGreaterEqual(s["saldo"], 15 - 1e-9)
 
+    def test_commissioni_nel_messaggio(self):
+        s = nuovo()
+        self.giro(s, 10)
+        self.giro(s, 9)
+        testo = next(t for t in s["da_inviare"] if "HO VENDUTO" in t)
+        self.assertIn("Commissioni:", testo)
+        self.assertIn("Risultato finale:", testo)
+        vendita = next(o for o in s["operazioni"] if o["tipo"] == "vendita")
+        acquisto = next(o for o in s["operazioni"] if o["tipo"] == "acquisto" and o["moneta"] == vendita["moneta"])
+        # incasso = quantita * 9, commissione di vendita 0,8%
+        lordo = acquisto["euro"] * 0.992 / 10 * 9
+        self.assertAlmostEqual(vendita["commissione"], lordo * 0.008, places=3)
+        self.assertAlmostEqual(vendita["euro"], lordo * 0.992, places=1)
+
     def test_telegram(self):
         s, inviati = nuovo(), []
         self.giro(s, 10)
