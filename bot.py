@@ -91,9 +91,9 @@ def analizza(coppia):
 def punteggio(a):
     """None = non comprare. Più alto = occasione migliore."""
     in_salita = a["prezzo"] > a["veloce"] > a["lenta"]
-    if not in_salita or not 50 <= a["rsi"] <= 72:
+    if not in_salita or not 45 <= a["rsi"] <= 78:
         return None
-    if not 2 <= a["crescita_24h"] <= 15 or a["crescita_6h"] <= 0 or a["spinta_volume"] < 1.2:
+    if not 0.5 <= a["crescita_24h"] <= 20 or a["crescita_6h"] <= 0 or a["spinta_volume"] < 0.7:
         return None
     return a["crescita_6h"] + a["crescita_24h"] / 3 + min(a["spinta_volume"], 4)
 
