@@ -17,13 +17,23 @@ try {
   const s = await new Request(URL_APP + "data.json?" + Date.now()).loadJSON();
   const diff = s.valore_totale - s.capitale;
   const colore = diff >= 0 ? "#2ecc71" : "#ff5c5c";
-  testo("Portafoglio virtuale", 11, "#aaaaaa");
-  testo(euro(s.valore_totale), 22, "#ffffff", true);
-  testo((diff >= 0 ? "+" : "−") + euro(Math.abs(diff)), 13, colore);
+  const segno = n => (n > 0.004 ? "+" : n < -0.004 ? "−" : "") + euro(Math.abs(n));
+  testo(euro(s.valore_totale) + "   " + segno(diff), 22, colore, true);
+  testo("Commissioni pagate: " + euro(s.commissioni_totali || 0) + " · Liberi: " + euro(s.saldo), 11, "#cccccc");
+
+  const op = s.operazioni[0];
+  if (op) {
+    const i = s.storico.findIndex(p => p[0] >= op.quando);
+    const cambio = i > 0 ? " (" + segno(s.valore_totale - s.storico[i - 1][1]) + ")" : "";
+    const azione = op.tipo === "acquisto" ? "Comprato " : "Venduto ";
+    testo("Ultima: " + azione + op.moneta + " " + euro(op.euro) + cambio, 11, "#ffffff");
+  }
+  const monete = Object.values(s.posizioni).map(p => p.moneta).join(", ");
+  testo("Possiedo: " + (monete || "niente"), 11, "#cccccc");
 
   const v = s.storico.slice(-100).map(p => p[1]);
   if (v.length > 1) {
-    const L = 300, A = 90, min = Math.min(...v), max = Math.max(...v);
+    const L = 600, A = 80, min = Math.min(...v), max = Math.max(...v);
     const tela = new DrawContext();
     tela.size = new Size(L, A);
     tela.opaque = false;
@@ -47,5 +57,5 @@ try {
 }
 
 Script.setWidget(widget);
-if (!config.runsInWidget) await widget.presentSmall();
+if (!config.runsInWidget) await widget.presentMedium();
 Script.complete();
