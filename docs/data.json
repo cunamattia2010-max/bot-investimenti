@@ -1,22 +1,13 @@
 {
  "capitale": 50,
- "saldo": 15.0,
+ "saldo": 15.00279319109027,
  "posizioni": {
-  "MONEUR": {
-   "moneta": "MON",
-   "quantita": 1046.6588511137163,
-   "costo": 9.0,
-   "prezzo_acquisto": 0.00853,
-   "prezzo_attuale": 0.00826,
-   "massimo": 0.00853,
-   "commissione_acquisto": 0.07200000000000001
-  },
   "PEPEEUR": {
    "moneta": "PEPE",
    "quantita": 2394207.562349155,
    "costo": 9.0,
    "prezzo_acquisto": 3.729e-06,
-   "prezzo_attuale": 3.672e-06,
+   "prezzo_attuale": 3.687e-06,
    "massimo": 3.729e-06,
    "commissione_acquisto": 0.07200000000000001
   },
@@ -25,7 +16,7 @@
    "quantita": 12.210065645514224,
    "costo": 9.0,
    "prezzo_acquisto": 0.7312,
-   "prezzo_attuale": 0.7207,
+   "prezzo_attuale": 0.7215,
    "massimo": 0.7312,
    "commissione_acquisto": 0.07200000000000001
   },
@@ -37,9 +28,38 @@
    "prezzo_attuale": 0.6929,
    "massimo": 0.6988,
    "commissione_acquisto": 0.064
+  },
+  "BATEUR": {
+   "moneta": "BAT",
+   "quantita": 131.64569640062598,
+   "costo": 8.48,
+   "prezzo_acquisto": 0.0639,
+   "prezzo_attuale": 0.06367,
+   "massimo": 0.0639,
+   "commissione_acquisto": 0.06784000000000001
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-25T13:48:06+00:00",
+   "tipo": "acquisto",
+   "moneta": "BAT",
+   "euro": 8.48,
+   "prezzo": 0.0639,
+   "motivo": "è in salita (+8.8% in 24 ore, +3.3% in 6 ore) e gli scambi sono 3.0 volte la media.",
+   "commissione": 0.0678,
+   "dettaglio": "Commissione: 0,07 € (0,80%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-25T13:48:06+00:00",
+   "tipo": "vendita",
+   "moneta": "MON",
+   "euro": 8.48,
+   "prezzo": 0.00817,
+   "motivo": "il prezzo è sceso del 4.2% dall'acquisto: limito la perdita.",
+   "commissione": 0.0684,
+   "dettaglio": "Movimento del prezzo: -0,38 € (-4,19%)\nCommissioni: 0,14 € (-1,56%), di cui 0,07 € all'acquisto e 0,07 € alla vendita\nRisultato finale: -0,52 € (-5,75%)"
+  },
   {
    "quando": "2026-12-25T12:46:02+00:00",
    "tipo": "acquisto",
@@ -81,7 +101,9 @@
    "dettaglio": "Commissione: 0,072 € (0,80%), inclusa nell'importo"
   }
  ],
- "pause": {},
+ "pause": {
+  "MONEUR": 1798213686.6550589
+ },
  "da_inviare": [],
  "storico": [
   [
@@ -103,11 +125,15 @@
   [
    "2026-12-25T13:12:52+00:00",
    49.11
+  ],
+  [
+   "2026-12-25T13:48:06+00:00",
+   48.89
   ]
  ],
  "analizzate": 48,
- "valore_totale": 49.11,
+ "valore_totale": 48.89,
  "saldo_minimo": 15,
- "ultimo_controllo": "2026-12-25T13:12:52+00:00",
+ "ultimo_controllo": "2026-12-25T13:48:06+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
