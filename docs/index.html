@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il mio portafoglio virtuale</title>
+<style>
+  :root { color-scheme: light dark; --riquadro: color-mix(in srgb, currentColor 7%, transparent); }
+  body { font-family: system-ui, sans-serif; max-width: 560px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.2rem; } h2 { font-size: 1rem; margin-top: 24px; }
+  .box { background: var(--riquadro); border-radius: 12px; padding: 12px; margin: 8px 0; }
+  .grande { font-size: 2rem; font-weight: 700; }
+  .su { color: #1a9850; } .giu { color: #d73027; }
+  small { opacity: .7; }
+  svg { width: 100%; height: 100px; }
+</style>
+</head>
+<body>
+<h1>Il mio portafoglio virtuale</h1>
+<div id="app">Caricamento…</div>
+<script>
+const euro = x => x.toLocaleString("it-IT", {style: "currency", currency: "EUR"});
+const data = s => new Date(s).toLocaleString("it-IT", {dateStyle: "short", timeStyle: "short"});
+const app = document.getElementById("app");
+function el(tag, testo, classe, dentro = app) {
+  const n = document.createElement(tag);
+  if (testo) n.textContent = testo;
+  if (classe) n.className = classe;
+  dentro.appendChild(n);
+  return n;
+}
+function disegna(punti) {
+  if (punti.length < 2) return;
+  const v = punti.map(p => p[1]), min = Math.min(...v), max = Math.max(...v);
+  const pts = v.map((y, i) => `${i / (v.length - 1) * 300},${max === min ? 50 : 95 - (y - min) / (max - min) * 90}`).join(" ");
+  const box = el("div", "", "box");
+  box.innerHTML = `<svg viewBox="0 0 300 100" preserveAspectRatio="none"><polyline fill="none" stroke="currentColor" stroke-width="2" points="${pts}"/></svg>`;
+}
+async function carica() {
+  try {
+    const r = await fetch("data.json?" + Date.now());
+    if (!r.ok) throw new Error();
+    const s = await r.json();
+    app.replaceChildren();
+    const diff = s.valore_totale - s.capitale;
+    const top = el("div", "", "box");
+    el("div", "Valore totale", "", top);
+    el("div", euro(s.valore_totale), "grande", top);
+    el("div", `${diff >= 0 ? "+" : ""}${euro(diff)} rispetto a ${euro(s.capitale)}`, diff >= 0 ? "su" : "giu", top);
+    el("div", `Saldo libero: ${euro(s.saldo)} (minimo protetto ${euro(s.saldo_minimo)})`, "", top);
+    el("small", `Ultimo controllo: ${data(s.ultimo_controllo)} · ${s.analizzate} monete analizzate`, "", top);
+    disegna(s.storico);
+    el("h2", "Cosa possiedo");
+    const pos = Object.values(s.posizioni);
+    if (!pos.length) el("div", "Niente per ora: aspetto l'occasione giusta.", "box");
+    for (const p of pos) {
+      const v = (p.prezzo_attuale / p.prezzo_acquisto - 1) * 100;
+      const b = el("div", "", "box");
+      el("strong", p.moneta, "", b);
+      el("div", `Investiti ${euro(p.costo)} · ora ${euro(p.quantita * p.prezzo_attuale)}`, "", b);
+      el("div", `Prezzo ${v >= 0 ? "+" : ""}${v.toFixed(1)}% dall'acquisto`, v >= 0 ? "su" : "giu", b);
+    }
+    el("h2", "Operazioni");
+    if (!s.operazioni.length) el("div", "Ancora nessuna.", "box");
+    for (const o of s.operazioni) {
+      const b = el("div", "", "box");
+      el("strong", `${o.tipo === "acquisto" ? "🟢 Acquisto" : "🔴 Vendita"} ${o.moneta} · ${euro(o.euro)}`, "", b);
+      el("div", o.motivo, "", b);
+      el("small", data(o.quando), "", b);
+    }
+    el("p", "Soldi virtuali, prezzi veri di Kraken. Non è un consiglio di investimento.");
+  } catch (e) {
+    app.textContent = "Dati non ancora disponibili: riprova tra qualche minuto.";
+  }
+}
+carica();
+setInterval(carica, 60000);
+</script>
+</body>
+</html>

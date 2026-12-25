@@ -1,0 +1,79 @@
+import json
+import random
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import bot  # noqa: E402
+
+CFG = json.loads((bot.ROOT / "config.json").read_text())
+SALITA = {"prezzo": 110, "veloce": 108, "lenta": 100, "rsi": 60, "crescita_24h": 5, "crescita_6h": 2, "spinta_volume": 2}
+
+
+def monete(prezzo):
+    return {f"M{i}": {"moneta": f"M{i}", "compra": prezzo, "vendi": prezzo, "volume_euro": 1e6} for i in range(6)}
+
+
+def nuovo():
+    return {"capitale": 50, "saldo": 50, "posizioni": {}, "operazioni": [], "pause": {}, "da_inviare": [], "storico": []}
+
+
+@mock.patch("time.sleep", lambda s: None)
+class TestBot(unittest.TestCase):
+    def giro(self, stato, prezzo, analisi=SALITA):
+        with mock.patch.object(bot, "mercato", lambda: monete(prezzo)), \
+             mock.patch.object(bot, "analizza", lambda c: analisi):
+            bot.ciclo(stato, CFG)
+
+    def test_saldo_minimo_e_stop(self):
+        s = nuovo()
+        self.giro(s, 10)
+        self.assertEqual(len(s["posizioni"]), 3)
+        self.assertGreaterEqual(s["saldo"], 15)
+        self.giro(s, 9)
+        self.assertEqual(sum(o["tipo"] == "vendita" for o in s["operazioni"]), 3)
+        self.assertGreaterEqual(s["saldo"], 15)
+
+    def test_caso_casuale_non_scende_sotto_il_minimo(self):
+        random.seed(1)
+        s, prezzo = nuovo(), 10.0
+        for _ in range(2000):
+            prezzo *= random.uniform(0.9, 1.11)
+            s["pause"] = {}
+            self.giro(s, prezzo)
+            self.assertGreaterEqual(s["saldo"], 15 - 1e-9)
+
+    def test_telegram(self):
+        s, inviati = nuovo(), []
+        self.giro(s, 10)
+
+        def finto(url, dati=None):
+            if url.endswith("getUpdates"):
+                return {"result": [{"message": {"chat": {"type": "private", "id": 123456789}}}]}
+            inviati.append(dati)
+            return {"ok": True}
+
+        with mock.patch.object(bot, "scarica", finto), mock.patch.dict("os.environ", {"TELEGRAM_TOKEN": "x:y"}, clear=True):
+            bot.invia_messaggi(s)
+            self.assertEqual(bot.trova_chat(s, "x:y"), "123456789")
+        self.assertEqual(len(inviati), 4)
+        self.assertNotIn("123456789", json.dumps(s))
+
+    def test_lettura_mercato_e_candele(self):
+        def finto(metodo, **p):
+            if metodo == "AssetPairs":
+                return {"XXBTZEUR": {"wsname": "XBT/EUR"}, "USDTEUR": {"wsname": "USDT/EUR"}}
+            if metodo == "Ticker":
+                t = {"a": ["2"], "b": ["1"], "v": ["0", "10"], "p": ["0", "3"]}
+                return {"XXBTZEUR": t, "USDTEUR": t}
+            return {"XXBTZEUR": [[i, 0, 0, 0, str(100 + i), 0, "5"] for i in range(300)], "last": 1}
+
+        with mock.patch.object(bot, "kraken", finto):
+            self.assertEqual(list(bot.mercato()), ["XXBTZEUR"])
+            self.assertEqual(bot.analizza("XXBTZEUR")["prezzo"], 398)
+
+
+if __name__ == "__main__":
+    unittest.main()

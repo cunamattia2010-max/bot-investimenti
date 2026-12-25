@@ -1,0 +1,270 @@
+"""Simulatore di investimento: prezzi veri di Kraken, soldi finti. Nessun ordine reale."""
+import base64
+import hashlib
+import json
+import os
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+STATE = ROOT / "docs" / "data.json"
+API = "https://api.kraken.com/0/public/"
+# valute e stablecoin: non hanno senso per cercare crescita
+ESCLUSE = {"USDT", "USDC", "DAI", "EURT", "EURC", "PYUSD", "TUSD", "USDG", "RLUSD", "USDS", "USDE",
+           "FDUSD", "EURQ", "USDQ", "USDR", "EURR", "EUROP", "GBP", "USD", "CHF", "CAD", "AUD",
+           "JPY", "ZGBP", "ZUSD", "PAXG", "XAUT"}
+
+
+def scarica(url, dati=None):
+    richiesta = urllib.request.Request(url, data=dati, headers={"User-Agent": "bot-investimenti"})
+    with urllib.request.urlopen(richiesta, timeout=30) as risposta:
+        return json.load(risposta)
+
+
+def kraken(metodo, **parametri):
+    risposta = scarica(API + metodo + "?" + urllib.parse.urlencode(parametri))
+    if risposta.get("error"):
+        raise RuntimeError(f"Kraken: {risposta['error']}")
+    return risposta["result"]
+
+
+def mercato():
+    """Tutte le coppie in euro, con prezzo di acquisto, di vendita e volume."""
+    coppie = kraken("AssetPairs")
+    prezzi = kraken("Ticker")
+    risultato = {}
+    for chiave, info in coppie.items():
+        nome = info.get("wsname", "")
+        if not nome.endswith("/EUR") or info.get("status", "online") != "online" or chiave not in prezzi:
+            continue
+        moneta = nome.split("/")[0]
+        if moneta in ESCLUSE:
+            continue
+        t = prezzi[chiave]
+        risultato[chiave] = {
+            "moneta": "BTC" if moneta == "XBT" else moneta,
+            "compra": float(t["a"][0]),
+            "vendi": float(t["b"][0]),
+            "volume_euro": float(t["v"][1]) * float(t["p"][1]),
+        }
+    return risultato
+
+
+def media(valori, periodo):
+    k = 2 / (periodo + 1)
+    m = valori[0]
+    for v in valori[1:]:
+        m = v * k + m * (1 - k)
+    return m
+
+
+def rsi(chiusure, periodo=14):
+    diff = [b - a for a, b in zip(chiusure[-periodo - 1:], chiusure[-periodo:])]
+    su = sum(d for d in diff if d > 0)
+    giu = -sum(d for d in diff if d < 0)
+    return 100 * su / (su + giu) if su + giu else 50
+
+
+def analizza(coppia):
+    """Indicatori calcolati sulle candele orarie già chiuse."""
+    risultato = kraken("OHLC", pair=coppia, interval=60)
+    candele = next(v for k, v in risultato.items() if k != "last")[:-1]
+    if len(candele) < 72:
+        return None
+    chiusure = [float(c[4]) for c in candele]
+    volumi = [float(c[6]) for c in candele]
+    media_volume = sum(volumi[-72:]) / 72
+    return {
+        "prezzo": chiusure[-1],
+        "veloce": media(chiusure[-100:], 12),
+        "lenta": media(chiusure[-200:], 48),
+        "rsi": rsi(chiusure),
+        "crescita_24h": (chiusure[-1] / chiusure[-25] - 1) * 100,
+        "crescita_6h": (chiusure[-1] / chiusure[-7] - 1) * 100,
+        "spinta_volume": (sum(volumi[-6:]) / 6) / media_volume if media_volume else 0,
+    }
+
+
+def punteggio(a):
+    """None = non comprare. Più alto = occasione migliore."""
+    in_salita = a["prezzo"] > a["veloce"] > a["lenta"]
+    if not in_salita or not 50 <= a["rsi"] <= 72:
+        return None
+    if not 2 <= a["crescita_24h"] <= 15 or a["crescita_6h"] <= 0 or a["spinta_volume"] < 1.2:
+        return None
+    return a["crescita_6h"] + a["crescita_24h"] / 3 + min(a["spinta_volume"], 4)
+
+
+def euro(x):
+    return f"{x:.2f}".replace(".", ",") + " €"
+
+
+def registra(stato, tipo, moneta, importo, prezzo, motivo, adesso):
+    stato["operazioni"].insert(0, {"quando": adesso, "tipo": tipo, "moneta": moneta,
+                                   "euro": round(importo, 2), "prezzo": prezzo, "motivo": motivo})
+    del stato["operazioni"][200:]
+    icona = "🟢 HO COMPRATO" if tipo == "acquisto" else "🔴 HO VENDUTO"
+    stato["da_inviare"].append(f"{icona} {moneta} per {euro(importo)} (soldi virtuali)\n"
+                               f"Prezzo: {prezzo:g} €\nPerché: {motivo}\nSaldo libero: {euro(stato['saldo'])}")
+
+
+def vendite(stato, cfg, monete, adesso, ora):
+    for coppia, pos in list(stato["posizioni"].items()):
+        if coppia not in monete:
+            continue
+        prezzo = monete[coppia]["vendi"]
+        pos["massimo"] = max(pos["massimo"], prezzo)
+        pos["prezzo_attuale"] = prezzo
+        variazione = (prezzo / pos["prezzo_acquisto"] - 1) * 100
+        guadagno_massimo = (pos["massimo"] / pos["prezzo_acquisto"] - 1) * 100
+        calo = (1 - prezzo / pos["massimo"]) * 100
+        motivo = None
+        if variazione <= -cfg["stop_perdita_percento"]:
+            motivo = f"il prezzo è sceso del {-variazione:.1f}% dall'acquisto: limito la perdita."
+        elif guadagno_massimo >= cfg["attiva_protezione_guadagno_percento"] and calo >= cfg["calo_dal_massimo_percento"]:
+            motivo = f"era salito e ora ha perso il {calo:.1f}% dal massimo: proteggo il risultato."
+        else:
+            a = analizza(coppia)
+            if a and a["veloce"] < a["lenta"]:
+                motivo = "l'andamento si è girato al ribasso."
+        if not motivo:
+            continue
+        incasso = pos["quantita"] * prezzo * (1 - cfg["commissione_percento"] / 100)
+        esito = incasso - pos["costo"]
+        stato["saldo"] += incasso
+        del stato["posizioni"][coppia]
+        stato["pause"][coppia] = ora + cfg["ore_pausa_dopo_vendita"] * 3600
+        parola = "Guadagno" if esito >= 0 else "Perdita"
+        registra(stato, "vendita", pos["moneta"], incasso, prezzo,
+                 f"{motivo} {parola}: {euro(abs(esito))}.", adesso)
+
+
+def disponibile(stato, cfg):
+    """Quanto si può spendere (commissione compresa) senza toccare il saldo minimo."""
+    spesa = min(cfg["importo_per_acquisto"], stato["saldo"] - cfg["saldo_minimo"])
+    return int(spesa * 100) / 100
+
+
+def acquisti(stato, cfg, monete, adesso, ora):
+    liquide = sorted((c for c, m in monete.items() if m["volume_euro"] >= cfg["volume_minimo_24h_euro"]),
+                     key=lambda c: monete[c]["volume_euro"], reverse=True)[:cfg["monete_da_analizzare"]]
+    stato["analizzate"] = len(liquide)
+    if len(stato["posizioni"]) >= cfg["max_posizioni"] or disponibile(stato, cfg) < cfg["acquisto_minimo"]:
+        return
+    candidate = []
+    for coppia in liquide:
+        if coppia in stato["posizioni"] or stato["pause"].get(coppia, 0) > ora:
+            continue
+        m = monete[coppia]
+        if (m["compra"] - m["vendi"]) / m["compra"] > 0.01:  # differenza troppo alta
+            continue
+        try:
+            a = analizza(coppia)
+        except Exception as errore:
+            print(f"Analisi saltata per {coppia}: {errore}")
+            continue
+        time.sleep(1)  # rispetta i limiti di Kraken
+        voto = punteggio(a) if a else None
+        if voto is not None:
+            candidate.append((voto, coppia, a))
+    for _, coppia, a in sorted(candidate, reverse=True):
+        spesa = disponibile(stato, cfg)
+        if len(stato["posizioni"]) >= cfg["max_posizioni"] or spesa < cfg["acquisto_minimo"]:
+            break
+        m = monete[coppia]
+        quantita = spesa * (1 - cfg["commissione_percento"] / 100) / m["compra"]
+        stato["saldo"] -= spesa
+        stato["posizioni"][coppia] = {"moneta": m["moneta"], "quantita": quantita, "costo": spesa,
+                                      "prezzo_acquisto": m["compra"], "prezzo_attuale": m["vendi"],
+                                      "massimo": m["compra"]}
+        registra(stato, "acquisto", m["moneta"], spesa, m["compra"],
+                 f"è in salita ({a['crescita_24h']:+.1f}% in 24 ore, {a['crescita_6h']:+.1f}% in 6 ore) "
+                 f"e gli scambi sono {a['spinta_volume']:.1f} volte la media.", adesso)
+
+
+def chiave_chat(token):
+    return hashlib.sha256(token.encode()).digest()
+
+
+def trova_chat(stato, token):
+    """Il numero della chat viene salvato cifrato, perché il progetto è pubblico."""
+    if os.environ.get("TELEGRAM_CHAT_ID"):
+        return os.environ["TELEGRAM_CHAT_ID"].strip()
+    chiave = chiave_chat(token)
+    if stato.get("chat"):
+        dati = base64.b64decode(stato["chat"])
+        testo = bytes(a ^ b for a, b in zip(dati, chiave))
+        if testo.lstrip(b"-").isdigit():
+            return testo.decode()
+    for u in scarica(f"https://api.telegram.org/bot{token}/getUpdates").get("result", []):
+        chat = u.get("message", {}).get("chat", {})
+        if chat.get("type") == "private":
+            numero = str(chat["id"])
+            stato["chat"] = base64.b64encode(bytes(a ^ b for a, b in zip(numero.encode(), chiave))).decode()
+            stato["da_inviare"].insert(0, "✅ Collegamento riuscito! Ti scriverò solo quando compro o vendo "
+                                          "(soldi virtuali).")
+            return numero
+    return None
+
+
+def invia_messaggi(stato):
+    token = os.environ.get("TELEGRAM_TOKEN", "").strip()
+    if not token:
+        print("Manca il segreto TELEGRAM_TOKEN.")
+        return
+    try:
+        chat = trova_chat(stato, token)
+        if not chat:
+            print("Chat non trovata: apri il tuo bot su Telegram e scrivi 'ciao'.")
+            return
+        while stato["da_inviare"]:
+            dati = urllib.parse.urlencode({"chat_id": chat, "text": stato["da_inviare"][0]}).encode()
+            scarica(f"https://api.telegram.org/bot{token}/sendMessage", dati)
+            stato["da_inviare"].pop(0)
+        print("Telegram a posto.")
+    except Exception as errore:  # non stampare l'indirizzo: contiene il token
+        print(f"Telegram non raggiunto: {type(errore).__name__} {getattr(errore, 'code', '')}")
+
+
+def carica(cfg):
+    if STATE.exists():
+        stato = json.loads(STATE.read_text(encoding="utf-8"))
+    else:
+        stato = {"capitale": cfg["capitale_iniziale"], "saldo": cfg["capitale_iniziale"], "posizioni": {},
+                 "operazioni": [], "pause": {}, "da_inviare": [], "storico": []}
+    # se cambia il capitale in config.json, la differenza si aggiunge (o toglie) al saldo
+    stato["saldo"] += cfg["capitale_iniziale"] - stato["capitale"]
+    stato["capitale"] = cfg["capitale_iniziale"]
+    return stato
+
+
+def ciclo(stato, cfg):
+    ora = time.time()
+    adesso = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    monete = mercato()
+    vendite(stato, cfg, monete, adesso, ora)
+    acquisti(stato, cfg, monete, adesso, ora)
+    stato["valore_totale"] = round(stato["saldo"] + sum(
+        p["quantita"] * p["prezzo_attuale"] for p in stato["posizioni"].values()), 2)
+    stato["saldo_minimo"] = cfg["saldo_minimo"]
+    stato["ultimo_controllo"] = adesso
+    stato["storico"] = (stato["storico"] + [[adesso, stato["valore_totale"]]])[-700:]
+
+
+def main():
+    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    stato = carica(cfg)
+    ciclo(stato, cfg)
+    invia_messaggi(stato)
+    del stato["da_inviare"][:-50]
+    STATE.parent.mkdir(exist_ok=True)
+    STATE.write_text(json.dumps(stato, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Analizzate {stato['analizzate']} monete. Saldo {euro(stato['saldo'])}, "
+          f"valore totale {euro(stato['valore_totale'])}.")
+
+
+if __name__ == "__main__":
+    main()
