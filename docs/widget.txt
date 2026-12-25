@@ -1,0 +1,51 @@
+// Widget per l'app Scriptable: valore del portafoglio virtuale e grafico
+const URL_APP = "https://cunamattia2010-max.github.io/bot-investimenti/";
+const widget = new ListWidget();
+widget.backgroundColor = new Color("#111111");
+widget.url = URL_APP;
+
+function testo(t, dimensione, colore, grassetto) {
+  const x = widget.addText(t);
+  x.font = grassetto ? Font.boldSystemFont(dimensione) : Font.systemFont(dimensione);
+  x.textColor = new Color(colore);
+  x.minimumScaleFactor = 0.6;
+  x.lineLimit = 1;
+}
+const euro = n => n.toFixed(2).replace(".", ",") + " €";
+
+try {
+  const s = await new Request(URL_APP + "data.json?" + Date.now()).loadJSON();
+  const diff = s.valore_totale - s.capitale;
+  const colore = diff >= 0 ? "#2ecc71" : "#ff5c5c";
+  testo("Portafoglio virtuale", 11, "#aaaaaa");
+  testo(euro(s.valore_totale), 22, "#ffffff", true);
+  testo((diff >= 0 ? "+" : "−") + euro(Math.abs(diff)), 13, colore);
+
+  const v = s.storico.slice(-100).map(p => p[1]);
+  if (v.length > 1) {
+    const L = 300, A = 90, min = Math.min(...v), max = Math.max(...v);
+    const tela = new DrawContext();
+    tela.size = new Size(L, A);
+    tela.opaque = false;
+    tela.respectScreenScale = true;
+    const punto = (y, i) => new Point(i / (v.length - 1) * L, max === min ? A / 2 : A - 4 - (y - min) / (max - min) * (A - 8));
+    const linea = new Path();
+    linea.move(punto(v[0], 0));
+    v.forEach((y, i) => linea.addLine(punto(y, i)));
+    tela.addPath(linea);
+    tela.setStrokeColor(new Color(colore));
+    tela.setLineWidth(3);
+    tela.strokePath();
+    widget.addSpacer(4);
+    widget.addImage(tela.getImage());
+  }
+  widget.addSpacer(2);
+  const ora = new Date(s.ultimo_controllo);
+  testo("Aggiornato " + ora.toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"}), 9, "#888888");
+} catch (e) {
+  testo("Dati non disponibili", 13, "#ffffff");
+}
+
+Script.setWidget(widget);
+if (!config.runsInWidget) await widget.presentSmall();
+Script.complete();
