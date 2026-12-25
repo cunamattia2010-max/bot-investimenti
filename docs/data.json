@@ -1,0 +1,18 @@
+{
+ "capitale": 50,
+ "saldo": 50,
+ "posizioni": {},
+ "operazioni": [],
+ "pause": {},
+ "da_inviare": [],
+ "storico": [
+  [
+   "2026-12-25T12:19:12+00:00",
+   50
+  ]
+ ],
+ "analizzate": 32,
+ "valore_totale": 50,
+ "saldo_minimo": 15,
+ "ultimo_controllo": "2026-12-25T12:19:12+00:00"
+}
