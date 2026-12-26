@@ -31,10 +31,10 @@ class TestBot(unittest.TestCase):
     def test_saldo_minimo_e_stop(self):
         s = nuovo()
         self.giro(s, 10)
-        self.assertEqual(len(s["posizioni"]), CFG["max_posizioni"])
+        self.assertEqual(len(s["posizioni"]), 6)
         self.assertGreaterEqual(s["saldo"], 15)
         self.giro(s, 9)
-        self.assertEqual(sum(o["tipo"] == "vendita" for o in s["operazioni"]), CFG["max_posizioni"])
+        self.assertEqual(sum(o["tipo"] == "vendita" for o in s["operazioni"]), 6)
         self.assertGreaterEqual(s["saldo"], 15)
 
     def test_caso_casuale_non_scende_sotto_il_minimo(self):
@@ -70,7 +70,7 @@ class TestBot(unittest.TestCase):
         for p in s["posizioni"].values():
             p["aperta"] -= 4 * 3600
         self.giro(s, 10)
-        self.assertEqual(sum("ferma" in o["motivo"] for o in s["operazioni"]), CFG["max_posizioni"])
+        self.assertEqual(sum("ferma" in o["motivo"] for o in s["operazioni"]), 6)
 
     def test_telegram(self):
         s, inviati = nuovo(), []
@@ -85,7 +85,7 @@ class TestBot(unittest.TestCase):
         with mock.patch.object(bot, "scarica", finto), mock.patch.dict("os.environ", {"TELEGRAM_TOKEN": "x:y"}, clear=True):
             bot.invia_messaggi(s)
             self.assertEqual(bot.trova_chat(s, "x:y"), "123456789")
-        self.assertEqual(len(inviati), CFG["max_posizioni"] + 1)
+        self.assertEqual(len(inviati), 6 + 1)
         self.assertNotIn("123456789", json.dumps(s))
 
     def test_lettura_mercato_e_candele(self):
@@ -94,11 +94,14 @@ class TestBot(unittest.TestCase):
         def finto(percorso, **p):
             if percorso == "tickers":
                 t = {"ask": "2", "bid": "1", "volume_24h": "10", "quote_volume_24h": ""}
-                return [dict(t, symbol="BTC/EUR"), dict(t, symbol="BTC/USD"), dict(t, symbol="USDT-EUR")]
+                return [dict(t, symbol="BTC/EUR"), dict(t, symbol="BTC/USD", bid="2", ask="4"), dict(t, symbol="USDT-EUR"),
+                        dict(t, symbol="ABC-USD", bid="10", ask="12")]
             return [{"start": inizio + i * 900000, "close": str(100 + i), "volume": "5"} for i in range(300)]
 
         with mock.patch.object(bot, "revolut", finto):
-            self.assertEqual(list(bot.mercato()), ["BTC-EUR"])
+            m = bot.mercato()
+            self.assertEqual(sorted(m), ["ABC-USD", "BTC-EUR"])
+            self.assertEqual((m["ABC-USD"]["compra"], m["ABC-USD"]["vendi"]), (6, 5))
             self.assertEqual(bot.analizza("BTC-EUR", 15)["prezzo"], 399)
 
 

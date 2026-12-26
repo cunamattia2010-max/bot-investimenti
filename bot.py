@@ -39,20 +39,28 @@ def revolut(percorso, **parametri):
 
 
 def mercato():
-    """Tutte le coppie in euro di Revolut X, con prezzo di acquisto, di vendita e volume."""
+    """Tutte le monete di Revolut X. Quelle quotate solo in dollari vengono convertite in euro."""
+    righe = {t.get("symbol", "").replace("/", "-"): t for t in revolut("tickers")}
+    # cambio dollaro/euro ricavato dal prezzo di Bitcoin nelle due valute
+    cambio = None
+    if "BTC-EUR" in righe and "BTC-USD" in righe:
+        cambio = float(righe["BTC-EUR"]["bid"]) / float(righe["BTC-USD"]["bid"])
     risultato = {}
-    for t in revolut("tickers"):
-        nome = t.get("symbol", "").replace("/", "-")
-        if not nome.endswith("-EUR"):
+    for nome, t in righe.items():
+        moneta, _, valuta = nome.partition("-")
+        if valuta == "EUR":
+            tasso = 1
+        elif valuta == "USD" and cambio and f"{moneta}-EUR" not in righe:
+            tasso = cambio
+        else:
             continue
-        moneta = nome.split("-")[0]
-        compra, vendi_a = float(t.get("ask") or 0), float(t.get("bid") or 0)
+        compra, vendi_a = float(t.get("ask") or 0) * tasso, float(t.get("bid") or 0) * tasso
         if moneta in ESCLUSE or compra <= 0 or vendi_a <= 0:
             continue
-        volume = float(t.get("quote_volume_24h") or 0) or float(t.get("volume_24h") or 0) * vendi_a
+        volume = float(t.get("quote_volume_24h") or 0) * tasso or float(t.get("volume_24h") or 0) * vendi_a
         risultato[nome] = {"moneta": moneta, "compra": compra, "vendi": vendi_a, "volume_euro": volume}
     if not risultato:
-        raise RuntimeError("Revolut X non ha restituito coppie in euro.")
+        raise RuntimeError("Revolut X non ha restituito monete.")
     return risultato
 
 
@@ -220,6 +228,7 @@ def disponibile(stato, cfg):
 def acquisti(stato, cfg, monete, adesso, ora):
     liquide = liquide_in_ordine(cfg, monete)
     stato["analizzate"] = len(liquide)
+    print(f"Monete disponibili: {len(monete)}")
     if len(stato["posizioni"]) >= cfg["max_posizioni"] or disponibile(stato, cfg) < cfg["acquisto_minimo"]:
         return
     candidate = []
