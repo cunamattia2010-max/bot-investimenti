@@ -1,19 +1,39 @@
 {
  "capitale": 50,
- "saldo": 40.36549510050488,
+ "saldo": 31.36549510050488,
  "posizioni": {
   "NEAR-EUR": {
    "moneta": "NEAR",
    "quantita": 4.243263649662592,
    "costo": 9.0,
    "prezzo_acquisto": 2.1191,
-   "prezzo_attuale": 2.1174,
+   "prezzo_attuale": 2.1126,
    "massimo": 2.1191,
    "aperta": 1798255252.8235757,
+   "commissione_acquisto": 0.0081
+  },
+  "TIA-EUR": {
+   "moneta": "TIA",
+   "quantita": 38.47625160462131,
+   "costo": 9.0,
+   "prezzo_acquisto": 0.2337,
+   "prezzo_attuale": 0.233,
+   "massimo": 0.2337,
+   "aperta": 1798257040.1103103,
    "commissione_acquisto": 0.0081
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-26T03:50:40+00:00",
+   "tipo": "acquisto",
+   "moneta": "TIA",
+   "euro": 9.0,
+   "prezzo": 0.2337,
+   "motivo": "è in salita (+3.4% in 24 ore, +0.2% in 6 ore) e gli scambi sono 2.5 volte la media.",
+   "commissione": 0.0081,
+   "dettaglio": "Commissione: 0,008 € (0,09%), inclusa nell'importo"
+  },
   {
    "quando": "2026-12-26T03:20:52+00:00",
    "tipo": "acquisto",
@@ -311,13 +331,17 @@
   [
    "2026-12-26T03:40:46+00:00",
    49.35
+  ],
+  [
+   "2026-12-26T03:50:40+00:00",
+   49.29
   ]
  ],
- "commissioni_totali": 0.13335107685962802,
+ "commissioni_totali": 0.14145107685962802,
  "da_inviare": [],
- "valore_totale": 49.35,
+ "valore_totale": 49.29,
  "saldo_minimo": 15,
  "analizzate": 38,
- "ultimo_controllo": "2026-12-26T03:40:46+00:00",
+ "ultimo_controllo": "2026-12-26T03:50:40+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
