@@ -12,7 +12,14 @@
   .grande { font-size: 2rem; font-weight: 700; }
   .su { color: #1a9850; } .giu { color: #d73027; }
   small { opacity: .7; }
-  svg { width: 100%; height: 100px; }
+  .grafico { display: block; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .grafico text { font-size: 11px; fill: currentColor; opacity: .7; }
+  .griglia { stroke: currentColor; opacity: .15; }
+  .cursore { stroke: currentColor; opacity: .5; stroke-dasharray: 3 3; }
+  .periodi { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+  .periodi button { font: inherit; font-size: .8rem; color: inherit; background: none; border: 1px solid var(--riquadro); border-radius: 8px; padding: 4px 8px; }
+  .periodi button.attivo { background: var(--riquadro); font-weight: 700; }
+  .lettura { margin-bottom: 4px; } .valore { font-size: 1.4rem; font-weight: 700; }
   table { width: 100%; border-collapse: collapse; }
   td { padding: 6px 4px; vertical-align: top; border-bottom: 1px solid var(--riquadro); }
 </style>
@@ -31,12 +38,91 @@ function el(tag, testo, classe, dentro = app) {
   dentro.appendChild(n);
   return n;
 }
-function disegna(punti) {
-  if (punti.length < 2) return;
-  const v = punti.map(p => p[1]), min = Math.min(...v), max = Math.max(...v);
-  const pts = v.map((y, i) => `${i / (v.length - 1) * 300},${max === min ? 50 : 95 - (y - min) / (max - min) * 90}`).join(" ");
+// periodo scelto (in ore, 0 = tutto) e momento toccato: restano anche quando la pagina si aggiorna
+let periodo = 0, scelto = null, toccando = false;
+const NS = "http://www.w3.org/2000/svg";
+function svg(tag, attr, dentro, testo) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attr) n.setAttribute(k, attr[k]);
+  if (testo) n.textContent = testo;
+  dentro.appendChild(n);
+  return n;
+}
+const soloOra = t => new Date(t).toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"});
+const soloGiorno = t => new Date(t).toLocaleDateString("it-IT", {day: "numeric", month: "short"});
+const momento = t => new Date(t).toLocaleDateString("it-IT", {weekday: "long", day: "numeric", month: "long"}) + ", ore " + soloOra(t);
+
+function disegna(storico, capitale) {
+  if (storico.length < 2) return;
   const box = el("div", "", "box");
-  box.innerHTML = `<svg viewBox="0 0 300 100" preserveAspectRatio="none"><polyline fill="none" stroke="currentColor" stroke-width="2" points="${pts}"/></svg>`;
+  const bottoni = el("div", "", "periodi", box);
+  const lettura = el("div", "", "lettura", box);
+  const area = el("div", "", "", box);
+  const tutti = storico.map(p => [Date.parse(p[0]), p[1]]);
+
+  function grafico() {
+    area.replaceChildren();
+    const fine = tutti[tutti.length - 1][0];
+    let punti = periodo ? tutti.filter(p => p[0] >= fine - periodo * 3600000) : tutti;
+    if (punti.length < 2) punti = tutti.slice(-2);
+    const L = area.clientWidth || 320, A = 220, sx = 52, dx = 8, su = 8, giu = 36;
+    const t0 = punti[0][0], t1 = punti[punti.length - 1][0];
+    let min = Math.min(...punti.map(p => p[1])), max = Math.max(...punti.map(p => p[1]));
+    const margine = Math.max((max - min) * 0.1, 0.05);
+    min -= margine; max += margine;
+    const X = t => sx + (t - t0) / (t1 - t0 || 1) * (L - sx - dx);
+    const Y = v => su + (max - v) / (max - min) * (A - su - giu);
+    const g = svg("svg", {width: L, height: A, class: "grafico"}, area);
+    // scala verticale: soldi
+    for (let i = 0; i <= 4; i++) {
+      const v = min + (max - min) * i / 4;
+      svg("line", {x1: sx, x2: L - dx, y1: Y(v), y2: Y(v), class: "griglia"}, g);
+      svg("text", {x: sx - 6, y: Y(v) + 4, "text-anchor": "end"}, g, v.toFixed(2).replace(".", ",") + " €");
+    }
+    // scala orizzontale: ora e giorno
+    for (let i = 0; i <= 3; i++) {
+      const t = t0 + (t1 - t0) * i / 3, ancora = i === 0 ? "start" : i === 3 ? "end" : "middle";
+      svg("line", {x1: X(t), x2: X(t), y1: su, y2: A - giu, class: "griglia"}, g);
+      svg("text", {x: X(t), y: A - giu + 15, "text-anchor": ancora}, g, soloOra(t));
+      svg("text", {x: X(t), y: A - giu + 29, "text-anchor": ancora}, g, soloGiorno(t));
+    }
+    const colore = punti[punti.length - 1][1] >= punti[0][1] ? "#1a9850" : "#d73027";
+    svg("polyline", {fill: "none", stroke: colore, "stroke-width": 2,
+                     points: punti.map(p => `${X(p[0])},${Y(p[1])}`).join(" ")}, g);
+    const riga = svg("line", {y1: su, y2: A - giu, class: "cursore"}, g);
+    const punto = svg("circle", {r: 6, fill: colore, stroke: "Canvas", "stroke-width": 2}, g);
+
+    function mostra(p) {
+      riga.setAttribute("x1", X(p[0])); riga.setAttribute("x2", X(p[0]));
+      punto.setAttribute("cx", X(p[0])); punto.setAttribute("cy", Y(p[1]));
+      const d = p[1] - capitale;
+      lettura.replaceChildren();
+      el("div", euro(p[1]), "valore", lettura);
+      el("div", momento(p[0]), "", lettura);
+      el("small", `${conSegno(d)} rispetto ai ${euro(capitale)} di partenza`, d > 0.004 ? "su" : d < -0.004 ? "giu" : "", lettura);
+    }
+    const vicino = t => punti.reduce((m, p) => Math.abs(p[0] - t) < Math.abs(m[0] - t) ? p : m);
+    mostra(scelto === null ? punti[punti.length - 1] : vicino(scelto));
+
+    const tocca = e => {
+      const x = e.clientX - g.getBoundingClientRect().left;
+      scelto = t0 + (x - sx) / (L - sx - dx) * (t1 - t0);
+      mostra(vicino(scelto));
+    };
+    g.addEventListener("pointerdown", e => { toccando = true; g.setPointerCapture(e.pointerId); tocca(e); });
+    g.addEventListener("pointermove", e => { if (toccando || e.pointerType === "mouse") tocca(e); });
+    for (const fineTocco of ["pointerup", "pointercancel"]) g.addEventListener(fineTocco, () => toccando = false);
+  }
+
+  for (const [nome, ore] of [["1 ora", 1], ["6 ore", 6], ["1 giorno", 24], ["1 settimana", 168], ["Tutto", 0]]) {
+    const b = el("button", nome, ore === periodo ? "attivo" : "", bottoni);
+    b.onclick = () => {
+      periodo = ore; scelto = null;
+      for (const altro of bottoni.children) altro.className = altro === b ? "attivo" : "";
+      grafico();
+    };
+  }
+  grafico();
 }
 const euroComm = x => x.toLocaleString("it-IT", {style: "currency", currency: "EUR", maximumFractionDigits: 3});
 const conSegno = x => (x > 0.004 ? "+" : "") + euro(Math.abs(x) < 0.005 ? 0 : x);
@@ -70,7 +156,7 @@ async function carica() {
     el("div", `Saldo libero: ${euro(s.saldo)} (minimo protetto ${euro(s.saldo_minimo)})`, "", top);
     el("small", `Ultimo controllo: ${data(s.ultimo_controllo)} · ${s.analizzate} monete analizzate`, "", top);
     el("div", `Commissioni pagate in totale: ${euroComm(s.commissioni_totali || 0)}`, "", top);
-    disegna(s.storico);
+    disegna(s.storico, s.capitale);
     dallUltima(s);
     el("h2", "Cosa possiedo");
     const pos = Object.values(s.posizioni);
@@ -106,7 +192,7 @@ async function carica() {
   }
 }
 carica();
-setInterval(carica, 60000);
+setInterval(() => { if (!toccando) carica(); }, 60000);
 </script>
 </body>
 </html>

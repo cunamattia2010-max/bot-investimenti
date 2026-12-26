@@ -388,7 +388,7 @@ def ciclo(stato, cfg):
     stato["saldo_minimo"] = cfg["saldo_minimo"]
     stato["ultimo_controllo"] = adesso
     stato["regole"] = regole(cfg)
-    stato["storico"] = (stato["storico"] + [[adesso, stato["valore_totale"]]])[-700:]
+    stato["storico"] = (stato["storico"] + [[adesso, stato["valore_totale"]]])[-4500:]
 
 
 def main():
