@@ -1,49 +1,129 @@
 {
  "capitale": 50,
- "saldo": 15.0,
+ "saldo": 15.002868796544977,
  "posizioni": {
-  "DASH-EUR": {
-   "moneta": "DASH",
-   "quantita": 0.3157933553417152,
+  "INJ-EUR": {
+   "moneta": "INJ",
+   "quantita": 1.827993494612726,
    "costo": 9.0,
-   "prezzo_acquisto": 28.474,
-   "prezzo_attuale": 28.373,
-   "massimo": 28.474,
-   "aperta": 1798239952.5265195,
+   "prezzo_acquisto": 4.919,
+   "prezzo_attuale": 4.903,
+   "massimo": 4.919,
+   "aperta": 1798247442.869365,
    "commissione_acquisto": 0.0081
   },
-  "LINK-EUR": {
-   "moneta": "LINK",
-   "quantita": 1.2111934267241378,
+  "SUI-EUR": {
+   "moneta": "SUI",
+   "quantita": 16.3906306963179,
    "costo": 9.0,
-   "prezzo_acquisto": 7.424,
-   "prezzo_attuale": 7.436,
-   "massimo": 7.45,
-   "aperta": 1798239952.5265195,
+   "prezzo_acquisto": 0.5486,
+   "prezzo_attuale": 0.5473,
+   "massimo": 0.5486,
+   "aperta": 1798247442.869365,
    "commissione_acquisto": 0.0081
   },
-  "ICP-EUR": {
-   "moneta": "ICP",
-   "quantita": 6.5092659620674675,
+  "AAVE-EUR": {
+   "moneta": "AAVE",
+   "quantita": 0.10080605381165918,
    "costo": 9.0,
-   "prezzo_acquisto": 1.3814,
-   "prezzo_attuale": 1.3813,
-   "massimo": 1.3847,
-   "aperta": 1798239952.5265195,
+   "prezzo_acquisto": 89.2,
+   "prezzo_attuale": 89.105,
+   "massimo": 89.2,
+   "aperta": 1798247442.869365,
    "commissione_acquisto": 0.0081
   },
-  "BTC-EUR": {
-   "moneta": "BTC",
-   "quantita": 0.0001707337913120749,
-   "costo": 8.0,
-   "prezzo_acquisto": 46814.4,
-   "prezzo_attuale": 46579.55,
-   "massimo": 46814.4,
-   "aperta": 1798239952.5265195,
-   "commissione_acquisto": 0.0072
+  "PEPE-EUR": {
+   "moneta": "PEPE",
+   "quantita": 2128737.3094728864,
+   "costo": 7.87,
+   "prezzo_acquisto": 3.6937e-06,
+   "prezzo_attuale": 3.6807e-06,
+   "massimo": 3.6937e-06,
+   "aperta": 1798247442.869365,
+   "commissione_acquisto": 0.007082999999999999
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-26T01:10:42+00:00",
+   "tipo": "acquisto",
+   "moneta": "PEPE",
+   "euro": 7.87,
+   "prezzo": 3.6937e-06,
+   "motivo": "è in salita (+1.1% in 24 ore, +0.7% in 6 ore) e gli scambi sono 0.8 volte la media.",
+   "commissione": 0.0071,
+   "dettaglio": "Commissione: 0,007 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T01:10:42+00:00",
+   "tipo": "acquisto",
+   "moneta": "AAVE",
+   "euro": 9.0,
+   "prezzo": 89.2,
+   "motivo": "è in salita (+1.4% in 24 ore, +1.0% in 6 ore) e gli scambi sono 1.6 volte la media.",
+   "commissione": 0.0081,
+   "dettaglio": "Commissione: 0,008 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T01:10:42+00:00",
+   "tipo": "acquisto",
+   "moneta": "SUI",
+   "euro": 9.0,
+   "prezzo": 0.5486,
+   "motivo": "è in salita (+1.0% in 24 ore, +1.0% in 6 ore) e gli scambi sono 2.0 volte la media.",
+   "commissione": 0.0081,
+   "dettaglio": "Commissione: 0,008 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T01:10:42+00:00",
+   "tipo": "acquisto",
+   "moneta": "INJ",
+   "euro": 9.0,
+   "prezzo": 4.919,
+   "motivo": "è in salita (+2.1% in 24 ore, +1.6% in 6 ore) e gli scambi sono 1.0 volte la media.",
+   "commissione": 0.0081,
+   "dettaglio": "Commissione: 0,008 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T01:10:42+00:00",
+   "tipo": "vendita",
+   "moneta": "BTC",
+   "euro": 7.94,
+   "prezzo": 46528.03,
+   "motivo": "è ferma da oltre 2 ore: libero i soldi per cercare di meglio.",
+   "commissione": 0.0071,
+   "dettaglio": "Movimento del prezzo: -0,05 € (-0,61%)\nCommissioni: 0,014 € (-0,18%), di cui 0,007 € all'acquisto e 0,007 € alla vendita\nRisultato finale: -0,06 € (-0,79%)"
+  },
+  {
+   "quando": "2026-12-26T01:10:42+00:00",
+   "tipo": "vendita",
+   "moneta": "ICP",
+   "euro": 8.98,
+   "prezzo": 1.3805,
+   "motivo": "è ferma da oltre 2 ore: libero i soldi per cercare di meglio.",
+   "commissione": 0.0081,
+   "dettaglio": "Movimento del prezzo: -0,01 € (-0,07%)\nCommissioni: 0,016 € (-0,18%), di cui 0,008 € all'acquisto e 0,008 € alla vendita\nRisultato finale: -0,02 € (-0,24%)"
+  },
+  {
+   "quando": "2026-12-26T01:10:42+00:00",
+   "tipo": "vendita",
+   "moneta": "LINK",
+   "euro": 9.0,
+   "prezzo": 7.436,
+   "motivo": "è ferma da oltre 2 ore: libero i soldi per cercare di meglio.",
+   "commissione": 0.0081,
+   "dettaglio": "Movimento del prezzo: 0,01 € (+0,16%)\nCommissioni: 0,016 € (-0,18%), di cui 0,008 € all'acquisto e 0,008 € alla vendita\nRisultato finale: -0,00 € (-0,02%)"
+  },
+  {
+   "quando": "2026-12-26T01:10:42+00:00",
+   "tipo": "vendita",
+   "moneta": "DASH",
+   "euro": 8.96,
+   "prezzo": 28.398,
+   "motivo": "è ferma da oltre 2 ore: libero i soldi per cercare di meglio.",
+   "commissione": 0.0081,
+   "dettaglio": "Movimento del prezzo: -0,02 € (-0,27%)\nCommissioni: 0,016 € (-0,18%), di cui 0,008 € all'acquisto e 0,008 € alla vendita\nRisultato finale: -0,04 € (-0,45%)"
+  },
   {
    "quando": "2026-12-25T23:05:52+00:00",
    "tipo": "acquisto",
@@ -85,7 +165,12 @@
    "dettaglio": "Commissione: 0,008 € (0,09%), inclusa nell'importo"
   }
  ],
- "pause": {},
+ "pause": {
+  "DASH-EUR": 1798251042.869365,
+  "LINK-EUR": 1798251042.869365,
+  "ICP-EUR": 1798251042.869365,
+  "BTC-EUR": 1798251042.869365
+ },
  "storico": [
   [
    "2026-12-25T23:05:52+00:00",
@@ -138,13 +223,17 @@
   [
    "2026-12-26T01:01:10+00:00",
    49.91
+  ],
+  [
+   "2026-12-26T01:10:42+00:00",
+   49.75
   ]
  ],
- "commissioni_totali": 0.0315,
+ "commissioni_totali": 0.09429685438583771,
  "da_inviare": [],
- "valore_totale": 49.91,
+ "valore_totale": 49.75,
  "saldo_minimo": 15,
  "analizzate": 38,
- "ultimo_controllo": "2026-12-26T01:01:10+00:00",
+ "ultimo_controllo": "2026-12-26T01:10:42+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
