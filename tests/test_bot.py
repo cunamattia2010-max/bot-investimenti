@@ -61,6 +61,10 @@ class TestBot(unittest.TestCase):
         self.assertAlmostEqual(vendita["euro"], lordo * 0.9991, places=1)
 
     def test_guadagno_e_moneta_ferma(self):
+        vecchie = dict(CFG, presa_guadagno_percento=2.5, max_ore_ferma=2)
+        patch = mock.patch.dict(CFG, vecchie)
+        patch.start()
+        self.addCleanup(patch.stop)
         s = nuovo()
         self.giro(s, 10)
         self.giro(s, 10.4)

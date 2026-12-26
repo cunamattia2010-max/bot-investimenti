@@ -13,6 +13,8 @@
   .su { color: #1a9850; } .giu { color: #d73027; }
   small { opacity: .7; }
   svg { width: 100%; height: 100px; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 6px 4px; vertical-align: top; border-bottom: 1px solid var(--riquadro); }
 </style>
 </head>
 <body>
@@ -88,6 +90,15 @@ async function carica() {
       el("div", o.motivo, "", b);
       if (o.dettaglio) el("div", o.dettaglio, "", b).style.whiteSpace = "pre-line";
       el("small", data(o.quando), "", b);
+    }
+    if (s.regole) {
+      el("h2", "Regole in uso");
+      const tabella = el("table", "", "");
+      for (const [nome, valore] of s.regole) {
+        const riga = el("tr", "", "", tabella);
+        el("td", nome, "", riga);
+        el("td", valore, "", riga);
+      }
     }
     el("p", "Soldi virtuali, prezzi veri di Revolut X. Non è un consiglio di investimento.");
   } catch (e) {

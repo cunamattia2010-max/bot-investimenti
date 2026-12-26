@@ -112,6 +112,36 @@ def punteggio(a):
     return a["crescita_6h"] + a["crescita_24h"] / 3 + min(a["spinta_volume"], 4)
 
 
+def regole(cfg):
+    """La tabella delle regole mostrata nella pagina: si aggiorna da sola quando cambia config.json.
+    Le soglie di acquisto sono quelle scritte in punteggio()."""
+    n = lambda x: f"{x:g}".replace(".", ",")
+    righe = [
+        ("Soldi di partenza", f"{n(cfg['capitale_iniziale'])} € virtuali"),
+        ("Saldo sempre da parte", f"almeno {n(cfg['saldo_minimo'])} €"),
+        ("Obbligo di investire", "nessuno: compra solo se una moneta supera tutte le condizioni"),
+        ("Monete controllate", "tutte quelle di Revolut X (quelle in dollari convertite in euro)"),
+        ("Monete insieme", f"fino a {cfg['max_posizioni']}"),
+        ("Soldi per ogni acquisto", f"{n(cfg['importo_per_acquisto'])} €"),
+        ("Commissione", f"{n(cfg['commissione_percento'])}% a ogni acquisto e vendita"),
+        ("Compra: andamento", "prezzo in salita (sopra la sua media, e media breve sopra media lunga)"),
+        ("Compra: forza (RSI)", "tra 40 e 78"),
+        ("Compra: ultime 24 ore", "tra -1% e +25%"),
+        ("Compra: ultime 6 ore", "in aumento"),
+        ("Compra: scambi", "almeno 0,4 volte la media"),
+        ("Compra: differenza tra prezzo di acquisto e vendita", "al massimo 1%"),
+        ("Vende: perdita", f"se scende del {n(cfg['stop_perdita_percento'])}% dall'acquisto"),
+        ("Vende: protegge il guadagno", f"dopo almeno +{n(cfg['attiva_protezione_guadagno_percento'])}%, "
+                                        f"se perde il {n(cfg['calo_dal_massimo_percento'])}% dal massimo"),
+        ("Vende: andamento", "se si gira al ribasso"),
+        ("Guadagno fisso da incassare", f"{n(cfg['presa_guadagno_percento'])}%" if cfg["presa_guadagno_percento"]
+         else "nessuno: lascia correre chi sale"),
+        ("Vende le monete ferme", f"dopo {cfg['max_ore_ferma']} ore" if cfg["max_ore_ferma"] else "no"),
+        ("Dopo una vendita", f"non ricompra la stessa moneta per {n(cfg['ore_pausa_dopo_vendita'])} ora"),
+    ]
+    return [list(r) for r in righe]
+
+
 def euro(x):
     return f"{x:.2f}".replace(".", ",") + " €"
 
@@ -158,7 +188,7 @@ def vendite(stato, cfg, monete, adesso, ora):
         motivo = None
         if variazione <= -cfg["stop_perdita_percento"]:
             motivo = f"il prezzo è sceso del {-variazione:.1f}% dall'acquisto: limito la perdita."
-        elif variazione >= cfg["presa_guadagno_percento"]:
+        elif cfg["presa_guadagno_percento"] and variazione >= cfg["presa_guadagno_percento"]:
             motivo = f"il prezzo è salito del {variazione:.1f}%: incasso il guadagno."
         elif guadagno_massimo >= cfg["attiva_protezione_guadagno_percento"] and calo >= cfg["calo_dal_massimo_percento"]:
             motivo = f"era salito e ora ha perso il {calo:.1f}% dal massimo: proteggo il risultato."
@@ -166,7 +196,7 @@ def vendite(stato, cfg, monete, adesso, ora):
             a = analizza(coppia, cfg["minuti_candela"])
             if a and a["veloce"] < a["lenta"] * 0.995:
                 motivo = "l'andamento si è girato al ribasso."
-            elif (ora - pos.get("aperta", 0) >= cfg["max_ore_ferma"] * 3600
+            elif (cfg["max_ore_ferma"] and ora - pos.get("aperta", 0) >= cfg["max_ore_ferma"] * 3600
                   and variazione < cfg["guadagno_minimo_per_tenere_percento"]):
                 motivo = f"è ferma da oltre {cfg['max_ore_ferma']} ore: libero i soldi per cercare di meglio."
         if not motivo:
@@ -328,6 +358,7 @@ def ciclo(stato, cfg):
         p["quantita"] * p["prezzo_attuale"] for p in stato["posizioni"].values()), 2)
     stato["saldo_minimo"] = cfg["saldo_minimo"]
     stato["ultimo_controllo"] = adesso
+    stato["regole"] = regole(cfg)
     stato["storico"] = (stato["storico"] + [[adesso, stato["valore_totale"]]])[-700:]
 
 
