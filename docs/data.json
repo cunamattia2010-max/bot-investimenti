@@ -7,7 +7,7 @@
    "quantita": 119.57313829787233,
    "costo": 9.0,
    "prezzo_acquisto": 0.0752,
-   "prezzo_attuale": 0.075,
+   "prezzo_attuale": 0.0744,
    "massimo": 0.0752,
    "aperta": 1798291243.7662344,
    "commissione_acquisto": 0.0081
@@ -17,7 +17,7 @@
    "quantita": 0.006092609782704439,
    "costo": 9.0,
    "prezzo_acquisto": 1475.87,
-   "prezzo_attuale": 1472.79,
+   "prezzo_attuale": 1471.03,
    "massimo": 1475.87,
    "aperta": 1798291243.7662344,
    "commissione_acquisto": 0.0081
@@ -27,7 +27,7 @@
    "quantita": 131.78758041715727,
    "costo": 4.0,
    "prezzo_acquisto": 0.030324557043614354,
-   "prezzo_attuale": 0.03006167883203457,
+   "prezzo_attuale": 0.030212449842497446,
    "massimo": 0.030324557043614354,
    "aperta": 1798291391.6358085,
    "commissione_acquisto": 0.0036
@@ -37,7 +37,7 @@
    "quantita": 60.87901069613111,
    "costo": 4.0,
    "prezzo_acquisto": 0.06564495635363492,
-   "prezzo_attuale": 0.0649922366171641,
+   "prezzo_attuale": 0.06509526551067422,
    "massimo": 0.06564495635363492,
    "aperta": 1798291391.6358085,
    "commissione_acquisto": 0.0036
@@ -47,7 +47,7 @@
    "quantita": 5.030378348600506,
    "costo": 4.0,
    "prezzo_acquisto": 0.7944531649616043,
-   "prezzo_attuale": 0.7916557946624437,
+   "prezzo_attuale": 0.7929107664069213,
    "massimo": 0.7944531649616043,
    "aperta": 1798291391.6358085,
    "commissione_acquisto": 0.0036
@@ -57,7 +57,7 @@
    "quantita": 212.49835688794815,
    "costo": 3.55,
    "prezzo_acquisto": 0.016690976118324787,
-   "prezzo_attuale": 0.0165977304416861,
+   "prezzo_attuale": 0.016624041981205182,
    "massimo": 0.016690976118324787,
    "aperta": 1798291391.6358085,
    "commissione_acquisto": 0.0031949999999999995
@@ -792,13 +792,17 @@
   [
    "2026-12-26T13:23:11+00:00",
    48.37
+  ],
+  [
+   "2026-12-26T13:30:07+00:00",
+   48.33
   ]
  ],
  "commissioni_totali": 0.2681641725783233,
  "da_inviare": [],
- "valore_totale": 48.37,
+ "valore_totale": 48.33,
  "saldo_minimo": 15,
  "analizzate": 310,
- "ultimo_controllo": "2026-12-26T13:23:11+00:00",
+ "ultimo_controllo": "2026-12-26T13:30:07+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
