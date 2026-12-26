@@ -228,7 +228,6 @@ def disponibile(stato, cfg):
 def acquisti(stato, cfg, monete, adesso, ora):
     liquide = liquide_in_ordine(cfg, monete)
     stato["analizzate"] = len(liquide)
-    print(f"Monete disponibili: {len(monete)}")
     if len(stato["posizioni"]) >= cfg["max_posizioni"] or disponibile(stato, cfg) < cfg["acquisto_minimo"]:
         return
     candidate = []
@@ -246,11 +245,18 @@ def acquisti(stato, cfg, monete, adesso, ora):
         voto = punteggio(a) if a else None
         if voto is not None:
             candidate.append((voto, coppia, a))
+    if not candidate:
+        return
+    # l'analisi di centinaia di monete dura minuti: si compra con i prezzi riletti adesso
+    monete = mercato()
     for _, coppia, a in sorted(candidate, reverse=True):
+        m = monete.get(coppia)
+        if not m or (m["compra"] - m["vendi"]) / m["compra"] > 0.01:
+            continue
         spesa = disponibile(stato, cfg)
         if len(stato["posizioni"]) >= cfg["max_posizioni"] or spesa < cfg["acquisto_minimo"]:
             break
-        compra(stato, cfg, coppia, monete[coppia], spesa,
+        compra(stato, cfg, coppia, m, spesa,
                f"è in salita ({a['crescita_24h']:+.1f}% in 24 ore, {a['crescita_6h']:+.1f}% in 6 ore) "
                f"e gli scambi sono {a['spinta_volume']:.1f} volte la media.", adesso, ora)
 
