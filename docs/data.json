@@ -7,7 +7,7 @@
    "quantita": 0.29320138254858485,
    "costo": 9.0,
    "prezzo_acquisto": 30.668,
-   "prezzo_attuale": 30.438,
+   "prezzo_attuale": 30.431,
    "massimo": 30.714,
    "aperta": 1798272070.9542425,
    "commissione_acquisto": 0.0081
@@ -542,6 +542,10 @@
   [
    "2026-12-26T09:50:40+00:00",
    48.65
+  ],
+  [
+   "2026-12-26T10:01:09+00:00",
+   48.65
   ]
  ],
  "commissioni_totali": 0.1976053865542788,
@@ -549,6 +553,6 @@
  "valore_totale": 48.65,
  "saldo_minimo": 15,
  "analizzate": 39,
- "ultimo_controllo": "2026-12-26T09:50:40+00:00",
+ "ultimo_controllo": "2026-12-26T10:01:09+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
