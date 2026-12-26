@@ -1,8 +1,7 @@
 {
   "capitale_iniziale": 50,
   "saldo_minimo": 15,
-  "importo_per_acquisto": 1,
-  "acquisto_minimo": 1,
+  "acquisto_minimo": 0.5,
   "max_posizioni": 35,
   "commissione_percento": 0.09,
   "stop_perdita_percento": 4,
@@ -14,5 +13,7 @@
   "presa_guadagno_percento": 0,
   "max_ore_ferma": 0,
   "guadagno_minimo_per_tenere_percento": 0.5,
-  "minuti_candela": 15
+  "minuti_candela": 15,
+  "importo_massimo": 8,
+  "vendita_parziale_da_percento": 3
 }

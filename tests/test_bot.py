@@ -76,6 +76,25 @@ class TestBot(unittest.TestCase):
         self.giro(s, 10)
         self.assertEqual(sum("ferma" in o["motivo"] for o in s["operazioni"]), 6)
 
+    def test_importi_e_vendita_parziale(self):
+        m = {"compra": 10, "vendi": 10}
+        debole = dict(SALITA, crescita_24h=0, crescita_6h=0.1, spinta_volume=0.4)
+        forte = dict(SALITA, crescita_6h=8)
+        self.assertEqual(bot.importo(CFG, debole, m), 1)
+        self.assertEqual(bot.importo(CFG, forte, m), CFG["importo_massimo"])
+        s = nuovo()
+        self.giro(s, 10)
+        prima = {k: p["costo"] for k, p in s["posizioni"].items()}
+        self.giro(s, 10.35)
+        self.assertEqual(sorted(s["posizioni"]), sorted(prima))
+        for k, p in s["posizioni"].items():
+            self.assertAlmostEqual(p["costo"], prima[k] * 0.5)
+        n = len(s["operazioni"])
+        self.giro(s, 10.35)
+        self.assertEqual(len([o for o in s["operazioni"] if o["tipo"] == "vendita"]), 6)
+        self.giro(s, 10)  # scende dal massimo: vende il resto
+        self.assertFalse(set(s["posizioni"]) & set(prima))
+
     def test_telegram(self):
         s, inviati = nuovo(), []
         self.giro(s, 10)
