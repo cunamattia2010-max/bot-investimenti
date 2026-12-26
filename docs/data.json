@@ -522,6 +522,10 @@
   [
    "2026-12-26T09:01:12+00:00",
    48.71
+  ],
+  [
+   "2026-12-26T09:10:43+00:00",
+   48.71
   ]
  ],
  "commissioni_totali": 0.1976053865542788,
@@ -529,6 +533,6 @@
  "valore_totale": 48.71,
  "saldo_minimo": 15,
  "analizzate": 39,
- "ultimo_controllo": "2026-12-26T09:01:12+00:00",
+ "ultimo_controllo": "2026-12-26T09:10:43+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
