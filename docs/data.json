@@ -1,19 +1,39 @@
 {
  "capitale": 50,
- "saldo": 39.72731822931115,
+ "saldo": 39.64726514402682,
  "posizioni": {
-  "VVV-EUR": {
-   "moneta": "VVV",
-   "quantita": 0.29320138254858485,
+  "MAGIC-EUR": {
+   "moneta": "MAGIC",
+   "quantita": 118.94047619047618,
    "costo": 9.0,
-   "prezzo_acquisto": 30.668,
-   "prezzo_attuale": 30.431,
-   "massimo": 30.714,
-   "aperta": 1798272070.9542425,
+   "prezzo_acquisto": 0.0756,
+   "prezzo_attuale": 0.0751,
+   "massimo": 0.0756,
+   "aperta": 1798279859.5975559,
    "commissione_acquisto": 0.0081
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-26T10:10:59+00:00",
+   "tipo": "acquisto",
+   "moneta": "MAGIC",
+   "euro": 9.0,
+   "prezzo": 0.0756,
+   "motivo": "è in salita (+5.2% in 24 ore, +2.9% in 6 ore) e gli scambi sono 0.6 volte la media.",
+   "commissione": 0.0081,
+   "dettaglio": "Commissione: 0,008 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T10:10:59+00:00",
+   "tipo": "vendita",
+   "moneta": "VVV",
+   "euro": 8.92,
+   "prezzo": 30.45,
+   "motivo": "è ferma da oltre 2 ore: libero i soldi per cercare di meglio.",
+   "commissione": 0.008,
+   "dettaglio": "Movimento del prezzo: -0,06 € (-0,71%)\nCommissioni: 0,016 € (-0,18%), di cui 0,008 € all'acquisto e 0,008 € alla vendita\nRisultato finale: -0,08 € (-0,89%)"
+  },
   {
    "quando": "2026-12-26T08:50:43+00:00",
    "tipo": "vendita",
@@ -276,7 +296,8 @@
   "PEPE-EUR": 1798258852.8235757,
   "NEAR-EUR": 1798278643.3489845,
   "TIA-EUR": 1798267843.270229,
-  "STRK-EUR": 1798277461.3205168
+  "STRK-EUR": 1798277461.3205168,
+  "VVV-EUR": 1798283459.5975559
  },
  "storico": [
   [
@@ -546,13 +567,17 @@
   [
    "2026-12-26T10:01:09+00:00",
    48.65
+  ],
+  [
+   "2026-12-26T10:10:59+00:00",
+   48.58
   ]
  ],
- "commissioni_totali": 0.1976053865542788,
+ "commissioni_totali": 0.21374057044302278,
  "da_inviare": [],
- "valore_totale": 48.65,
+ "valore_totale": 48.58,
  "saldo_minimo": 15,
  "analizzate": 39,
- "ultimo_controllo": "2026-12-26T10:01:09+00:00",
+ "ultimo_controllo": "2026-12-26T10:10:59+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
