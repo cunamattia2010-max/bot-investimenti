@@ -1,0 +1,15 @@
+name: Prova regole
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["prove/**", ".github/workflows/prova.yml"]
+permissions:
+  contents: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u prove/prova.py
