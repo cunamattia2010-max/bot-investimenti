@@ -1,19 +1,59 @@
 {
  "capitale": 50,
- "saldo": 39.60730574807444,
+ "saldo": 30.551805581114337,
  "posizioni": {
-  "VVV-EUR": {
-   "moneta": "VVV",
-   "quantita": 0.2936034741722719,
+  "MAGIC-EUR": {
+   "moneta": "MAGIC",
+   "quantita": 119.57313829787233,
    "costo": 9.0,
-   "prezzo_acquisto": 30.626,
-   "prezzo_attuale": 30.581,
-   "massimo": 30.626,
-   "aperta": 1798284042.5383801,
+   "prezzo_acquisto": 0.0752,
+   "prezzo_attuale": 0.075,
+   "massimo": 0.0752,
+   "aperta": 1798291243.7662344,
+   "commissione_acquisto": 0.0081
+  },
+  "ETH-EUR": {
+   "moneta": "ETH",
+   "quantita": 0.006092609782704439,
+   "costo": 9.0,
+   "prezzo_acquisto": 1475.87,
+   "prezzo_attuale": 1472.63,
+   "massimo": 1475.87,
+   "aperta": 1798291243.7662344,
    "commissione_acquisto": 0.0081
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-26T13:20:43+00:00",
+   "tipo": "acquisto",
+   "moneta": "ETH",
+   "euro": 9.0,
+   "prezzo": 1475.87,
+   "motivo": "è in salita (-0.9% in 24 ore, +1.1% in 6 ore) e gli scambi sono 0.6 volte la media.",
+   "commissione": 0.0081,
+   "dettaglio": "Commissione: 0,008 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:20:43+00:00",
+   "tipo": "acquisto",
+   "moneta": "MAGIC",
+   "euro": 9.0,
+   "prezzo": 0.0752,
+   "motivo": "è in salita (+3.8% in 24 ore, +2.8% in 6 ore) e gli scambi sono 4.9 volte la media.",
+   "commissione": 0.0081,
+   "dettaglio": "Commissione: 0,008 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:20:43+00:00",
+   "tipo": "vendita",
+   "moneta": "VVV",
+   "euro": 8.94,
+   "prezzo": 30.492,
+   "motivo": "è ferma da oltre 2 ore: libero i soldi per cercare di meglio.",
+   "commissione": 0.0081,
+   "dettaglio": "Movimento del prezzo: -0,04 € (-0,44%)\nCommissioni: 0,016 € (-0,18%), di cui 0,008 € all'acquisto e 0,008 € alla vendita\nRisultato finale: -0,06 € (-0,62%)"
+  },
   {
    "quando": "2026-12-26T12:20:42+00:00",
    "tipo": "vendita",
@@ -317,7 +357,7 @@
   "NEAR-EUR": 1798278643.3489845,
   "TIA-EUR": 1798267843.270229,
   "STRK-EUR": 1798277461.3205168,
-  "VVV-EUR": 1798283459.5975559,
+  "VVV-EUR": 1798294843.7662344,
   "MAGIC-EUR": 1798291242.5511782
  },
  "storico": [
@@ -664,13 +704,17 @@
   [
    "2026-12-26T13:10:48+00:00",
    48.59
+  ],
+  [
+   "2026-12-26T13:20:43+00:00",
+   48.49
   ]
  ],
- "commissioni_totali": 0.2299118711573085,
+ "commissioni_totali": 0.25416917257832333,
  "da_inviare": [],
- "valore_totale": 48.59,
+ "valore_totale": 48.49,
  "saldo_minimo": 15,
  "analizzate": 39,
- "ultimo_controllo": "2026-12-26T13:10:48+00:00",
+ "ultimo_controllo": "2026-12-26T13:20:43+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
