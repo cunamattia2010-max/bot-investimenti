@@ -1,49 +1,69 @@
 {
  "capitale": 50,
- "saldo": 15.002868796544977,
+ "saldo": 40.36549510050488,
  "posizioni": {
-  "INJ-EUR": {
-   "moneta": "INJ",
-   "quantita": 1.827993494612726,
+  "NEAR-EUR": {
+   "moneta": "NEAR",
+   "quantita": 4.243263649662592,
    "costo": 9.0,
-   "prezzo_acquisto": 4.919,
-   "prezzo_attuale": 4.87,
-   "massimo": 4.924,
-   "aperta": 1798247442.869365,
+   "prezzo_acquisto": 2.1191,
+   "prezzo_attuale": 2.1139,
+   "massimo": 2.1191,
+   "aperta": 1798255252.8235757,
    "commissione_acquisto": 0.0081
-  },
-  "SUI-EUR": {
-   "moneta": "SUI",
-   "quantita": 16.3906306963179,
-   "costo": 9.0,
-   "prezzo_acquisto": 0.5486,
-   "prezzo_attuale": 0.5428,
-   "massimo": 0.5514,
-   "aperta": 1798247442.869365,
-   "commissione_acquisto": 0.0081
-  },
-  "AAVE-EUR": {
-   "moneta": "AAVE",
-   "quantita": 0.10080605381165918,
-   "costo": 9.0,
-   "prezzo_acquisto": 89.2,
-   "prezzo_attuale": 88.023,
-   "massimo": 89.247,
-   "aperta": 1798247442.869365,
-   "commissione_acquisto": 0.0081
-  },
-  "PEPE-EUR": {
-   "moneta": "PEPE",
-   "quantita": 2128737.3094728864,
-   "costo": 7.87,
-   "prezzo_acquisto": 3.6937e-06,
-   "prezzo_attuale": 3.6404e-06,
-   "massimo": 3.6988e-06,
-   "aperta": 1798247442.869365,
-   "commissione_acquisto": 0.007082999999999999
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-26T03:20:52+00:00",
+   "tipo": "acquisto",
+   "moneta": "NEAR",
+   "euro": 9.0,
+   "prezzo": 2.1191,
+   "motivo": "è in salita (+0.5% in 24 ore, +1.4% in 6 ore) e gli scambi sono 0.4 volte la media.",
+   "commissione": 0.0081,
+   "dettaglio": "Commissione: 0,008 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T03:20:52+00:00",
+   "tipo": "vendita",
+   "moneta": "PEPE",
+   "euro": 7.74,
+   "prezzo": 3.6413e-06,
+   "motivo": "è ferma da oltre 2 ore: libero i soldi per cercare di meglio.",
+   "commissione": 0.007,
+   "dettaglio": "Movimento del prezzo: -0,11 € (-1,42%)\nCommissioni: 0,014 € (-0,18%), di cui 0,007 € all'acquisto e 0,007 € alla vendita\nRisultato finale: -0,13 € (-1,60%)"
+  },
+  {
+   "quando": "2026-12-26T03:20:52+00:00",
+   "tipo": "vendita",
+   "moneta": "AAVE",
+   "euro": 8.84,
+   "prezzo": 87.749,
+   "motivo": "è ferma da oltre 2 ore: libero i soldi per cercare di meglio.",
+   "commissione": 0.008,
+   "dettaglio": "Movimento del prezzo: -0,15 € (-1,63%)\nCommissioni: 0,016 € (-0,18%), di cui 0,008 € all'acquisto e 0,008 € alla vendita\nRisultato finale: -0,16 € (-1,80%)"
+  },
+  {
+   "quando": "2026-12-26T03:20:52+00:00",
+   "tipo": "vendita",
+   "moneta": "SUI",
+   "euro": 8.9,
+   "prezzo": 0.5432,
+   "motivo": "è ferma da oltre 2 ore: libero i soldi per cercare di meglio.",
+   "commissione": 0.008,
+   "dettaglio": "Movimento del prezzo: -0,09 € (-0,98%)\nCommissioni: 0,016 € (-0,18%), di cui 0,008 € all'acquisto e 0,008 € alla vendita\nRisultato finale: -0,10 € (-1,16%)"
+  },
+  {
+   "quando": "2026-12-26T03:20:52+00:00",
+   "tipo": "vendita",
+   "moneta": "INJ",
+   "euro": 8.89,
+   "prezzo": 4.865,
+   "motivo": "è ferma da oltre 2 ore: libero i soldi per cercare di meglio.",
+   "commissione": 0.008,
+   "dettaglio": "Movimento del prezzo: -0,10 € (-1,10%)\nCommissioni: 0,016 € (-0,18%), di cui 0,008 € all'acquisto e 0,008 € alla vendita\nRisultato finale: -0,11 € (-1,28%)"
+  },
   {
    "quando": "2026-12-26T01:10:42+00:00",
    "tipo": "acquisto",
@@ -169,7 +189,11 @@
   "DASH-EUR": 1798251042.869365,
   "LINK-EUR": 1798251042.869365,
   "ICP-EUR": 1798251042.869365,
-  "BTC-EUR": 1798251042.869365
+  "BTC-EUR": 1798251042.869365,
+  "INJ-EUR": 1798258852.8235757,
+  "SUI-EUR": 1798258852.8235757,
+  "AAVE-EUR": 1798258852.8235757,
+  "PEPE-EUR": 1798258852.8235757
  },
  "storico": [
   [
@@ -275,13 +299,17 @@
   [
    "2026-12-26T03:10:42+00:00",
    49.42
+  ],
+  [
+   "2026-12-26T03:20:52+00:00",
+   49.34
   ]
  ],
- "commissioni_totali": 0.09429685438583771,
+ "commissioni_totali": 0.13335107685962802,
  "da_inviare": [],
- "valore_totale": 49.42,
+ "valore_totale": 49.34,
  "saldo_minimo": 15,
  "analizzate": 38,
- "ultimo_controllo": "2026-12-26T03:10:42+00:00",
+ "ultimo_controllo": "2026-12-26T03:20:52+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
