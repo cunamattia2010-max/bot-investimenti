@@ -1,6 +1,6 @@
 {
  "capitale": 50,
- "saldo": 30.551805581114337,
+ "saldo": 15.001805581114336,
  "posizioni": {
   "MAGIC-EUR": {
    "moneta": "MAGIC",
@@ -17,13 +17,93 @@
    "quantita": 0.006092609782704439,
    "costo": 9.0,
    "prezzo_acquisto": 1475.87,
-   "prezzo_attuale": 1472.63,
+   "prezzo_attuale": 1472.79,
    "massimo": 1475.87,
    "aperta": 1798291243.7662344,
    "commissione_acquisto": 0.0081
+  },
+  "HYPER-USD": {
+   "moneta": "HYPER",
+   "quantita": 131.78758041715727,
+   "costo": 4.0,
+   "prezzo_acquisto": 0.030324557043614354,
+   "prezzo_attuale": 0.03006167883203457,
+   "massimo": 0.030324557043614354,
+   "aperta": 1798291391.6358085,
+   "commissione_acquisto": 0.0036
+  },
+  "BERA-USD": {
+   "moneta": "BERA",
+   "quantita": 60.87901069613111,
+   "costo": 4.0,
+   "prezzo_acquisto": 0.06564495635363492,
+   "prezzo_attuale": 0.0649922366171641,
+   "massimo": 0.06564495635363492,
+   "aperta": 1798291391.6358085,
+   "commissione_acquisto": 0.0036
+  },
+  "MLN-USD": {
+   "moneta": "MLN",
+   "quantita": 5.030378348600506,
+   "costo": 4.0,
+   "prezzo_acquisto": 0.7944531649616043,
+   "prezzo_attuale": 0.7916557946624437,
+   "massimo": 0.7944531649616043,
+   "aperta": 1798291391.6358085,
+   "commissione_acquisto": 0.0036
+  },
+  "PNG-USD": {
+   "moneta": "PNG",
+   "quantita": 212.49835688794815,
+   "costo": 3.55,
+   "prezzo_acquisto": 0.016690976118324787,
+   "prezzo_attuale": 0.0165977304416861,
+   "massimo": 0.016690976118324787,
+   "aperta": 1798291391.6358085,
+   "commissione_acquisto": 0.0031949999999999995
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-26T13:23:11+00:00",
+   "tipo": "acquisto",
+   "moneta": "PNG",
+   "euro": 3.55,
+   "prezzo": 0.016690976118324787,
+   "motivo": "è in salita (+0.6% in 24 ore, +1.7% in 6 ore) e gli scambi sono 6.0 volte la media.",
+   "commissione": 0.0032,
+   "dettaglio": "Commissione: 0,003 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:23:11+00:00",
+   "tipo": "acquisto",
+   "moneta": "MLN",
+   "euro": 4.0,
+   "prezzo": 0.7944531649616043,
+   "motivo": "è in salita (+2.5% in 24 ore, +1.9% in 6 ore) e gli scambi sono 3.3 volte la media.",
+   "commissione": 0.0036,
+   "dettaglio": "Commissione: 0,004 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:23:11+00:00",
+   "tipo": "acquisto",
+   "moneta": "BERA",
+   "euro": 4.0,
+   "prezzo": 0.06564495635363492,
+   "motivo": "è in salita (+2.5% in 24 ore, +3.1% in 6 ore) e gli scambi sono 3.1 volte la media.",
+   "commissione": 0.0036,
+   "dettaglio": "Commissione: 0,004 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:23:11+00:00",
+   "tipo": "acquisto",
+   "moneta": "HYPER",
+   "euro": 4.0,
+   "prezzo": 0.030324557043614354,
+   "motivo": "è in salita (+2.7% in 24 ore, +4.4% in 6 ore) e gli scambi sono 10.3 volte la media.",
+   "commissione": 0.0036,
+   "dettaglio": "Commissione: 0,004 € (0,09%), inclusa nell'importo"
+  },
   {
    "quando": "2026-12-26T13:20:43+00:00",
    "tipo": "acquisto",
@@ -708,13 +788,17 @@
   [
    "2026-12-26T13:20:43+00:00",
    48.49
+  ],
+  [
+   "2026-12-26T13:23:11+00:00",
+   48.37
   ]
  ],
- "commissioni_totali": 0.25416917257832333,
+ "commissioni_totali": 0.2681641725783233,
  "da_inviare": [],
- "valore_totale": 48.49,
+ "valore_totale": 48.37,
  "saldo_minimo": 15,
- "analizzate": 39,
- "ultimo_controllo": "2026-12-26T13:20:43+00:00",
+ "analizzate": 310,
+ "ultimo_controllo": "2026-12-26T13:23:11+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
