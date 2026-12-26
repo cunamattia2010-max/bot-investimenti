@@ -1,8 +1,29 @@
 {
  "capitale": 50,
- "saldo": 49.14981038588891,
- "posizioni": {},
+ "saldo": 40.14981038588891,
+ "posizioni": {
+  "NEAR-EUR": {
+   "moneta": "NEAR",
+   "quantita": 4.2541041775086335,
+   "costo": 9.0,
+   "prezzo_acquisto": 2.1137,
+   "prezzo_attuale": 2.1109,
+   "massimo": 2.1137,
+   "aperta": 1798267244.801329,
+   "commissione_acquisto": 0.0081
+  }
+ },
  "operazioni": [
+  {
+   "quando": "2026-12-26T06:40:44+00:00",
+   "tipo": "acquisto",
+   "moneta": "NEAR",
+   "euro": 9.0,
+   "prezzo": 2.1137,
+   "motivo": "è in salita (+0.3% in 24 ore, +0.8% in 6 ore) e gli scambi sono 0.8 volte la media.",
+   "commissione": 0.0081,
+   "dettaglio": "Commissione: 0,008 € (0,09%), inclusa nell'importo"
+  },
   {
    "quando": "2026-12-26T05:50:43+00:00",
    "tipo": "vendita",
@@ -400,13 +421,17 @@
   [
    "2026-12-26T06:31:01+00:00",
    49.15
+  ],
+  [
+   "2026-12-26T06:40:44+00:00",
+   49.13
   ]
  ],
- "commissioni_totali": 0.15747137888829943,
+ "commissioni_totali": 0.16557137888829943,
  "da_inviare": [],
- "valore_totale": 49.15,
+ "valore_totale": 49.13,
  "saldo_minimo": 15,
  "analizzate": 39,
- "ultimo_controllo": "2026-12-26T06:31:01+00:00",
+ "ultimo_controllo": "2026-12-26T06:40:44+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
