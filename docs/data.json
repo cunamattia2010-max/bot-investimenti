@@ -1,29 +1,29 @@
 {
  "capitale": 50,
- "saldo": 31.36549510050488,
+ "saldo": 40.30054877631253,
  "posizioni": {
-  "NEAR-EUR": {
-   "moneta": "NEAR",
-   "quantita": 4.243263649662592,
-   "costo": 9.0,
-   "prezzo_acquisto": 2.1191,
-   "prezzo_attuale": 2.111,
-   "massimo": 2.1191,
-   "aperta": 1798255252.8235757,
-   "commissione_acquisto": 0.0081
-  },
   "TIA-EUR": {
    "moneta": "TIA",
    "quantita": 38.47625160462131,
    "costo": 9.0,
    "prezzo_acquisto": 0.2337,
-   "prezzo_attuale": 0.2297,
+   "prezzo_attuale": 0.2301,
    "massimo": 0.2337,
    "aperta": 1798257040.1103103,
    "commissione_acquisto": 0.0081
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-26T05:31:02+00:00",
+   "tipo": "vendita",
+   "moneta": "NEAR",
+   "euro": 8.94,
+   "prezzo": 2.1076,
+   "motivo": "è ferma da oltre 2 ore: libero i soldi per cercare di meglio.",
+   "commissione": 0.008,
+   "dettaglio": "Movimento del prezzo: -0,05 € (-0,54%)\nCommissioni: 0,016 € (-0,18%), di cui 0,008 € all'acquisto e 0,008 € alla vendita\nRisultato finale: -0,06 € (-0,72%)"
+  },
   {
    "quando": "2026-12-26T03:50:40+00:00",
    "tipo": "acquisto",
@@ -213,7 +213,8 @@
   "INJ-EUR": 1798258852.8235757,
   "SUI-EUR": 1798258852.8235757,
   "AAVE-EUR": 1798258852.8235757,
-  "PEPE-EUR": 1798258852.8235757
+  "PEPE-EUR": 1798258852.8235757,
+  "NEAR-EUR": 1798266662.2548652
  },
  "storico": [
   [
@@ -371,13 +372,17 @@
   [
    "2026-12-26T05:20:42+00:00",
    49.16
+  ],
+  [
+   "2026-12-26T05:31:02+00:00",
+   49.15
   ]
  ],
- "commissioni_totali": 0.14145107685962802,
+ "commissioni_totali": 0.149499869080854,
  "da_inviare": [],
- "valore_totale": 49.16,
+ "valore_totale": 49.15,
  "saldo_minimo": 15,
  "analizzate": 39,
- "ultimo_controllo": "2026-12-26T05:20:42+00:00",
+ "ultimo_controllo": "2026-12-26T05:31:02+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
