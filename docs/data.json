@@ -1,19 +1,39 @@
 {
  "capitale": 50,
- "saldo": 40.14981038588891,
+ "saldo": 31.149810385888912,
  "posizioni": {
   "NEAR-EUR": {
    "moneta": "NEAR",
    "quantita": 4.2541041775086335,
    "costo": 9.0,
    "prezzo_acquisto": 2.1137,
-   "prezzo_attuale": 2.1109,
+   "prezzo_attuale": 2.108,
    "massimo": 2.1137,
    "aperta": 1798267244.801329,
+   "commissione_acquisto": 0.0081
+  },
+  "STRK-EUR": {
+   "moneta": "STRK",
+   "quantita": 152.66383701188454,
+   "costo": 9.0,
+   "prezzo_acquisto": 0.0589,
+   "prezzo_attuale": 0.0588,
+   "massimo": 0.0589,
+   "aperta": 1798267841.7317863,
    "commissione_acquisto": 0.0081
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-26T06:50:41+00:00",
+   "tipo": "acquisto",
+   "moneta": "STRK",
+   "euro": 9.0,
+   "prezzo": 0.0589,
+   "motivo": "è in salita (-0.5% in 24 ore, +0.5% in 6 ore) e gli scambi sono 0.7 volte la media.",
+   "commissione": 0.0081,
+   "dettaglio": "Commissione: 0,008 € (0,09%), inclusa nell'importo"
+  },
   {
    "quando": "2026-12-26T06:40:44+00:00",
    "tipo": "acquisto",
@@ -425,13 +445,17 @@
   [
    "2026-12-26T06:40:44+00:00",
    49.13
+  ],
+  [
+   "2026-12-26T06:50:41+00:00",
+   49.09
   ]
  ],
- "commissioni_totali": 0.16557137888829943,
+ "commissioni_totali": 0.17367137888829942,
  "da_inviare": [],
- "valore_totale": 49.13,
+ "valore_totale": 49.09,
  "saldo_minimo": 15,
  "analizzate": 39,
- "ultimo_controllo": "2026-12-26T06:40:44+00:00",
+ "ultimo_controllo": "2026-12-26T06:50:41+00:00",
  "chat": "nXqhNtbbzH1lUg=="
 }
