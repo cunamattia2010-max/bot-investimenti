@@ -1,17 +1,380 @@
 {
  "capitale": 50,
- "saldo": 50,
- "posizioni": {},
- "operazioni": [],
- "pause": {},
- "storico": [],
- "commissioni_totali": 0,
- "da_inviare": [
-  "🔄 Ripartito da 50 € (soldi virtuali) con le nuove regole."
+ "saldo": 36.0,
+ "posizioni": {
+  "PRL-USD": {
+   "moneta": "PRL",
+   "quantita": 18.890845389185166,
+   "costo": 1.0,
+   "prezzo_acquisto": 0.05288805129769234,
+   "prezzo_attuale": 0.05244541528145672,
+   "massimo": 0.05288805129769234,
+   "aperta": 1798292090.3656702,
+   "commissione_acquisto": 0.0009
+  },
+  "POND-USD": {
+   "moneta": "POND",
+   "quantita": 1313.583626243765,
+   "costo": 1.0,
+   "prezzo_acquisto": 0.0007605910884082493,
+   "prezzo_attuale": 0.0007559248854118796,
+   "massimo": 0.0007605910884082493,
+   "aperta": 1798292090.3656702,
+   "commissione_acquisto": 0.0009
+  },
+  "CC-USD": {
+   "moneta": "CC",
+   "quantita": 11.782639834786135,
+   "costo": 1.0,
+   "prezzo_acquisto": 0.08479424085002887,
+   "prezzo_attuale": 0.08457026310620314,
+   "massimo": 0.08479424085002887,
+   "aperta": 1798292090.3656702,
+   "commissione_acquisto": 0.0009
+  },
+  "HYPER-USD": {
+   "moneta": "HYPER",
+   "quantita": 33.09258652541093,
+   "costo": 1.0,
+   "prezzo_acquisto": 0.030191051981772934,
+   "prezzo_attuale": 0.02992570368218138,
+   "massimo": 0.030191051981772934,
+   "aperta": 1798292090.3656702,
+   "commissione_acquisto": 0.0009
+  },
+  "IO-USD": {
+   "moneta": "IO",
+   "quantita": 14.40146143176819,
+   "costo": 1.0,
+   "prezzo_acquisto": 0.06937490370220933,
+   "prezzo_attuale": 0.06881882295872599,
+   "massimo": 0.06937490370220933,
+   "aperta": 1798292090.3656702,
+   "commissione_acquisto": 0.0009
+  },
+  "PNG-USD": {
+   "moneta": "PNG",
+   "quantita": 59.808416502160235,
+   "costo": 1.0,
+   "prezzo_acquisto": 0.016705006727003268,
+   "prezzo_attuale": 0.016611682667075876,
+   "massimo": 0.016705006727003268,
+   "aperta": 1798292090.3656702,
+   "commissione_acquisto": 0.0009
+  },
+  "BEAM-USD": {
+   "moneta": "BEAM",
+   "quantita": 312.182525169398,
+   "costo": 1.0,
+   "prezzo_acquisto": 0.003200371319496066,
+   "prezzo_attuale": 0.0031759670778250524,
+   "massimo": 0.003200371319496066,
+   "aperta": 1798292090.3656702,
+   "commissione_acquisto": 0.0009
+  },
+  "CAP-USD": {
+   "moneta": "CAP",
+   "quantita": 9.942423703446021,
+   "costo": 1.0,
+   "prezzo_acquisto": 0.10048857600523646,
+   "prezzo_attuale": 0.09998472873809447,
+   "massimo": 0.10048857600523646,
+   "aperta": 1798292090.3656702,
+   "commissione_acquisto": 0.0009
+  },
+  "ACS-USD": {
+   "moneta": "ACS",
+   "quantita": 9024.451280356305,
+   "costo": 1.0,
+   "prezzo_acquisto": 0.00011071033229186578,
+   "prezzo_attuale": 0.00010973976206862091,
+   "massimo": 0.00011071033229186578,
+   "aperta": 1798292090.3656702,
+   "commissione_acquisto": 0.0009
+  },
+  "SXT-USD": {
+   "moneta": "SXT",
+   "quantita": 158.81481314176952,
+   "costo": 1.0,
+   "prezzo_acquisto": 0.006290974879705532,
+   "prezzo_attuale": 0.006290041639106259,
+   "massimo": 0.006290974879705532,
+   "aperta": 1798292090.3656702,
+   "commissione_acquisto": 0.0009
+  },
+  "PUNDIX-USD": {
+   "moneta": "PUNDIX",
+   "quantita": 15.813451335135428,
+   "costo": 1.0,
+   "prezzo_acquisto": 0.06318038857084475,
+   "prezzo_attuale": 0.06280709233113518,
+   "massimo": 0.06318038857084475,
+   "aperta": 1798292090.3656702,
+   "commissione_acquisto": 0.0009
+  },
+  "ETH-EUR": {
+   "moneta": "ETH",
+   "quantita": 0.0006779212495843992,
+   "costo": 1.0,
+   "prezzo_acquisto": 1473.77,
+   "prezzo_attuale": 1471.07,
+   "massimo": 1473.77,
+   "aperta": 1798292090.3656702,
+   "commissione_acquisto": 0.0009
+  },
+  "KAITO-USD": {
+   "moneta": "KAITO",
+   "quantita": 9.541627944640537,
+   "costo": 1.0,
+   "prezzo_acquisto": 0.10470959523853444,
+   "prezzo_attuale": 0.1041496508789701,
+   "massimo": 0.10470959523853444,
+   "aperta": 1798292090.3656702,
+   "commissione_acquisto": 0.0009
+  },
+  "COTI-USD": {
+   "moneta": "COTI",
+   "quantita": 183.34828830085087,
+   "costo": 1.0,
+   "prezzo_acquisto": 0.005449191859160451,
+   "prezzo_attuale": 0.005437992971969164,
+   "massimo": 0.005449191859160451,
+   "aperta": 1798292090.3656702,
+   "commissione_acquisto": 0.0009
+  }
+ },
+ "operazioni": [
+  {
+   "quando": "2026-12-26T13:34:50+00:00",
+   "tipo": "acquisto",
+   "moneta": "COTI",
+   "euro": 1.0,
+   "prezzo": 0.005449191859160451,
+   "motivo": "è in salita (-0.8% in 24 ore, +0.7% in 6 ore) e gli scambi sono 0.8 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:34:50+00:00",
+   "tipo": "acquisto",
+   "moneta": "KAITO",
+   "euro": 1.0,
+   "prezzo": 0.10470959523853444,
+   "motivo": "è in salita (+1.5% in 24 ore, +0.3% in 6 ore) e gli scambi sono 0.5 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:34:50+00:00",
+   "tipo": "acquisto",
+   "moneta": "ETH",
+   "euro": 1.0,
+   "prezzo": 1473.77,
+   "motivo": "è in salita (-0.6% in 24 ore, +1.1% in 6 ore) e gli scambi sono 0.6 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:34:50+00:00",
+   "tipo": "acquisto",
+   "moneta": "PUNDIX",
+   "euro": 1.0,
+   "prezzo": 0.06318038857084475,
+   "motivo": "è in salita (+1.8% in 24 ore, +0.1% in 6 ore) e gli scambi sono 0.8 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:34:50+00:00",
+   "tipo": "acquisto",
+   "moneta": "SXT",
+   "euro": 1.0,
+   "prezzo": 0.006290974879705532,
+   "motivo": "è in salita (+0.6% in 24 ore, +1.4% in 6 ore) e gli scambi sono 0.5 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:34:50+00:00",
+   "tipo": "acquisto",
+   "moneta": "ACS",
+   "euro": 1.0,
+   "prezzo": 0.00011071033229186578,
+   "motivo": "è in salita (+1.3% in 24 ore, +1.9% in 6 ore) e gli scambi sono 0.7 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:34:50+00:00",
+   "tipo": "acquisto",
+   "moneta": "CAP",
+   "euro": 1.0,
+   "prezzo": 0.10048857600523646,
+   "motivo": "è in salita (+7.2% in 24 ore, +1.2% in 6 ore) e gli scambi sono 0.7 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:34:50+00:00",
+   "tipo": "acquisto",
+   "moneta": "BEAM",
+   "euro": 1.0,
+   "prezzo": 0.003200371319496066,
+   "motivo": "è in salita (+1.7% in 24 ore, +3.5% in 6 ore) e gli scambi sono 0.7 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:34:50+00:00",
+   "tipo": "acquisto",
+   "moneta": "PNG",
+   "euro": 1.0,
+   "prezzo": 0.016705006727003268,
+   "motivo": "è in salita (+0.0% in 24 ore, +1.1% in 6 ore) e gli scambi sono 6.0 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:34:50+00:00",
+   "tipo": "acquisto",
+   "moneta": "IO",
+   "euro": 1.0,
+   "prezzo": 0.06937490370220933,
+   "motivo": "è in salita (+5.6% in 24 ore, +3.3% in 6 ore) e gli scambi sono 0.5 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:34:50+00:00",
+   "tipo": "acquisto",
+   "moneta": "HYPER",
+   "euro": 1.0,
+   "prezzo": 0.030191051981772934,
+   "motivo": "è in salita (+0.3% in 24 ore, +1.9% in 6 ore) e gli scambi sono 10.3 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:34:50+00:00",
+   "tipo": "acquisto",
+   "moneta": "CC",
+   "euro": 1.0,
+   "prezzo": 0.08479424085002887,
+   "motivo": "è in salita (+9.6% in 24 ore, +0.7% in 6 ore) e gli scambi sono 2.8 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:34:50+00:00",
+   "tipo": "acquisto",
+   "moneta": "POND",
+   "euro": 1.0,
+   "prezzo": 0.0007605910884082493,
+   "motivo": "è in salita (+1.9% in 24 ore, +2.4% in 6 ore) e gli scambi sono 7.8 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-26T13:34:50+00:00",
+   "tipo": "acquisto",
+   "moneta": "PRL",
+   "euro": 1.0,
+   "prezzo": 0.05288805129769234,
+   "motivo": "è in salita (+7.2% in 24 ore, +5.5% in 6 ore) e gli scambi sono 11.7 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  }
  ],
+ "pause": {},
+ "storico": [
+  [
+   "2026-12-26T13:34:50+00:00",
+   49.91
+  ]
+ ],
+ "commissioni_totali": 0.012599999999999998,
+ "da_inviare": [],
  "chat": "nXqhNtbbzH1lUg==",
- "valore_totale": 50,
+ "valore_totale": 49.91,
  "saldo_minimo": 15,
  "analizzate": 310,
- "ultimo_controllo": "2026-12-26T13:31:00+00:00"
+ "ultimo_controllo": "2026-12-26T13:34:50+00:00",
+ "regole": [
+  [
+   "Soldi di partenza",
+   "50 € virtuali"
+  ],
+  [
+   "Saldo sempre da parte",
+   "almeno 15 €"
+  ],
+  [
+   "Obbligo di investire",
+   "nessuno: compra solo se una moneta supera tutte le condizioni"
+  ],
+  [
+   "Monete controllate",
+   "tutte quelle di Revolut X (quelle in dollari convertite in euro)"
+  ],
+  [
+   "Monete insieme",
+   "fino a 35"
+  ],
+  [
+   "Soldi per ogni acquisto",
+   "1 €"
+  ],
+  [
+   "Commissione",
+   "0,09% a ogni acquisto e vendita"
+  ],
+  [
+   "Compra: andamento",
+   "prezzo in salita (sopra la sua media, e media breve sopra media lunga)"
+  ],
+  [
+   "Compra: forza (RSI)",
+   "tra 40 e 78"
+  ],
+  [
+   "Compra: ultime 24 ore",
+   "tra -1% e +25%"
+  ],
+  [
+   "Compra: ultime 6 ore",
+   "in aumento"
+  ],
+  [
+   "Compra: scambi",
+   "almeno 0,4 volte la media"
+  ],
+  [
+   "Compra: differenza tra prezzo di acquisto e vendita",
+   "al massimo 1%"
+  ],
+  [
+   "Vende: perdita",
+   "se scende del 4% dall'acquisto"
+  ],
+  [
+   "Vende: protegge il guadagno",
+   "dopo almeno +3%, se perde il 2% dal massimo"
+  ],
+  [
+   "Vende: andamento",
+   "se si gira al ribasso"
+  ],
+  [
+   "Guadagno fisso da incassare",
+   "nessuno: lascia correre chi sale"
+  ],
+  [
+   "Vende le monete ferme",
+   "no"
+  ],
+  [
+   "Dopo una vendita",
+   "non ricompra la stessa moneta per 1 ora"
+  ]
+ ]
 }
