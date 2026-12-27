@@ -137,8 +137,8 @@ function dallUltima(s) {
   const op = s.operazioni[0];
   if (!op) return;
   const i = s.storico.findIndex(p => p[0] >= op.quando);
-  if (i < 1) return;
-  const prima = s.storico[i - 1][1];
+  if (i < 0) return;
+  const prima = i ? s.storico[i - 1][1] : s.capitale;  // prima operazione: si parte dal capitale
   const d = Math.round((s.valore_totale - prima) * 100) / 100;
   const segno = d > 0 ? "+" : "";
   const percento = (d / prima * 100).toLocaleString("it-IT", {maximumFractionDigits: 2});
@@ -161,6 +161,18 @@ function pulsanti() {
       mostraPagina();
     };
   });
+}
+// cosa è successo nell'ultimo controllo: variazione del valore e operazioni fatte
+function dallUltimoControllo(s) {
+  const n = s.storico.length;
+  if (!n) return;
+  const prima = n > 1 ? s.storico[n - 2][1] : s.capitale;
+  const d = Math.round((s.valore_totale - prima) * 100) / 100;
+  const box = el("div", "", "box");
+  el("strong", `Dall'ultimo controllo (${soloOra(s.ultimo_controllo)}): ${conSegno(d)}`, d > 0 ? "su" : d < 0 ? "giu" : "", box);
+  const fatte = s.operazioni.filter(o => o.quando === s.ultimo_controllo);
+  if (!fatte.length) el("div", "Nessun acquisto o vendita.", "", box);
+  for (const o of fatte) el("div", `${o.tipo === "acquisto" ? "🟢 Comprato" : "🔴 Venduto"} ${o.moneta} · ${euro(o.euro)}`, "", box);
 }
 async function carica() {
   dati = await Promise.all(ESPERIMENTI.map(async ([, file]) => {
@@ -186,6 +198,7 @@ function mostraPagina() {
     el("small", `Ultimo controllo: ${data(s.ultimo_controllo)} · ${s.analizzate} monete analizzate`, "", top);
     el("div", `Commissioni pagate in totale: ${euroComm(s.commissioni_totali || 0)}`, "", top);
     disegna(s.storico, s.capitale);
+    dallUltimoControllo(s);
     dallUltima(s);
     el("h2", "Cosa possiedo");
     const pos = Object.values(s.posizioni);
