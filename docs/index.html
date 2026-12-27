@@ -55,7 +55,9 @@ const soloGiorno = t => new Date(t).toLocaleDateString("it-IT", {day: "numeric",
 const momento = t => new Date(t).toLocaleDateString("it-IT", {weekday: "long", day: "numeric", month: "long"}) + ", ore " + soloOra(t);
 
 function disegna(storico, capitale) {
-  if (storico.length < 2) return;
+  if (!storico.length) { el("div", "Il grafico compare al primo controllo (entro circa 10 minuti).", "box"); return; }
+  // appena partiti c'è un solo punto: si aggiunge quello di partenza, così il grafico si vede subito
+  if (storico.length < 2) storico = [[new Date(Date.parse(storico[0][0]) - 60000).toISOString(), capitale], ...storico];
   const box = el("div", "", "box");
   const bottoni = el("div", "", "periodi", box);
   const lettura = el("div", "", "lettura", box);
