@@ -16,6 +16,7 @@
   .grafico text { font-size: 11px; fill: currentColor; opacity: .7; }
   .griglia { stroke: currentColor; opacity: .15; }
   .cursore { stroke: currentColor; opacity: .5; stroke-dasharray: 3 3; }
+  #scelta button { flex: 1; font-size: .95rem; padding: 10px; }
   .periodi { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
   .periodi button { font: inherit; font-size: .8rem; color: inherit; background: none; border: 1px solid var(--riquadro); border-radius: 8px; padding: 4px 8px; }
   .periodi button.attivo { background: var(--riquadro); font-weight: 700; }
@@ -26,6 +27,7 @@
 </head>
 <body>
 <h1>Il mio portafoglio virtuale</h1>
+<div id="scelta" class="periodi"></div>
 <div id="app">Caricamento…</div>
 <script>
 const euro = x => x.toLocaleString("it-IT", {style: "currency", currency: "EUR"});
@@ -142,11 +144,36 @@ function dallUltima(s) {
   el("div", `Dall'ultima operazione: ${conCommissioni(d, comm)} · ${segno}${percento}%`,
      "box " + (d > 0 ? "su" : d < 0 ? "giu" : ""));
 }
+// i due esperimenti: quale si sta guardando viene ricordato sul telefono
+const ESPERIMENTI = [["Normale", "data.json"], ["Al contrario", "data-contrario.json"]];
+let esperimento = 0, dati = [];
+try { esperimento = localStorage.getItem("esperimento") === "1" ? 1 : 0; } catch (e) {}
+function pulsanti() {
+  const barra = document.getElementById("scelta");
+  barra.replaceChildren();
+  ESPERIMENTI.forEach(([nome], i) => {
+    const b = el("button", dati[i] ? `${nome} · ${euro(dati[i].valore_totale)}` : nome, i === esperimento ? "attivo" : "", barra);
+    b.onclick = () => {
+      esperimento = i; scelto = null;
+      try { localStorage.setItem("esperimento", i); } catch (e) {}
+      mostraPagina();
+    };
+  });
+}
 async function carica() {
+  dati = await Promise.all(ESPERIMENTI.map(async ([, file]) => {
+    try {
+      const r = await fetch(file + "?" + Date.now());
+      return r.ok ? await r.json() : null;
+    } catch (e) { return null; }
+  }));
+  mostraPagina();
+}
+function mostraPagina() {
+  pulsanti();
   try {
-    const r = await fetch("data.json?" + Date.now());
-    if (!r.ok) throw new Error();
-    const s = await r.json();
+    const s = dati[esperimento];
+    if (!s) throw new Error();
     app.replaceChildren();
     const diff = s.valore_totale - s.capitale;
     const top = el("div", "", "box");

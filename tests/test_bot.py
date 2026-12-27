@@ -1,6 +1,7 @@
 import json
 import random
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -114,6 +115,19 @@ class TestBot(unittest.TestCase):
             self.giro(s, 9.9, discesa)  # rimbalza: vende il resto
             self.assertFalse(s["posizioni"])
             self.assertEqual(bot.regole(CFG)[0], ["Modalità", "AL CONTRARIO"])
+
+    def test_due_esperimenti_separati(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(bot, "STATE", Path(d) / "data.json"), \
+             mock.patch.object(bot, "mercato", lambda: monete(10)), \
+             mock.patch.object(bot, "analizza", lambda c, m=15: SALITA), \
+             mock.patch.dict("os.environ", {}, clear=True):
+            bot.main()
+            normale = json.loads((Path(d) / "data.json").read_text())
+            contrario = json.loads((Path(d) / "data-contrario.json").read_text())
+        self.assertEqual(len(normale["posizioni"]), 6)
+        self.assertFalse(contrario["posizioni"])
+        self.assertEqual(contrario["regole"][0], ["Modalità", "AL CONTRARIO"])
+        self.assertTrue(all(t.startswith("[NORMALE]") for t in normale["da_inviare"]))
 
     def test_telegram(self):
         s, inviati = nuovo(), []

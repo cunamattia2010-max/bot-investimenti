@@ -15,6 +15,5 @@
   "guadagno_minimo_per_tenere_percento": 0.5,
   "minuti_candela": 15,
   "importo_massimo": 8,
-  "vendita_parziale_da_percento": 3,
-  "al_contrario": true
+  "vendita_parziale_da_percento": 3
 }

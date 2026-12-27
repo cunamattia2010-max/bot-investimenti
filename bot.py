@@ -1,5 +1,6 @@
 """Simulatore di investimento: prezzi veri di Revolut X, soldi finti. Nessun ordine reale."""
 import base64
+import functools
 import hashlib
 import json
 import os
@@ -406,9 +407,9 @@ def invia_messaggi(stato):
         print(f"Telegram non raggiunto: {type(errore).__name__} {getattr(errore, 'code', '')}")
 
 
-def carica(cfg):
-    if STATE.exists():
-        stato = json.loads(STATE.read_text(encoding="utf-8"))
+def carica(cfg, percorso):
+    if percorso.exists():
+        stato = json.loads(percorso.read_text(encoding="utf-8"))
     else:
         stato = {"capitale": cfg["capitale_iniziale"], "saldo": cfg["capitale_iniziale"], "posizioni": {},
                  "operazioni": [], "pause": {}, "da_inviare": [], "storico": []}
@@ -433,16 +434,33 @@ def ciclo(stato, cfg):
     stato["storico"] = (stato["storico"] + [[adesso, stato["valore_totale"]]])[-4500:]
 
 
+# due portafogli separati, stessi prezzi: (nome, file, regole al contrario)
+ESPERIMENTI = [("NORMALE", "data.json", False), ("AL CONTRARIO", "data-contrario.json", True)]
+
+
 def main():
-    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
-    stato = carica(cfg)
-    ciclo(stato, cfg)
-    invia_messaggi(stato)
-    del stato["da_inviare"][:-50]
-    STATE.parent.mkdir(exist_ok=True)
-    STATE.write_text(json.dumps(stato, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"Analizzate {stato['analizzate']} monete. Saldo {euro(stato['saldo'])}, "
-          f"valore totale {euro(stato['valore_totale'])}.")
+    global analizza
+    base = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    originale = analizza
+    analizza = functools.lru_cache(maxsize=None)(originale)  # ogni moneta si scarica una volta sola
+    try:
+        STATE.parent.mkdir(exist_ok=True)
+        chat = None
+        for nome, file, contrario in ESPERIMENTI:
+            cfg = dict(base, al_contrario=contrario)
+            percorso = STATE.with_name(file)
+            stato = carica(cfg, percorso)
+            stato["chat"] = stato.get("chat") or chat
+            ciclo(stato, cfg)
+            stato["da_inviare"] = [t if t.startswith("[") else f"[{nome}] {t}" for t in stato["da_inviare"]]
+            invia_messaggi(stato)
+            chat = stato.get("chat")
+            del stato["da_inviare"][:-50]
+            percorso.write_text(json.dumps(stato, ensure_ascii=False, indent=1), encoding="utf-8")
+            print(f"{nome}: analizzate {stato['analizzate']} monete. Saldo {euro(stato['saldo'])}, "
+                  f"valore totale {euro(stato['valore_totale'])}.")
+    finally:
+        analizza = originale
 
 
 if __name__ == "__main__":
