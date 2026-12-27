@@ -15,6 +15,8 @@
   .grafico { display: block; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   .grafico text { font-size: 11px; fill: currentColor; opacity: .7; }
   .griglia { stroke: currentColor; opacity: .15; }
+  .partenza { stroke: currentColor; opacity: .6; stroke-width: 1.5; }
+  .grafico text.base { opacity: 1; font-weight: 700; }
   .cursore { stroke: currentColor; opacity: .5; stroke-dasharray: 3 3; }
   #scelta button { flex: 1; font-size: .95rem; padding: 10px; }
   .periodi { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -30,6 +32,7 @@
 <div id="scelta" class="periodi"></div>
 <div id="app">Caricamento…</div>
 <script>
+const numero = n => n.toFixed(2).replace(".", ",");
 const euro = x => x.toLocaleString("it-IT", {style: "currency", currency: "EUR"});
 const data = s => new Date(s).toLocaleString("it-IT", {dateStyle: "short", timeStyle: "short"});
 const app = document.getElementById("app");
@@ -54,6 +57,27 @@ const soloOra = t => new Date(t).toLocaleTimeString("it-IT", {hour: "2-digit", m
 const soloGiorno = t => new Date(t).toLocaleDateString("it-IT", {day: "numeric", month: "short"});
 const momento = t => new Date(t).toLocaleDateString("it-IT", {weekday: "long", day: "numeric", month: "long"}) + ", ore " + soloOra(t);
 
+// linee del grafico a numeri tondi (in euro) e a orari tondi (in ora locale)
+function lineeTonde(min, max, intervalli) {
+  const passo = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(p => (max - min) * 100 / p <= intervalli) || 1000;
+  const v = [];
+  for (let c = Math.ceil(min * 100 / passo - 1e-9) * passo; c <= max * 100 + 1e-9; c += passo) v.push(c / 100);
+  return v;
+}
+function orariTondi(t0, t1, massimo) {
+  const spost = -new Date(t0).getTimezoneOffset() * 60000;
+  const minuti = [10, 15, 30, 60, 120, 180, 360, 720, 1440, 2880, 10080, 20160, 43200];
+  const passo = (minuti.find(m => (t1 - t0) / (m * 60000) <= massimo) || 43200) * 60000;
+  const v = [];
+  for (let t = Math.ceil((t0 + spost) / passo) * passo - spost; t <= t1; t += passo) v.push(t);
+  return v.length ? v : [t1];
+}
+const nomeOrario = t => {
+  const d = new Date(t);
+  return d.getHours() === 0 && d.getMinutes() === 0
+    ? d.toLocaleDateString("it-IT", {weekday: "short", day: "numeric"}) : soloOra(t);
+};
+
 function disegna(storico, capitale) {
   if (!storico.length) { el("div", "Il grafico compare al primo controllo (entro circa 10 minuti).", "box"); return; }
   // appena partiti c'è un solo punto: si aggiunge quello di partenza, così il grafico si vede subito
@@ -69,29 +93,38 @@ function disegna(storico, capitale) {
     const fine = tutti[tutti.length - 1][0];
     let punti = periodo ? tutti.filter(p => p[0] >= fine - periodo * 3600000) : tutti;
     if (punti.length < 2) punti = tutti.slice(-2);
-    const L = area.clientWidth || 320, A = 220, sx = 52, dx = 8, su = 8, giu = 36;
+    const L = area.clientWidth || 320, A = 220, sx = 52, dx = 10, su = 8, giu = 26;
     const t0 = punti[0][0], t1 = punti[punti.length - 1][0];
-    let min = Math.min(...punti.map(p => p[1])), max = Math.max(...punti.map(p => p[1]));
-    const margine = Math.max((max - min) * 0.1, 0.05);
+    // la scala comprende sempre i soldi di partenza; i piccoli movimenti non devono sembrare crolli
+    let min = Math.min(capitale, ...punti.map(p => p[1])), max = Math.max(capitale, ...punti.map(p => p[1]));
+    if (max - min < 0.5) { const centro = (max + min) / 2; min = centro - 0.25; max = centro + 0.25; }
+    const margine = (max - min) * 0.06;
     min -= margine; max += margine;
     const X = t => sx + (t - t0) / (t1 - t0 || 1) * (L - sx - dx);
     const Y = v => su + (max - v) / (max - min) * (A - su - giu);
     const g = svg("svg", {width: L, height: A, class: "grafico"}, area);
-    // scala verticale: soldi
-    for (let i = 0; i <= 4; i++) {
-      const v = min + (max - min) * i / 4;
+    const yb = Y(capitale);
+    // sopra la linea dei soldi di partenza si guadagna (verde), sotto si perde (rosso)
+    svg("rect", {x: sx, y: su, width: L - sx - dx, height: yb - su, fill: "#1a9850", "fill-opacity": ".10"}, g);
+    svg("rect", {x: sx, y: yb, width: L - sx - dx, height: A - giu - yb, fill: "#d73027", "fill-opacity": ".10"}, g);
+    // scala verticale: soldi, a numeri tondi
+    const lineeY = lineeTonde(min, max, 5);
+    for (const v of lineeY) {
       svg("line", {x1: sx, x2: L - dx, y1: Y(v), y2: Y(v), class: "griglia"}, g);
-      svg("text", {x: sx - 6, y: Y(v) + 4, "text-anchor": "end"}, g, v.toFixed(2).replace(".", ",") + " €");
+      if (Math.abs(v - capitale) < 0.005 || Math.abs(Y(v) - yb) >= 14)
+        svg("text", {x: sx - 6, y: Y(v) + 4, "text-anchor": "end", class: Math.abs(v - capitale) < 0.005 ? "base" : ""},
+            g, numero(v) + " €");
     }
-    // scala orizzontale: ora e giorno
-    for (let i = 0; i <= 3; i++) {
-      const t = t0 + (t1 - t0) * i / 3, ancora = i === 0 ? "start" : i === 3 ? "end" : "middle";
+    svg("line", {x1: sx, x2: L - dx, y1: yb, y2: yb, class: "partenza"}, g);
+    if (!lineeY.some(v => Math.abs(v - capitale) < 0.005)) svg("text", {x: sx - 6, y: yb + 4, "text-anchor": "end", class: "base"}, g, numero(capitale) + " €");
+    // scala orizzontale: orari tondi, con il giorno a mezzanotte
+    for (const t of orariTondi(t0, t1, L < 420 ? 4 : 6)) {
       svg("line", {x1: X(t), x2: X(t), y1: su, y2: A - giu, class: "griglia"}, g);
-      svg("text", {x: X(t), y: A - giu + 15, "text-anchor": ancora}, g, soloOra(t));
-      svg("text", {x: X(t), y: A - giu + 29, "text-anchor": ancora}, g, soloGiorno(t));
+      svg("text", {x: X(t), y: A - giu + 16, "text-anchor": X(t) > L - 24 ? "end" : "middle"}, g, nomeOrario(t));
     }
-    const colore = punti[punti.length - 1][1] >= punti[0][1] ? "#1a9850" : "#d73027";
-    svg("polyline", {fill: "none", stroke: colore, "stroke-width": 2,
+    // verde se adesso si è sopra i soldi di partenza, rosso se sotto (come il totale in alto)
+    const colore = punti[punti.length - 1][1] >= capitale ? "#1a9850" : "#d73027";
+    svg("polyline", {fill: "none", stroke: colore, "stroke-width": 2.5, "stroke-linejoin": "round",
                      points: punti.map(p => `${X(p[0])},${Y(p[1])}`).join(" ")}, g);
     const riga = svg("line", {y1: su, y2: A - giu, class: "cursore"}, g);
     const punto = svg("circle", {r: 6, fill: colore, stroke: "Canvas", "stroke-width": 2}, g);
