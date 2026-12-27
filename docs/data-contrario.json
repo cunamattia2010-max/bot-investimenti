@@ -7,18 +7,18 @@
    "quantita": 33.92444197023582,
    "costo": 7.5,
    "prezzo_acquisto": 0.2208805676619332,
-   "prezzo_attuale": 0.21640722430706727,
+   "prezzo_attuale": 0.21584456555578307,
    "massimo": 0.2218853471669315,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.006749999999999999,
-   "minimo": 0.21640722430706727
+   "minimo": 0.21584456555578307
   },
   "ETHFI-USD": {
    "moneta": "ETHFI",
    "quantita": 9.35049974513052,
    "costo": 3.0,
    "prezzo_acquisto": 0.3205497119617495,
-   "prezzo_attuale": 0.3207929585989733,
+   "prezzo_attuale": 0.32042663844575847,
    "massimo": 0.3207929585989733,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.0027,
@@ -29,18 +29,18 @@
    "quantita": 202.37598281710822,
    "costo": 6.0,
    "prezzo_acquisto": 0.029621103831364497,
-   "prezzo_attuale": 0.029602471635158303,
+   "prezzo_attuale": 0.02955029943232293,
    "massimo": 0.029621103831364497,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.0054,
-   "minimo": 0.029565228026900914
+   "minimo": 0.02955029943232293
   },
   "2Z-USD": {
    "moneta": "2Z",
    "quantita": 124.87196140386888,
    "costo": 1.5,
    "prezzo_acquisto": 0.012001493234762049,
-   "prezzo_attuale": 0.011839119811157062,
+   "prezzo_attuale": 0.011855565207854307,
    "massimo": 0.012001493234762049,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.00135,
@@ -51,7 +51,7 @@
    "quantita": 30.61593462717058,
    "costo": 3.0,
    "prezzo_acquisto": 0.0979,
-   "prezzo_attuale": 0.0976,
+   "prezzo_attuale": 0.0977,
    "massimo": 0.0979,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.0027,
@@ -62,7 +62,7 @@
    "quantita": 14.78833629366489,
    "costo": 2.5,
    "prezzo_acquisto": 0.1689,
-   "prezzo_attuale": 0.1673,
+   "prezzo_attuale": 0.1676,
    "massimo": 0.1689,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.00225,
@@ -73,29 +73,29 @@
    "quantita": 45.133598191505165,
    "costo": 2.5,
    "prezzo_acquisto": 0.055341255740387986,
-   "prezzo_attuale": 0.05503742358935682,
+   "prezzo_attuale": 0.054940424133958984,
    "massimo": 0.055341255740387986,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.00225,
-   "minimo": 0.05496817963334798
+   "minimo": 0.054940424133958984
   },
   "STORJ-USD": {
    "moneta": "STORJ",
    "quantita": 893.6301745429903,
    "costo": 5.0,
    "prezzo_acquisto": 0.005590120099239866,
-   "prezzo_attuale": 0.005578496075186081,
+   "prezzo_attuale": 0.00556866438165934,
    "massimo": 0.005590120099239866,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.0045,
-   "minimo": 0.005571477630069396
+   "minimo": 0.00556866438165934
   },
   "ZK-USD": {
    "moneta": "ZK",
    "quantita": 714.188758574051,
    "costo": 4.0,
    "prezzo_acquisto": 0.005595719551759973,
-   "prezzo_attuale": 0.005641102312545792,
+   "prezzo_attuale": 0.00563675692769973,
    "massimo": 0.005641102312545792,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.0036,
@@ -215,15 +215,19 @@
   [
    "2026-12-27T01:56:27+00:00",
    49.77
+  ],
+  [
+   "2026-12-27T02:07:18+00:00",
+   49.73
   ]
  ],
  "commissioni_totali": 0.0315,
  "da_inviare": [],
  "chat": "nXqhNtbbzH1lUg==",
- "valore_totale": 49.77,
+ "valore_totale": 49.73,
  "saldo_minimo": 15,
  "analizzate": 310,
- "ultimo_controllo": "2026-12-27T01:56:27+00:00",
+ "ultimo_controllo": "2026-12-27T02:07:18+00:00",
  "regole": [
   [
    "Modalità",
