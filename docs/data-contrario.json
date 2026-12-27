@@ -7,29 +7,29 @@
    "quantita": 33.92444197023582,
    "costo": 7.5,
    "prezzo_acquisto": 0.2208805676619332,
-   "prezzo_attuale": 0.2218853471669315,
+   "prezzo_attuale": 0.22049923643158917,
    "massimo": 0.2218853471669315,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.006749999999999999,
-   "minimo": 0.2218853471669315
+   "minimo": 0.22049923643158917
   },
   "ETHFI-USD": {
    "moneta": "ETHFI",
    "quantita": 9.35049974513052,
    "costo": 3.0,
    "prezzo_acquisto": 0.3205497119617495,
-   "prezzo_attuale": 0.3193342332326403,
+   "prezzo_attuale": 0.3190367291083633,
    "massimo": 0.3205497119617495,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.0027,
-   "minimo": 0.3193342332326403
+   "minimo": 0.3190367291083633
   },
   "KTA-USD": {
    "moneta": "KTA",
    "quantita": 202.37598281710822,
    "costo": 6.0,
    "prezzo_acquisto": 0.029621103831364497,
-   "prezzo_attuale": 0.029565228026900914,
+   "prezzo_attuale": 0.029581332855738267,
    "massimo": 0.029621103831364497,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.0054,
@@ -40,40 +40,40 @@
    "quantita": 124.87196140386888,
    "costo": 1.5,
    "prezzo_acquisto": 0.012001493234762049,
-   "prezzo_attuale": 0.011954879135877549,
+   "prezzo_attuale": 0.01187735334359188,
    "massimo": 0.012001493234762049,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.00135,
-   "minimo": 0.011954879135877549
+   "minimo": 0.01187735334359188
   },
   "ARB-EUR": {
    "moneta": "ARB",
    "quantita": 30.61593462717058,
    "costo": 3.0,
    "prezzo_acquisto": 0.0979,
-   "prezzo_attuale": 0.0976,
+   "prezzo_attuale": 0.0975,
    "massimo": 0.0979,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.0027,
-   "minimo": 0.0976
+   "minimo": 0.0975
   },
   "STX-EUR": {
    "moneta": "STX",
    "quantita": 14.78833629366489,
    "costo": 2.5,
    "prezzo_acquisto": 0.1689,
-   "prezzo_attuale": 0.1675,
+   "prezzo_attuale": 0.1673,
    "massimo": 0.1689,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.00225,
-   "minimo": 0.1675
+   "minimo": 0.1673
   },
   "AIOZ-USD": {
    "moneta": "AIOZ",
    "quantita": 45.133598191505165,
    "costo": 2.5,
    "prezzo_acquisto": 0.055341255740387986,
-   "prezzo_attuale": 0.05496817963334798,
+   "prezzo_attuale": 0.054998122007669945,
    "massimo": 0.055341255740387986,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.00225,
@@ -84,7 +84,7 @@
    "quantita": 893.6301745429903,
    "costo": 5.0,
    "prezzo_acquisto": 0.005590120099239866,
-   "prezzo_attuale": 0.005571477630069396,
+   "prezzo_attuale": 0.005574512536261283,
    "massimo": 0.005590120099239866,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.0045,
@@ -95,8 +95,8 @@
    "quantita": 714.188758574051,
    "costo": 4.0,
    "prezzo_acquisto": 0.005595719551759973,
-   "prezzo_attuale": 0.005570544384235214,
-   "massimo": 0.005595719551759973,
+   "prezzo_attuale": 0.005613730212395785,
+   "massimo": 0.005613730212395785,
    "aperta": 1798334757.382277,
    "commissione_acquisto": 0.0036,
    "minimo": 0.005570544384235214
@@ -203,15 +203,19 @@
   [
    "2026-12-27T01:32:46+00:00",
    49.89
+  ],
+  [
+   "2026-12-27T01:39:13+00:00",
+   49.87
   ]
  ],
  "commissioni_totali": 0.0315,
  "da_inviare": [],
  "chat": "nXqhNtbbzH1lUg==",
- "valore_totale": 49.89,
+ "valore_totale": 49.87,
  "saldo_minimo": 15,
  "analizzate": 310,
- "ultimo_controllo": "2026-12-27T01:32:46+00:00",
+ "ultimo_controllo": "2026-12-27T01:39:13+00:00",
  "regole": [
   [
    "Modalità",
