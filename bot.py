@@ -158,6 +158,19 @@ def importo(cfg, a, m):
     return max(cfg["acquisto_minimo"], round(cifra * 2) / 2)  # a passi di 50 centesimi
 
 
+def specchio(a):
+    """Capovolge gli indicatori: ciò che scende appare come se salisse (regole al contrario)."""
+    if not a:
+        return a
+    l = a["lenta"]
+    return dict(a, prezzo=l * l / a["prezzo"], veloce=l * l / a["veloce"], rsi=100 - a["rsi"],
+                crescita_24h=-a["crescita_24h"], crescita_6h=-a["crescita_6h"])
+
+
+def vista(cfg, a):
+    return specchio(a) if cfg.get("al_contrario") else a
+
+
 def euro(x):
     return f"{x:.2f}".replace(".", ",") + " €"
 
@@ -201,6 +214,12 @@ def vendite(stato, cfg, monete, adesso, ora):
         variazione = (prezzo / pos["prezzo_acquisto"] - 1) * 100
         guadagno_massimo = (pos["massimo"] / pos["prezzo_acquisto"] - 1) * 100
         calo = (1 - prezzo / pos["massimo"]) * 100
+        contrario = cfg.get("al_contrario")
+        if contrario:  # tutto capovolto: il "guadagno" per le regole è quando il prezzo scende
+            pos["minimo"] = min(pos.get("minimo", prezzo), prezzo)
+            variazione = -variazione
+            guadagno_massimo = (1 - pos["minimo"] / pos["prezzo_acquisto"]) * 100
+            calo = (prezzo / pos["minimo"] - 1) * 100
         motivo, frazione = None, 1
         if variazione <= -cfg["stop_perdita_percento"]:
             motivo = f"il prezzo è sceso del {-variazione:.1f}% dall'acquisto: limito la perdita."
