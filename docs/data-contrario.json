@@ -1,17 +1,296 @@
 {
  "capitale": 50,
- "saldo": 50,
- "posizioni": {},
- "operazioni": [],
- "pause": {},
- "storico": [],
- "commissioni_totali": 0,
- "da_inviare": [
-  "[AL CONTRARIO] 🔄 Parto da 50 € (soldi virtuali)."
+ "saldo": 15.0,
+ "posizioni": {
+  "ICNT-USD": {
+   "moneta": "ICNT",
+   "quantita": 33.92444197023582,
+   "costo": 7.5,
+   "prezzo_acquisto": 0.2208805676619332,
+   "prezzo_attuale": 0.2198692598746976,
+   "massimo": 0.2208805676619332,
+   "aperta": 1798334757.382277,
+   "commissione_acquisto": 0.006749999999999999
+  },
+  "ETHFI-USD": {
+   "moneta": "ETHFI",
+   "quantita": 9.35049974513052,
+   "costo": 3.0,
+   "prezzo_acquisto": 0.3205497119617495,
+   "prezzo_attuale": 0.31858645058399143,
+   "massimo": 0.3205497119617495,
+   "aperta": 1798334757.382277,
+   "commissione_acquisto": 0.0027
+  },
+  "KTA-USD": {
+   "moneta": "KTA",
+   "quantita": 202.37598281710822,
+   "costo": 6.0,
+   "prezzo_acquisto": 0.029621103831364497,
+   "prezzo_attuale": 0.02958377414789712,
+   "massimo": 0.029621103831364497,
+   "aperta": 1798334757.382277,
+   "commissione_acquisto": 0.0054
+  },
+  "2Z-USD": {
+   "moneta": "2Z",
+   "quantita": 124.87196140386888,
+   "costo": 1.5,
+   "prezzo_acquisto": 0.012001493234762049,
+   "prezzo_attuale": 0.011936166288694138,
+   "massimo": 0.012001493234762049,
+   "aperta": 1798334757.382277,
+   "commissione_acquisto": 0.00135
+  },
+  "ARB-EUR": {
+   "moneta": "ARB",
+   "quantita": 30.61593462717058,
+   "costo": 3.0,
+   "prezzo_acquisto": 0.0979,
+   "prezzo_attuale": 0.0974,
+   "massimo": 0.0979,
+   "aperta": 1798334757.382277,
+   "commissione_acquisto": 0.0027
+  },
+  "STX-EUR": {
+   "moneta": "STX",
+   "quantita": 14.78833629366489,
+   "costo": 2.5,
+   "prezzo_acquisto": 0.1689,
+   "prezzo_attuale": 0.1674,
+   "massimo": 0.1689,
+   "aperta": 1798334757.382277,
+   "commissione_acquisto": 0.00225
+  },
+  "AIOZ-USD": {
+   "moneta": "AIOZ",
+   "quantita": 45.133598191505165,
+   "costo": 2.5,
+   "prezzo_acquisto": 0.055341255740387986,
+   "prezzo_attuale": 0.05496795890571421,
+   "massimo": 0.055341255740387986,
+   "aperta": 1798334757.382277,
+   "commissione_acquisto": 0.00225
+  },
+  "STORJ-USD": {
+   "moneta": "STORJ",
+   "quantita": 893.6301745429903,
+   "costo": 5.0,
+   "prezzo_acquisto": 0.005590120099239866,
+   "prezzo_attuale": 0.0055714552575061764,
+   "massimo": 0.005590120099239866,
+   "aperta": 1798334757.382277,
+   "commissione_acquisto": 0.0045
+  },
+  "ZK-USD": {
+   "moneta": "ZK",
+   "quantita": 714.188758574051,
+   "costo": 4.0,
+   "prezzo_acquisto": 0.005595719551759973,
+   "prezzo_attuale": 0.0055705220154194926,
+   "massimo": 0.005595719551759973,
+   "aperta": 1798334757.382277,
+   "commissione_acquisto": 0.0036
+  }
+ },
+ "operazioni": [
+  {
+   "quando": "2026-12-27T01:25:57+00:00",
+   "tipo": "acquisto",
+   "moneta": "ZK",
+   "euro": 4.0,
+   "prezzo": 0.005595719551759973,
+   "motivo": "è in discesa (-2.8% in 24 ore, -1.0% in 6 ore) e gli scambi sono 6.9 volte la media.",
+   "commissione": 0.0036,
+   "dettaglio": "Commissione: 0,004 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-27T01:25:57+00:00",
+   "tipo": "acquisto",
+   "moneta": "STORJ",
+   "euro": 5.0,
+   "prezzo": 0.005590120099239866,
+   "motivo": "è in discesa (-5.5% in 24 ore, -2.0% in 6 ore) e gli scambi sono 2.2 volte la media.",
+   "commissione": 0.0045,
+   "dettaglio": "Commissione: 0,004 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-27T01:25:57+00:00",
+   "tipo": "acquisto",
+   "moneta": "AIOZ",
+   "euro": 2.5,
+   "prezzo": 0.055341255740387986,
+   "motivo": "è in discesa (-3.6% in 24 ore, -0.8% in 6 ore) e gli scambi sono 5.3 volte la media.",
+   "commissione": 0.0022,
+   "dettaglio": "Commissione: 0,002 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-27T01:25:57+00:00",
+   "tipo": "acquisto",
+   "moneta": "STX",
+   "euro": 2.5,
+   "prezzo": 0.1689,
+   "motivo": "è in discesa (-4.2% in 24 ore, -0.9% in 6 ore) e gli scambi sono 4.3 volte la media.",
+   "commissione": 0.0022,
+   "dettaglio": "Commissione: 0,002 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-27T01:25:57+00:00",
+   "tipo": "acquisto",
+   "moneta": "ARB",
+   "euro": 3.0,
+   "prezzo": 0.0979,
+   "motivo": "è in discesa (-3.9% in 24 ore, -1.4% in 6 ore) e gli scambi sono 4.4 volte la media.",
+   "commissione": 0.0027,
+   "dettaglio": "Commissione: 0,003 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-27T01:25:57+00:00",
+   "tipo": "acquisto",
+   "moneta": "2Z",
+   "euro": 1.5,
+   "prezzo": 0.012001493234762049,
+   "motivo": "è in discesa (-4.5% in 24 ore, -4.5% in 6 ore) e gli scambi sono 1.1 volte la media.",
+   "commissione": 0.0014,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-27T01:25:57+00:00",
+   "tipo": "acquisto",
+   "moneta": "KTA",
+   "euro": 6.0,
+   "prezzo": 0.029621103831364497,
+   "motivo": "è in discesa (-2.7% in 24 ore, -2.2% in 6 ore) e gli scambi sono 6.6 volte la media.",
+   "commissione": 0.0054,
+   "dettaglio": "Commissione: 0,005 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-27T01:25:57+00:00",
+   "tipo": "acquisto",
+   "moneta": "ETHFI",
+   "euro": 3.0,
+   "prezzo": 0.3205497119617495,
+   "motivo": "è in discesa (-5.1% in 24 ore, -1.8% in 6 ore) e gli scambi sono 4.9 volte la media.",
+   "commissione": 0.0027,
+   "dettaglio": "Commissione: 0,003 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2026-12-27T01:25:57+00:00",
+   "tipo": "acquisto",
+   "moneta": "ICNT",
+   "euro": 7.5,
+   "prezzo": 0.2208805676619332,
+   "motivo": "è in discesa (-13.4% in 24 ore, -1.4% in 6 ore) e gli scambi sono 3.3 volte la media.",
+   "commissione": 0.0067,
+   "dettaglio": "Commissione: 0,007 € (0,09%), inclusa nell'importo"
+  }
  ],
+ "pause": {},
+ "storico": [
+  [
+   "2026-12-27T01:25:57+00:00",
+   49.81
+  ]
+ ],
+ "commissioni_totali": 0.0315,
+ "da_inviare": [],
  "chat": "nXqhNtbbzH1lUg==",
- "valore_totale": 50,
+ "valore_totale": 49.81,
  "saldo_minimo": 15,
  "analizzate": 310,
- "ultimo_controllo": "2026-12-27T01:11:33+00:00"
+ "ultimo_controllo": "2026-12-27T01:25:57+00:00",
+ "regole": [
+  [
+   "Modalità",
+   "AL CONTRARIO"
+  ],
+  [
+   "Soldi di partenza",
+   "50 € virtuali"
+  ],
+  [
+   "Saldo sempre da parte",
+   "almeno 15 €"
+  ],
+  [
+   "Obbligo di investire",
+   "nessuno: compra solo se una moneta supera tutte le condizioni"
+  ],
+  [
+   "Monete controllate",
+   "tutte quelle di Revolut X (quelle in dollari convertite in euro)"
+  ],
+  [
+   "Monete insieme",
+   "fino a 35"
+  ],
+  [
+   "Soldi per ogni acquisto",
+   "da 0,5 € a 8 €: di più se la discesa è forte"
+  ],
+  [
+   "Importo dimezzato",
+   "se la moneta è già scesa molto o ha prezzi di acquisto e vendita distanti"
+  ],
+  [
+   "Commissione",
+   "0,09% a ogni acquisto e vendita"
+  ],
+  [
+   "Compra: andamento",
+   "prezzo in DISCESA (sotto la sua media, e media breve sotto media lunga)"
+  ],
+  [
+   "Compra: forza (RSI)",
+   "tra 22 e 60"
+  ],
+  [
+   "Compra: ultime 24 ore",
+   "tra -25% e +1%"
+  ],
+  [
+   "Compra: ultime 6 ore",
+   "in calo"
+  ],
+  [
+   "Compra: scambi",
+   "almeno 0,4 volte la media"
+  ],
+  [
+   "Compra: differenza tra prezzo di acquisto e vendita",
+   "al massimo 1%"
+  ],
+  [
+   "Vende: prezzo in salita",
+   "tutto se SALE del 4% dall'acquisto"
+  ],
+  [
+   "Vende: rimbalzo",
+   "dopo almeno -3%, se risale del 2% dal minimo"
+  ],
+  [
+   "Vende in parte: prezzo in discesa",
+   "a -3% vende il 50% o il 75%"
+  ],
+  [
+   "Vende in parte: andamento",
+   "se risale un poco, vende il 75%"
+  ],
+  [
+   "Vende tutto: andamento",
+   "se si gira nettamente al rialzo"
+  ],
+  [
+   "Guadagno fisso da incassare",
+   "nessuno"
+  ],
+  [
+   "Vende le monete ferme",
+   "no"
+  ],
+  [
+   "Dopo una vendita",
+   "non ricompra la stessa moneta per 1 ora"
+  ]
+ ]
 }
