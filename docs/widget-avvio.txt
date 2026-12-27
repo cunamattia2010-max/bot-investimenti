@@ -1,0 +1,26 @@
+// Piccolo script che non cambia mai: ogni volta scarica il widget aggiornato dalla tua app.
+const URL_CODICE = "https://cunamattia2010-max.github.io/bot-investimenti/widget.txt";
+const fm = FileManager.local();
+const copia = fm.joinPath(fm.documentsDirectory(), "widget-investimenti.js");
+let codice = null;
+try {
+  const scaricato = await new Request(URL_CODICE + "?" + Date.now()).loadString();
+  if (scaricato && scaricato.includes("Script.setWidget")) {
+    codice = scaricato;
+    try { fm.writeString(copia, codice); } catch (e) {}
+  }
+} catch (e) {}
+// senza internet usa l'ultima copia salvata
+if (!codice && fm.fileExists(copia)) codice = fm.readString(copia);
+if (codice) {
+  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+  await new AsyncFunction(codice)();
+} else {
+  const w = new ListWidget();
+  w.backgroundColor = new Color("#111111");
+  const t = w.addText("Dati non disponibili");
+  t.textColor = Color.white();
+  Script.setWidget(w);
+  if (!config.runsInWidget) await w.presentMedium();
+  Script.complete();
+}

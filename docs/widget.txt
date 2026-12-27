@@ -1,41 +1,78 @@
-// Widget per l'app Scriptable: i due portafogli virtuali, con grafico
+// Widget per l'app Scriptable: i due portafogli virtuali affiancati, con grafico. Versione v3
 const URL_APP = "https://cunamattia2010-max.github.io/bot-investimenti/";
+const VERSIONE = "v3";
+const PORTAFOGLI = [
+  {nome: "Normale", file: "data.json", colore: "#4da3ff"},
+  {nome: "Contrario", file: "data-contrario.json", colore: "#ffa62b"},
+];
+const euro = n => n.toFixed(2).replace(".", ",") + " €";
+const segno = n => (n > 0.004 ? "+" : n < -0.004 ? "−" : "") + euro(Math.abs(n));
+const coloreDi = n => (n > 0.004 ? "#2ecc71" : n < -0.004 ? "#ff5c5c" : "#cccccc");
+
 const widget = new ListWidget();
 widget.backgroundColor = new Color("#111111");
 widget.url = URL_APP;
 widget.setPadding(10, 14, 8, 14);
+widget.spacing = 0;
 
-function testo(t, dimensione, colore, grassetto) {
-  const x = widget.addText(t);
+function testo(dove, t, dimensione, colore, grassetto) {
+  const x = dove.addText(t);
   x.font = grassetto ? Font.boldSystemFont(dimensione) : Font.systemFont(dimensione);
   x.textColor = new Color(colore);
   x.minimumScaleFactor = 0.6;
   x.lineLimit = 1;
+  return x;
 }
-const euro = n => n.toFixed(2).replace(".", ",") + " €";
-const segno = n => (n > 0.004 ? "+" : n < -0.004 ? "−" : "") + euro(Math.abs(n));
 
-const PORTAFOGLI = [["Normale", "data.json", "#4da3ff"], ["Contrario", "data-contrario.json", "#ffa62b"]];
-
-try {
-  const serie = [];
-  let aggiornato = 0;
-  for (const [nome, file, colore] of PORTAFOGLI) {
-    const s = await new Request(URL_APP + file + "?" + Date.now()).loadJSON();
-    let punti = s.storico.map(p => [Date.parse(p[0]), p[1]]);
+// un portafoglio che non si carica non blocca l'altro
+async function carica(p) {
+  try {
+    const s = await new Request(URL_APP + p.file + "?" + Date.now()).loadJSON();
+    let punti = s.storico.map(x => [Date.parse(x[0]), x[1]]);
     const prima = punti.length > 1 ? punti[punti.length - 2][1] : s.capitale;
     if (punti.length === 1) punti = [[punti[0][0] - 60000, s.capitale], punti[0]];
-    testo(`● ${nome}  ${euro(s.valore_totale)}   ${segno(s.valore_totale - s.capitale)}`, 14, colore, true);
-    testo(`     dall'ultimo controllo ${segno(s.valore_totale - prima)}`, 10, "#cccccc");
-    serie.push({punti, colore, capitale: s.capitale});
-    aggiornato = Math.max(aggiornato, Date.parse(s.ultimo_controllo));
+    return Object.assign({}, p, {s: s, punti: punti, prima: prima});
+  } catch (e) {
+    return Object.assign({}, p, {errore: true});
   }
+}
 
+try {
+  const dati = await Promise.all(PORTAFOGLI.map(carica));
+
+  // due colonne: Normale a sinistra, Contrario a destra
+  const riga = widget.addStack();
+  riga.layoutHorizontally();
+  riga.topAlignContent();
+  dati.forEach((d, i) => {
+    if (i > 0) riga.addSpacer();
+    const col = riga.addStack();
+    col.layoutVertically();
+    testo(col, "● " + d.nome, 11, d.colore, true);
+    if (d.errore) {
+      testo(col, "non disponibile", 12, "#cccccc");
+      return;
+    }
+    const totale = d.s.valore_totale - d.s.capitale;
+    const ultimo = d.s.valore_totale - d.prima;
+    testo(col, euro(d.s.valore_totale), 22, "#ffffff", true);
+    testo(col, segno(totale) + " in totale", 10, coloreDi(totale));
+    testo(col, segno(ultimo) + " ultimo controllo", 10, coloreDi(ultimo));
+  });
+
+  // grafico delle ultime 24 ore, con le due linee dello stesso colore dei nomi
+  const buoni = dati.filter(d => !d.errore);
+  const fine = Math.max(...buoni.map(d => d.punti[d.punti.length - 1][0]));
+  const serie = buoni.map(d => {
+    const recenti = d.punti.filter(p => p[0] >= fine - 24 * 3600 * 1000);
+    return {punti: recenti.length > 1 ? recenti : d.punti.slice(-2), colore: d.colore, capitale: d.s.capitale};
+  });
   const tutti = serie.flatMap(x => x.punti);
   if (tutti.length > 1) {
-    const L = 600, A = 130, sx = 80;
+    const L = 600, A = 100, sx = 80;
     const t0 = Math.min(...tutti.map(p => p[0])), t1 = Math.max(...tutti.map(p => p[0]));
-    const valori = tutti.map(p => p[1]).concat(serie[0].capitale);
+    const capitale = serie[0].capitale;
+    const valori = tutti.map(p => p[1]).concat(capitale);
     const min = Math.min(...valori) - 0.02, max = Math.max(...valori) + 0.02;
     const X = t => sx + (t - t0) / (t1 - t0 || 1) * (L - sx - 4);
     const Y = v => 8 + (max - v) / (max - min) * (A - 16);
@@ -52,20 +89,21 @@ try {
       tela.setLineWidth(spessore);
       tela.strokePath();
     };
-    // scala: massimo, partenza e minimo
     tela.setFont(Font.systemFont(18));
     tela.setTextColor(new Color("#888888"));
     for (const v of [max, min]) tela.drawText(euro(v), new Point(0, Math.min(Math.max(Y(v) - 11, 0), A - 22)));
-    traccia([[t0, serie[0].capitale], [t1, serie[0].capitale]], "#444444", 2);
+    traccia([[t0, capitale], [t1, capitale]], "#444444", 2);  // linea grigia: i 50 € di partenza
     for (const x of serie) traccia(x.punti, x.colore, 4);
-    widget.addSpacer(3);
-    const figura = widget.addImage(tela.getImage());
-    figura.imageSize = new Size(300, 65);
+    widget.addSpacer(4);
+    widget.addImage(tela.getImage());
   }
-  const ora = new Date(aggiornato);
-  testo("Aggiornato " + ora.toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"}), 9, "#888888");
+  widget.addSpacer(2);
+  const ora = new Date(Math.max(...buoni.map(d => Date.parse(d.s.ultimo_controllo))));
+  testo(widget, "Aggiornato " + ora.toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"}) + " · " + VERSIONE,
+        9, "#888888");
 } catch (e) {
-  testo("Dati non disponibili", 13, "#ffffff");
+  testo(widget, "Dati non disponibili", 13, "#ffffff");
+  testo(widget, String(e && e.message || e), 9, "#ff5c5c");
 }
 
 widget.refreshAfterDate = new Date(Date.now() + 5 * 60 * 1000);
