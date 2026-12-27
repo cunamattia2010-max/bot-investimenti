@@ -144,6 +144,26 @@ def regole(cfg):
         ("Vende le monete ferme", f"dopo {cfg['max_ore_ferma']} ore" if cfg["max_ore_ferma"] else "no"),
         ("Dopo una vendita", f"non ricompra la stessa moneta per {n(cfg['ore_pausa_dopo_vendita'])} ora"),
     ]
+    if cfg.get("al_contrario"):
+        rovescio = {
+            "Compra: andamento": "prezzo in DISCESA (sotto la sua media, e media breve sotto media lunga)",
+            "Compra: forza (RSI)": "tra 22 e 60",
+            "Compra: ultime 24 ore": "tra -25% e +1%",
+            "Compra: ultime 6 ore": "in calo",
+            "Soldi per ogni acquisto": f"da {n(cfg['acquisto_minimo'])} € a {n(cfg['importo_massimo'])} €: "
+                                       "di più se la discesa è forte",
+            "Importo dimezzato": "se la moneta è già scesa molto o ha prezzi di acquisto e vendita distanti",
+            "Vende: perdita": f"tutto se SALE del {n(cfg['stop_perdita_percento'])}% dall'acquisto",
+            "Vende: protegge il guadagno": f"dopo almeno -{n(cfg['attiva_protezione_guadagno_percento'])}%, "
+                                           f"se risale del {n(cfg['calo_dal_massimo_percento'])}% dal minimo",
+            "Vende in parte: guadagno": f"a -{n(cfg['vendita_parziale_da_percento'])}% vende il 50% o il 75%",
+            "Vende in parte: andamento": "se risale un poco, vende il 75%",
+            "Vende tutto: andamento": "se si gira nettamente al rialzo",
+            "Guadagno fisso da incassare": "nessuno",
+        }
+        nomi = {"Vende: perdita": "Vende: prezzo in salita", "Vende: protegge il guadagno": "Vende: rimbalzo",
+                "Vende in parte: guadagno": "Vende in parte: prezzo in discesa"}
+        righe = [("Modalità", "AL CONTRARIO")] + [(nomi.get(k, k), rovescio.get(k, v)) for k, v in righe]
     return [list(r) for r in righe]
 
 
@@ -222,24 +242,27 @@ def vendite(stato, cfg, monete, adesso, ora):
             calo = (prezzo / pos["minimo"] - 1) * 100
         motivo, frazione = None, 1
         if variazione <= -cfg["stop_perdita_percento"]:
-            motivo = f"il prezzo è sceso del {-variazione:.1f}% dall'acquisto: limito la perdita."
+            motivo = (f"il prezzo è salito del {-variazione:.1f}% dall'acquisto: vendo." if contrario else
+                      f"il prezzo è sceso del {-variazione:.1f}% dall'acquisto: limito la perdita.")
         elif cfg["presa_guadagno_percento"] and variazione >= cfg["presa_guadagno_percento"]:
             motivo = f"il prezzo è salito del {variazione:.1f}%: incasso il guadagno."
         elif guadagno_massimo >= cfg["attiva_protezione_guadagno_percento"] and calo >= cfg["calo_dal_massimo_percento"]:
-            motivo = f"era salito e ora ha perso il {calo:.1f}% dal massimo: proteggo il risultato."
+            motivo = (f"era sceso e ora è risalito del {calo:.1f}% dal minimo: vendo." if contrario else
+                      f"era salito e ora ha perso il {calo:.1f}% dal massimo: proteggo il risultato.")
         elif not pos.get("parziale") and variazione >= cfg["vendita_parziale_da_percento"]:
-            a = analizza(coppia, cfg["minuti_candela"])
+            a = vista(cfg, analizza(coppia, cfg["minuti_candela"]))
             forte = a and a["veloce"] > a["lenta"] and a["crescita_6h"] > 0
             frazione = 0.5 if forte else 0.75
-            motivo = (f"è salito del {variazione:.1f}%: incasso il {frazione:.0%} e lascio correre il resto.")
+            motivo = (f"è sceso del {variazione:.1f}%: vendo il {frazione:.0%} e tengo il resto." if contrario else
+                      f"è salito del {variazione:.1f}%: incasso il {frazione:.0%} e lascio correre il resto.")
         else:
-            a = analizza(coppia, cfg["minuti_candela"])
+            a = vista(cfg, analizza(coppia, cfg["minuti_candela"]))
             # ribasso netto: vendo tutto; ribasso leggero: vendo una parte, una volta sola
             if a and a["veloce"] < a["lenta"] * 0.985:
-                motivo = "l'andamento si è girato nettamente al ribasso."
+                motivo = f"l'andamento si è girato nettamente al {'rialzo' if contrario else 'ribasso'}."
             elif a and a["veloce"] < a["lenta"] * 0.995 and not pos.get("parziale"):
                 frazione = 0.75
-                motivo = "l'andamento sta peggiorando: vendo il 75% e tengo il resto."
+                motivo = f"l'andamento sta {'risalendo' if contrario else 'peggiorando'}: vendo il 75% e tengo il resto."
             elif (cfg["max_ore_ferma"] and ora - pos.get("aperta", 0) >= cfg["max_ore_ferma"] * 3600
                   and variazione < cfg["guadagno_minimo_per_tenere_percento"]):
                 motivo = f"è ferma da oltre {cfg['max_ore_ferma']} ore: libero i soldi per cercare di meglio."
@@ -320,7 +343,7 @@ def acquisti(stato, cfg, monete, adesso, ora):
         except Exception as errore:
             print(f"Analisi saltata per {coppia}: {errore}")
             continue
-        voto = punteggio(a) if a else None
+        voto = punteggio(vista(cfg, a)) if a else None
         if voto is not None:
             candidate.append((voto, coppia, a))
     if not candidate:
@@ -331,11 +354,11 @@ def acquisti(stato, cfg, monete, adesso, ora):
         m = monete.get(coppia)
         if not m or (m["compra"] - m["vendi"]) / m["compra"] > 0.01:
             continue
-        spesa = min(disponibile(stato, cfg), importo(cfg, a, m))
+        spesa = min(disponibile(stato, cfg), importo(cfg, vista(cfg, a), m))
         if len(stato["posizioni"]) >= cfg["max_posizioni"] or spesa < cfg["acquisto_minimo"]:
             break
         compra(stato, cfg, coppia, m, spesa,
-               f"è in salita ({a['crescita_24h']:+.1f}% in 24 ore, {a['crescita_6h']:+.1f}% in 6 ore) "
+               f"è in {'discesa' if cfg.get('al_contrario') else 'salita'} ({a['crescita_24h']:+.1f}% in 24 ore, {a['crescita_6h']:+.1f}% in 6 ore) "
                f"e gli scambi sono {a['spinta_volume']:.1f} volte la media.", adesso, ora)
 
 

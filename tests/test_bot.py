@@ -8,7 +8,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import bot  # noqa: E402
 
-CFG = json.loads((bot.ROOT / "config.json").read_text())
+CFG = dict(json.loads((bot.ROOT / "config.json").read_text()), al_contrario=False)
 SALITA = {"prezzo": 110, "veloce": 108, "lenta": 100, "rsi": 60, "crescita_24h": 5, "crescita_6h": 2, "spinta_volume": 2}
 
 
@@ -94,6 +94,26 @@ class TestBot(unittest.TestCase):
         self.assertEqual(len([o for o in s["operazioni"] if o["tipo"] == "vendita"]), 6)
         self.giro(s, 10)  # scende dal massimo: vende il resto
         self.assertFalse(set(s["posizioni"]) & set(prima))
+
+    def test_al_contrario(self):
+        discesa = {"prezzo": 90, "veloce": 92, "lenta": 100, "rsi": 40, "crescita_24h": -5, "crescita_6h": -2,
+                   "spinta_volume": 2}
+        with mock.patch.dict(CFG, al_contrario=True):
+            s = nuovo()
+            self.giro(s, 10)  # in salita: non compra
+            self.assertFalse(s["posizioni"])
+            self.giro(s, 10, discesa)
+            self.assertEqual(len(s["posizioni"]), 6)
+            self.giro(s, 10.5, discesa)  # sale: vende tutto
+            self.assertFalse(s["posizioni"])
+            self.assertIn("salito", s["operazioni"][0]["motivo"])
+            s = nuovo()
+            self.giro(s, 10, discesa)
+            self.giro(s, 9.6, discesa)  # scende: vende una parte
+            self.assertTrue(all(p["parziale"] for p in s["posizioni"].values()))
+            self.giro(s, 9.9, discesa)  # rimbalza: vende il resto
+            self.assertFalse(s["posizioni"])
+            self.assertEqual(bot.regole(CFG)[0], ["Modalità", "AL CONTRARIO"])
 
     def test_telegram(self):
         s, inviati = nuovo(), []
