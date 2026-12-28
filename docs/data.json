@@ -1,24 +1,13 @@
 {
  "capitale": 50,
- "saldo": 21.392520111224776,
+ "saldo": 24.85712016541646,
  "posizioni": {
-  "PRCL-USD": {
-   "moneta": "PRCL",
-   "quantita": 448.8864751035185,
-   "costo": 1.625,
-   "prezzo_acquisto": 0.0036168109088731038,
-   "prezzo_attuale": 0.0034928913276112495,
-   "massimo": 0.003650093408411439,
-   "aperta": 1798334423.1242118,
-   "commissione_acquisto": 0.0014625000000000003,
-   "parziale": true
-  },
   "SWELL-USD": {
    "moneta": "SWELL",
    "quantita": 10471.23105382852,
    "costo": 4.0,
    "prezzo_acquisto": 0.00038165522080986123,
-   "prezzo_attuale": 0.0003791293130907444,
+   "prezzo_attuale": 0.00037689996347682354,
    "massimo": 0.00038298394880637634,
    "aperta": 1798334423.1242118,
    "commissione_acquisto": 0.0036
@@ -28,7 +17,7 @@
    "quantita": 3.723816623183004,
    "costo": 1.0,
    "prezzo_acquisto": 0.2683,
-   "prezzo_attuale": 0.26579,
+   "prezzo_attuale": 0.26612,
    "massimo": 0.26876,
    "aperta": 1798334423.1242118,
    "commissione_acquisto": 0.0009
@@ -38,7 +27,7 @@
    "quantita": 36.43300155913721,
    "costo": 1.5,
    "prezzo_acquisto": 0.04113440935047379,
-   "prezzo_attuale": 0.04173509359204701,
+   "prezzo_attuale": 0.041597513972504156,
    "massimo": 0.041911709058648536,
    "aperta": 1798336875.0567982,
    "commissione_acquisto": 0.00135
@@ -48,7 +37,7 @@
    "quantita": 371.42459936059845,
    "costo": 0.8650000000000002,
    "prezzo_acquisto": 0.0023267750749081874,
-   "prezzo_attuale": 0.0022637378181090584,
+   "prezzo_attuale": 0.002274315647501071,
    "massimo": 0.0023297412503439823,
    "aperta": 1798414259.7125525,
    "commissione_acquisto": 0.0007785000000000001,
@@ -59,7 +48,7 @@
    "quantita": 24.79268256914817,
    "costo": 1.96,
    "prezzo_acquisto": 0.07898443399734462,
-   "prezzo_attuale": 0.07757511456850588,
+   "prezzo_attuale": 0.07761687104825671,
    "massimo": 0.08010844710589173,
    "aperta": 1798415451.9198527,
    "commissione_acquisto": 0.001764
@@ -69,7 +58,7 @@
    "quantita": 0.6025170427981228,
    "costo": 2.39,
    "prezzo_acquisto": 3.963122750703774,
-   "prezzo_attuale": 3.882029729401898,
+   "prezzo_attuale": 3.88411931569113,
    "massimo": 3.974771906816959,
    "aperta": 1798432843.931285,
    "commissione_acquisto": 0.002151
@@ -79,7 +68,7 @@
    "quantita": 0.04875243981782694,
    "costo": 1.5,
    "prezzo_acquisto": 30.74,
-   "prezzo_attuale": 30.459,
+   "prezzo_attuale": 30.461,
    "massimo": 31.158,
    "aperta": 1798433443.6985312,
    "commissione_acquisto": 0.00135
@@ -89,7 +78,7 @@
    "quantita": 80.59373896903695,
    "costo": 2.5,
    "prezzo_acquisto": 0.030991861550927705,
-   "prezzo_attuale": 0.031003545128068865,
+   "prezzo_attuale": 0.03097537421713049,
    "massimo": 0.03190717589854697,
    "aperta": 1798434643.670812,
    "commissione_acquisto": 0.00225
@@ -99,7 +88,7 @@
    "quantita": 258.69546750634436,
    "costo": 2.5,
    "prezzo_acquisto": 0.00965517495948685,
-   "prezzo_attuale": 0.009485248543647046,
+   "prezzo_attuale": 0.009453852821155687,
    "massimo": 0.00965517495948685,
    "aperta": 1798446041.6224284,
    "commissione_acquisto": 0.00225
@@ -109,24 +98,33 @@
    "quantita": 8.550688412797259,
    "costo": 2.5,
    "prezzo_acquisto": 0.29211098328197527,
-   "prezzo_attuale": 0.29168738855048953,
+   "prezzo_attuale": 0.28815766440311613,
    "massimo": 0.29213397698061055,
    "aperta": 1798447846.6024938,
    "commissione_acquisto": 0.00225
-  },
-  "ICNT-USD": {
-   "moneta": "ICNT",
-   "quantita": 8.509347520376277,
-   "costo": 2.0,
-   "prezzo_acquisto": 0.2348241149177606,
-   "prezzo_attuale": 0.2470241033192759,
-   "massimo": 0.2470241033192759,
-   "aperta": 1798451460.8889325,
-   "commissione_acquisto": 0.0018,
-   "parziale": true
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-28T10:40:46+00:00",
+   "tipo": "vendita",
+   "moneta": "ICNT",
+   "euro": 2.04,
+   "prezzo": 0.23994891138912305,
+   "motivo": "era salito e ora ha perso il 2.9% dal massimo: proteggo il risultato.",
+   "commissione": 0.0018,
+   "dettaglio": "Movimento del prezzo: 0,04 € (+2,18%)\nCommissioni: 0,004 € (-0,18%), di cui 0,002 € all'acquisto e 0,002 € alla vendita\nRisultato finale: 0,04 € (+2,00%)"
+  },
+  {
+   "quando": "2026-12-28T10:40:46+00:00",
+   "tipo": "vendita",
+   "moneta": "PRCL",
+   "euro": 1.42,
+   "prezzo": 0.003176554447579685,
+   "motivo": "il prezzo è sceso del 12.2% dall'acquisto: limito la perdita.",
+   "commissione": 0.0013,
+   "dettaglio": "Movimento del prezzo: -0,20 € (-12,16%)\nCommissioni: 0,003 € (-0,17%), di cui 0,001 € all'acquisto e 0,001 € alla vendita\nRisultato finale: -0,20 € (-12,33%)"
+  },
   {
    "quando": "2026-12-28T10:31:05+00:00",
    "tipo": "vendita",
@@ -1443,7 +1441,7 @@
   "VTHO-USD": 1798437043.6985312,
   "ALEPH-USD": 1798427444.8388484,
   "A8-USD": 1798452076.9521616,
-  "ICNT-USD": 1798451446.6024938,
+  "ICNT-USD": 1798458046.9014485,
   "PRO-USD": 1798428664.8915515,
   "BEAM-USD": 1798430471.9553516,
   "LPT-USD": 1798437043.6985312,
@@ -1451,7 +1449,8 @@
   "TOKEN-USD": 1798446669.935447,
   "MNDE-USD": 1798448478.697384,
   "SPX-EUR": 1798448478.697384,
-  "SENT-USD": 1798455060.8889325
+  "SENT-USD": 1798455060.8889325,
+  "PRCL-USD": 1798458046.9014485
  },
  "storico": [
   [
@@ -2257,15 +2256,19 @@
   [
    "2026-12-28T10:31:05+00:00",
    45.58
+  ],
+  [
+   "2026-12-28T10:40:46+00:00",
+   45.31
   ]
  ],
- "commissioni_totali": 0.2528515112602364,
+ "commissioni_totali": 0.25597246016302144,
  "da_inviare": [],
  "chat": "nXqhNtbbzH1lUg==",
- "valore_totale": 45.58,
+ "valore_totale": 45.31,
  "saldo_minimo": 15,
  "analizzate": 310,
- "ultimo_controllo": "2026-12-28T10:31:05+00:00",
+ "ultimo_controllo": "2026-12-28T10:40:46+00:00",
  "regole": [
   [
    "Soldi di partenza",
