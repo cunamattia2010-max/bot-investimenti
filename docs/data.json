@@ -1,13 +1,13 @@
 {
  "capitale": 50,
- "saldo": 27.137647325749565,
+ "saldo": 28.425349069613524,
  "posizioni": {
   "SWELL-USD": {
    "moneta": "SWELL",
    "quantita": 10471.23105382852,
    "costo": 4.0,
    "prezzo_acquisto": 0.00038165522080986123,
-   "prezzo_attuale": 0.00037951638747450316,
+   "prezzo_attuale": 0.0003743372988428541,
    "massimo": 0.00038298394880637634,
    "aperta": 1798334423.1242118,
    "commissione_acquisto": 0.0036
@@ -17,7 +17,7 @@
    "quantita": 3.723816623183004,
    "costo": 1.0,
    "prezzo_acquisto": 0.2683,
-   "prezzo_attuale": 0.26608,
+   "prezzo_attuale": 0.26585,
    "massimo": 0.26876,
    "aperta": 1798334423.1242118,
    "commissione_acquisto": 0.0009
@@ -27,7 +27,7 @@
    "quantita": 36.43300155913721,
    "costo": 1.5,
    "prezzo_acquisto": 0.04113440935047379,
-   "prezzo_attuale": 0.041828247924884744,
+   "prezzo_attuale": 0.04182751392945341,
    "massimo": 0.041911709058648536,
    "aperta": 1798336875.0567982,
    "commissione_acquisto": 0.00135
@@ -37,7 +37,7 @@
    "quantita": 371.42459936059845,
    "costo": 0.8650000000000002,
    "prezzo_acquisto": 0.0023267750749081874,
-   "prezzo_attuale": 0.00225612849978676,
+   "prezzo_attuale": 0.002264740657999267,
    "massimo": 0.0023297412503439823,
    "aperta": 1798414259.7125525,
    "commissione_acquisto": 0.0007785000000000001,
@@ -48,7 +48,7 @@
    "quantita": 24.79268256914817,
    "costo": 1.96,
    "prezzo_acquisto": 0.07898443399734462,
-   "prezzo_attuale": 0.07763516036818092,
+   "prezzo_attuale": 0.07760012205012365,
    "massimo": 0.08010844710589173,
    "aperta": 1798415451.9198527,
    "commissione_acquisto": 0.001764
@@ -58,27 +58,28 @@
    "quantita": 0.04875243981782694,
    "costo": 1.5,
    "prezzo_acquisto": 30.74,
-   "prezzo_attuale": 30.478,
+   "prezzo_attuale": 30.416,
    "massimo": 31.158,
    "aperta": 1798433443.6985312,
    "commissione_acquisto": 0.00135
   },
   "HYPER-USD": {
    "moneta": "HYPER",
-   "quantita": 80.59373896903695,
-   "costo": 2.5,
+   "quantita": 40.296869484518474,
+   "costo": 1.25,
    "prezzo_acquisto": 0.030991861550927705,
-   "prezzo_attuale": 0.031767197345314926,
-   "massimo": 0.03190717589854697,
+   "prezzo_attuale": 0.03198416492146102,
+   "massimo": 0.03198416492146102,
    "aperta": 1798434643.670812,
-   "commissione_acquisto": 0.00225
+   "commissione_acquisto": 0.001125,
+   "parziale": true
   },
   "DIMO-USD": {
    "moneta": "DIMO",
    "quantita": 258.69546750634436,
    "costo": 2.5,
    "prezzo_acquisto": 0.00965517495948685,
-   "prezzo_attuale": 0.009456080488110401,
+   "prezzo_attuale": 0.009452952639029172,
    "massimo": 0.00965517495948685,
    "aperta": 1798446041.6224284,
    "commissione_acquisto": 0.00225
@@ -88,13 +89,23 @@
    "quantita": 8.550688412797259,
    "costo": 2.5,
    "prezzo_acquisto": 0.29211098328197527,
-   "prezzo_attuale": 0.29191316459475397,
+   "prezzo_attuale": 0.2918166065837658,
    "massimo": 0.29213397698061055,
    "aperta": 1798447846.6024938,
    "commissione_acquisto": 0.00225
   }
  },
  "operazioni": [
+  {
+   "quando": "2026-12-28T11:10:44+00:00",
+   "tipo": "vendita",
+   "moneta": "HYPER",
+   "euro": 1.29,
+   "prezzo": 0.03198416492146102,
+   "motivo": "è salito del 3.2%: incasso il 50% e lascio correre il resto.",
+   "commissione": 0.0012,
+   "dettaglio": "Movimento del prezzo: 0,04 € (+3,20%)\nCommissioni: 0,002 € (-0,18%), di cui 0,001 € all'acquisto e 0,001 € alla vendita\nRisultato finale: 0,04 € (+3,02%)"
+  },
   {
    "quando": "2026-12-28T10:50:44+00:00",
    "tipo": "vendita",
@@ -2269,15 +2280,19 @@
   [
    "2026-12-28T11:01:18+00:00",
    45.38
+  ],
+  [
+   "2026-12-28T11:10:44+00:00",
+   45.34
   ]
  ],
- "commissioni_totali": 0.25802678349832303,
+ "commissioni_totali": 0.2591867590457933,
  "da_inviare": [],
  "chat": "nXqhNtbbzH1lUg==",
- "valore_totale": 45.38,
+ "valore_totale": 45.34,
  "saldo_minimo": 15,
  "analizzate": 310,
- "ultimo_controllo": "2026-12-28T11:01:18+00:00",
+ "ultimo_controllo": "2026-12-28T11:10:44+00:00",
  "regole": [
   [
    "Soldi di partenza",
