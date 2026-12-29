@@ -7,7 +7,7 @@
    "quantita": 10471.23105382852,
    "costo": 4.0,
    "prezzo_acquisto": 0.00038165522080986123,
-   "prezzo_attuale": 0.00037962692528685385,
+   "prezzo_attuale": 0.00037915774168163476,
    "massimo": 0.00038426991482572875,
    "aperta": 1798334423.1242118,
    "commissione_acquisto": 0.0036
@@ -17,7 +17,7 @@
    "quantita": 3.723816623183004,
    "costo": 1.0,
    "prezzo_acquisto": 0.2683,
-   "prezzo_attuale": 0.26716,
+   "prezzo_attuale": 0.26739,
    "massimo": 0.26876,
    "aperta": 1798334423.1242118,
    "commissione_acquisto": 0.0009
@@ -27,7 +27,7 @@
    "quantita": 24.79268256914817,
    "costo": 1.96,
    "prezzo_acquisto": 0.07898443399734462,
-   "prezzo_attuale": 0.07713456711569186,
+   "prezzo_attuale": 0.0772566714010057,
    "massimo": 0.08010844710589173,
    "aperta": 1798415451.9198527,
    "commissione_acquisto": 0.001764
@@ -37,7 +37,7 @@
    "quantita": 8.550688412797259,
    "costo": 2.5,
    "prezzo_acquisto": 0.29211098328197527,
-   "prezzo_attuale": 0.2927452259605747,
+   "prezzo_attuale": 0.29263008219631564,
    "massimo": 0.2944039502547072,
    "aperta": 1798447846.6024938,
    "commissione_acquisto": 0.00225
@@ -47,7 +47,7 @@
    "quantita": 13.201224308146609,
    "costo": 1.5,
    "prezzo_acquisto": 0.1135235615286961,
-   "prezzo_attuale": 0.11292260664026489,
+   "prezzo_attuale": 0.11305351259142316,
    "massimo": 0.11418721090935186,
    "aperta": 1798459841.1540058,
    "commissione_acquisto": 0.00135
@@ -57,8 +57,8 @@
    "quantita": 8.198299965855066,
    "costo": 1.25,
    "prezzo_acquisto": 0.15233341121957164,
-   "prezzo_attuale": 0.16394259069795244,
-   "massimo": 0.1655391115167976,
+   "prezzo_attuale": 0.1656705562689042,
+   "massimo": 0.1656705562689042,
    "aperta": 1798465845.1271605,
    "commissione_acquisto": 0.001125,
    "parziale": true
@@ -68,7 +68,7 @@
    "quantita": 0.01609078421868491,
    "costo": 1.04,
    "prezzo_acquisto": 64.5751,
-   "prezzo_attuale": 64.7283,
+   "prezzo_attuale": 64.7413,
    "massimo": 64.8875,
    "aperta": 1798466478.3920674,
    "commissione_acquisto": 0.000936
@@ -78,8 +78,8 @@
    "quantita": 5.207687747843506,
    "costo": 0.51,
    "prezzo_acquisto": 0.097844,
-   "prezzo_attuale": 0.104172,
-   "massimo": 0.104562,
+   "prezzo_attuale": 0.104624,
+   "massimo": 0.104624,
    "aperta": 1798468268.2805402,
    "commissione_acquisto": 0.000459,
    "parziale": true
@@ -89,7 +89,7 @@
    "quantita": 12.224415589684753,
    "costo": 0.75,
    "prezzo_acquisto": 0.061297408821105355,
-   "prezzo_attuale": 0.06201782295076934,
+   "prezzo_attuale": 0.06200438555937779,
    "massimo": 0.06201782295076934,
    "aperta": 1798473680.8709228,
    "commissione_acquisto": 0.000675
@@ -99,7 +99,7 @@
    "quantita": 84.99488739476742,
    "costo": 0.81,
    "prezzo_acquisto": 0.009521407990591934,
-   "prezzo_attuale": 0.0095112948416931,
+   "prezzo_attuale": 0.009511758875767024,
    "massimo": 0.009605641232098805,
    "aperta": 1798491058.2782805,
    "commissione_acquisto": 0.000729
@@ -109,8 +109,8 @@
    "quantita": 0.04133618481109573,
    "costo": 1.405,
    "prezzo_acquisto": 33.959,
-   "prezzo_attuale": 35.231,
-   "massimo": 35.231,
+   "prezzo_attuale": 35.311,
+   "massimo": 35.311,
    "aperta": 1798495859.334453,
    "commissione_acquisto": 0.0012645,
    "parziale": true
@@ -120,7 +120,7 @@
    "quantita": 1.3804003947553924,
    "costo": 0.98,
    "prezzo_acquisto": 0.7093,
-   "prezzo_attuale": 0.7173,
+   "prezzo_attuale": 0.7159,
    "massimo": 0.7242,
    "aperta": 1798496447.6301482,
    "commissione_acquisto": 0.000882
@@ -130,7 +130,7 @@
    "quantita": 51.95194896023868,
    "costo": 3.35,
    "prezzo_acquisto": 0.06442462827644076,
-   "prezzo_attuale": 0.06379607045684758,
+   "prezzo_attuale": 0.06385863943109828,
    "massimo": 0.06508700687772588,
    "aperta": 1798498245.9869883,
    "commissione_acquisto": 0.003015
@@ -140,7 +140,7 @@
    "quantita": 392.9820869478869,
    "costo": 1.29,
    "prezzo_acquisto": 0.003279638036455621,
-   "prezzo_attuale": 0.0032526716163707482,
+   "prezzo_attuale": 0.0032657632608077067,
    "massimo": 0.0033208667630118087,
    "aperta": 1798500660.6193879,
    "commissione_acquisto": 0.001161
@@ -150,8 +150,8 @@
    "quantita": 382.7197580645161,
    "costo": 0.95,
    "prezzo_acquisto": 0.00248,
-   "prezzo_attuale": 0.0024802,
-   "massimo": 0.002481,
+   "prezzo_attuale": 0.0024857,
+   "massimo": 0.0024857,
    "aperta": 1798501845.822391,
    "commissione_acquisto": 0.000855
   },
@@ -160,7 +160,7 @@
    "quantita": 2.481704056068107,
    "costo": 0.65,
    "prezzo_acquisto": 0.2616810809540691,
-   "prezzo_attuale": 0.2630380786457594,
+   "prezzo_attuale": 0.26163753712474225,
    "massimo": 0.26486599044480325,
    "aperta": 1798502485.1959138,
    "commissione_acquisto": 0.000585
@@ -170,7 +170,7 @@
    "quantita": 2.299698493536194,
    "costo": 3.29,
    "prezzo_acquisto": 1.4293347624651418,
-   "prezzo_attuale": 1.4406138801811499,
+   "prezzo_attuale": 1.4378741657837664,
    "massimo": 1.4468855919117265,
    "aperta": 1798503047.7795596,
    "commissione_acquisto": 0.0029609999999999997
@@ -180,7 +180,7 @@
    "quantita": 8.537984407048622,
    "costo": 0.53,
    "prezzo_acquisto": 0.06201967288237806,
-   "prezzo_attuale": 0.061396453348861554,
+   "prezzo_attuale": 0.06169282740517203,
    "massimo": 0.06257179277436946,
    "aperta": 1798506644.6755822,
    "commissione_acquisto": 0.000477
@@ -190,7 +190,7 @@
    "quantita": 38.71303133824243,
    "costo": 1.3,
    "prezzo_acquisto": 0.033550201446430235,
-   "prezzo_attuale": 0.03350468199076806,
+   "prezzo_attuale": 0.033522813569671975,
    "massimo": 0.03360502905777941,
    "aperta": 1798511463.3432362,
    "commissione_acquisto": 0.00117
@@ -200,7 +200,7 @@
    "quantita": 21.9130504858079,
    "costo": 1.45,
    "prezzo_acquisto": 0.06611106020762626,
-   "prezzo_attuale": 0.06553954226186869,
+   "prezzo_attuale": 0.06586506269321178,
    "massimo": 0.06620627093109521,
    "aperta": 1798516874.9543235,
    "commissione_acquisto": 0.001305
@@ -3407,15 +3407,19 @@
   [
    "2026-12-29T04:20:44+00:00",
    45.59
+  ],
+  [
+   "2026-12-29T04:31:02+00:00",
+   45.62
   ]
  ],
  "commissioni_totali": 0.3402183980082345,
  "da_inviare": [],
  "chat": "nXqhNtbbzH1lUg==",
- "valore_totale": 45.59,
+ "valore_totale": 45.62,
  "saldo_minimo": 15,
  "analizzate": 310,
- "ultimo_controllo": "2026-12-29T04:20:44+00:00",
+ "ultimo_controllo": "2026-12-29T04:31:02+00:00",
  "regole": [
   [
    "Soldi di partenza",
