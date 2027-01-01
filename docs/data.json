@@ -1,13 +1,13 @@
 {
  "capitale": 50,
- "saldo": 15.00643086506686,
+ "saldo": 15.00587571931312,
  "posizioni": {
   "TRX-EUR": {
    "moneta": "TRX",
    "quantita": 3.723816623183004,
    "costo": 1.0,
    "prezzo_acquisto": 0.2683,
-   "prezzo_attuale": 0.27209,
+   "prezzo_attuale": 0.27215,
    "massimo": 0.27244,
    "aperta": 1798334423.1242118,
    "commissione_acquisto": 0.0009
@@ -17,7 +17,7 @@
    "quantita": 131.15657233170464,
    "costo": 1.87,
    "prezzo_acquisto": 0.014244936161299555,
-   "prezzo_attuale": 0.014111768155392328,
+   "prezzo_attuale": 0.014139190077725274,
    "massimo": 0.014244936161299555,
    "aperta": 1798729273.2452328,
    "commissione_acquisto": 0.001683
@@ -27,7 +27,7 @@
    "quantita": 268.87673717029355,
    "costo": 2.0,
    "prezzo_acquisto": 0.00743165816808628,
-   "prezzo_attuale": 0.007379075443291395,
+   "prezzo_attuale": 0.007404082801547105,
    "massimo": 0.007458704202142598,
    "aperta": 1798729839.6241667,
    "commissione_acquisto": 0.0018
@@ -37,7 +37,7 @@
    "quantita": 0.7971850093031687,
    "costo": 0.625,
    "prezzo_acquisto": 0.7833031137224093,
-   "prezzo_attuale": 0.7890233605986943,
+   "prezzo_attuale": 0.7890607007669004,
    "massimo": 0.7958965006615885,
    "aperta": 1798732873.8623168,
    "commissione_acquisto": 0.0005625000000000001,
@@ -48,7 +48,7 @@
    "quantita": 329.97147059936003,
    "costo": 1.5,
    "prezzo_acquisto": 0.004541756283589769,
-   "prezzo_attuale": 0.0045236074880478025,
+   "prezzo_attuale": 0.00452382156569485,
    "massimo": 0.004580846721779271,
    "aperta": 1798741861.3199189,
    "commissione_acquisto": 0.00135
@@ -58,7 +58,7 @@
    "quantita": 317.3465830788832,
    "costo": 1.125,
    "prezzo_acquisto": 0.003541829532541741,
-   "prezzo_attuale": 0.003486620259545574,
+   "prezzo_attuale": 0.0035281919812331915,
    "massimo": 0.0035430637964083906,
    "aperta": 1798752660.3949168,
    "commissione_acquisto": 0.0010125,
@@ -69,7 +69,7 @@
    "quantita": 1.153961653961654,
    "costo": 0.5,
    "prezzo_acquisto": 0.4329,
-   "prezzo_attuale": 0.4304,
+   "prezzo_attuale": 0.4313,
    "massimo": 0.434,
    "aperta": 1798752660.3949168,
    "commissione_acquisto": 0.00045
@@ -79,7 +79,7 @@
    "quantita": 84.67563040330012,
    "costo": 1.0,
    "prezzo_acquisto": 0.011799144514677997,
-   "prezzo_attuale": 0.011598264062646673,
+   "prezzo_attuale": 0.011598812945167299,
    "massimo": 0.011799144514677997,
    "aperta": 1798753241.8569293,
    "commissione_acquisto": 0.0009
@@ -89,7 +89,7 @@
    "quantita": 3.037306339023111,
    "costo": 1.07,
    "prezzo_acquisto": 0.35196877781641034,
-   "prezzo_attuale": 0.345618880447556,
+   "prezzo_attuale": 0.3456932781865977,
    "massimo": 0.35196877781641034,
    "aperta": 1798763455.728778,
    "commissione_acquisto": 0.000963
@@ -99,7 +99,7 @@
    "quantita": 48.150822725239884,
    "costo": 4.79,
    "prezzo_acquisto": 0.09938955824925955,
-   "prezzo_attuale": 0.0966079444040733,
+   "prezzo_attuale": 0.09657458072006428,
    "massimo": 0.1002718897510863,
    "aperta": 1798765837.3134832,
    "commissione_acquisto": 0.004311
@@ -109,7 +109,7 @@
    "quantita": 12.270415612544005,
    "costo": 0.65,
    "prezzo_acquisto": 0.052925265166740176,
-   "prezzo_attuale": 0.05253833434755729,
+   "prezzo_attuale": 0.052635659726638195,
    "massimo": 0.053115185822084306,
    "aperta": 1798769444.958779,
    "commissione_acquisto": 0.000585
@@ -119,7 +119,7 @@
    "quantita": 1012.7637361812492,
    "costo": 0.92,
    "prezzo_acquisto": 0.0009075877889011425,
-   "prezzo_attuale": 0.0008961863891415458,
+   "prezzo_attuale": 0.0008962288007508665,
    "massimo": 0.0009088392955898678,
    "aperta": 1798770040.942522,
    "commissione_acquisto": 0.000828
@@ -129,7 +129,7 @@
    "quantita": 10.156118704930025,
    "costo": 1.91,
    "prezzo_acquisto": 0.1878947120885535,
-   "prezzo_attuale": 0.1872033790651229,
+   "prezzo_attuale": 0.18616900908719058,
    "massimo": 0.18921717097504032,
    "aperta": 1798771238.8869834,
    "commissione_acquisto": 0.001719
@@ -139,7 +139,7 @@
    "quantita": 18.36712758415879,
    "costo": 2.72,
    "prezzo_acquisto": 0.14795737589060057,
-   "prezzo_attuale": 0.14538134757185076,
+   "prezzo_attuale": 0.1452933886508283,
    "massimo": 0.15231822721539767,
    "aperta": 1798782037.7658737,
    "commissione_acquisto": 0.002448
@@ -149,7 +149,7 @@
    "quantita": 917.7541492907496,
    "costo": 1.19,
    "prezzo_acquisto": 0.0012954765728041841,
-   "prezzo_attuale": 0.0012612993624955089,
+   "prezzo_attuale": 0.001255668711316558,
    "massimo": 0.0013002058621495922,
    "aperta": 1798782659.3735933,
    "commissione_acquisto": 0.001071
@@ -159,7 +159,7 @@
    "quantita": 214.12917166896392,
    "costo": 1.36,
    "prezzo_acquisto": 0.006345590324799927,
-   "prezzo_attuale": 0.006343482282505608,
+   "prezzo_attuale": 0.006266014483133307,
    "massimo": 0.0064886939537096636,
    "aperta": 1798791652.0905054,
    "commissione_acquisto": 0.001224
@@ -169,7 +169,7 @@
    "quantita": 736.857588234635,
    "costo": 0.64,
    "prezzo_acquisto": 0.0008677714801471113,
-   "prezzo_attuale": 0.0008648909914254919,
+   "prezzo_attuale": 0.000864931921994487,
    "massimo": 0.0008719015240660091,
    "aperta": 1798792255.2906709,
    "commissione_acquisto": 0.000576
@@ -179,7 +179,7 @@
    "quantita": 26.212014078083918,
    "costo": 0.63,
    "prezzo_acquisto": 0.02401314901346227,
-   "prezzo_attuale": 0.023352066251942135,
+   "prezzo_attuale": 0.023352953247992775,
    "massimo": 0.02411132657543025,
    "aperta": 1798794647.9201386,
    "commissione_acquisto": 0.000567
@@ -189,7 +189,7 @@
    "quantita": 256.9225292432712,
    "costo": 1.03,
    "prezzo_acquisto": 0.004005382490321065,
-   "prezzo_attuale": 0.003952703566076151,
+   "prezzo_attuale": 0.0039538390162226055,
    "massimo": 0.004005382490321065,
    "aperta": 1798795855.4338436,
    "commissione_acquisto": 0.0009270000000000001
@@ -199,33 +199,73 @@
    "quantita": 0.27751660561169034,
    "costo": 0.69,
    "prezzo_acquisto": 2.4841,
-   "prezzo_attuale": 2.5226,
+   "prezzo_attuale": 2.5392,
    "massimo": 2.556,
    "aperta": 1798796453.8098204,
    "commissione_acquisto": 0.0006209999999999999
-  },
-  "SPELL-USD": {
-   "moneta": "SPELL",
-   "quantita": 51308.371534081496,
-   "costo": 2.59,
-   "prezzo_acquisto": 5.043366068013181e-05,
-   "prezzo_attuale": 4.901997296796456e-05,
-   "massimo": 5.043366068013181e-05,
-   "aperta": 1798799453.7926216,
-   "commissione_acquisto": 0.0023309999999999997
   },
   "ATH-USD": {
    "moneta": "ATH",
    "quantita": 264.18025952988876,
    "costo": 0.74,
    "prezzo_acquisto": 0.002798596690440276,
-   "prezzo_attuale": 0.002780577938451674,
+   "prezzo_attuale": 0.0027797318677257035,
    "massimo": 0.002798596690440276,
    "aperta": 1798804865.678241,
    "commissione_acquisto": 0.0006659999999999999
+  },
+  "TIA-EUR": {
+   "moneta": "TIA",
+   "quantita": 5.9470238095238095,
+   "costo": 1.5,
+   "prezzo_acquisto": 0.252,
+   "prezzo_attuale": 0.2506,
+   "massimo": 0.252,
+   "aperta": 1798805438.943217,
+   "commissione_acquisto": 0.00135
+  },
+  "COOKIE-USD": {
+   "moneta": "COOKIE",
+   "quantita": 157.8707331041621,
+   "costo": 0.98,
+   "prezzo_acquisto": 0.006202023521066341,
+   "prezzo_attuale": 0.006184951121100108,
+   "massimo": 0.006202023521066341,
+   "aperta": 1798805438.943217,
+   "commissione_acquisto": 0.000882
   }
  },
  "operazioni": [
+  {
+   "quando": "2027-01-01T12:10:38+00:00",
+   "tipo": "acquisto",
+   "moneta": "COOKIE",
+   "euro": 0.98,
+   "prezzo": 0.006202023521066341,
+   "motivo": "è in salita (+4.3% in 24 ore, +3.3% in 6 ore) e gli scambi sono 2.3 volte la media.",
+   "commissione": 0.0009,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2027-01-01T12:10:38+00:00",
+   "tipo": "acquisto",
+   "moneta": "TIA",
+   "euro": 1.5,
+   "prezzo": 0.252,
+   "motivo": "è in salita (+3.6% in 24 ore, +5.5% in 6 ore) e gli scambi sono 0.6 volte la media.",
+   "commissione": 0.0014,
+   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2027-01-01T12:10:38+00:00",
+   "tipo": "vendita",
+   "moneta": "SPELL",
+   "euro": 2.48,
+   "prezzo": 4.836790353258644e-05,
+   "motivo": "il prezzo è sceso del 4.1% dall'acquisto: limito la perdita.",
+   "commissione": 0.0022,
+   "dettaglio": "Movimento del prezzo: -0,11 € (-4,09%)\nCommissioni: 0,005 € (-0,18%), di cui 0,002 € all'acquisto e 0,002 € alla vendita\nRisultato finale: -0,11 € (-4,27%)"
+  },
   {
    "quando": "2027-01-01T12:01:05+00:00",
    "tipo": "acquisto",
@@ -2195,36 +2235,6 @@
    "motivo": "è in salita (+6.5% in 24 ore, +5.8% in 6 ore) e gli scambi sono 3.6 volte la media.",
    "commissione": 0.0009,
    "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
-  },
-  {
-   "quando": "2026-12-31T05:31:02+00:00",
-   "tipo": "vendita",
-   "moneta": "POL",
-   "euro": 0.97,
-   "prezzo": 0.0541,
-   "motivo": "era salito e ora ha perso il 2.2% dal massimo: proteggo il risultato.",
-   "commissione": 0.0009,
-   "dettaglio": "Movimento del prezzo: 0,01 € (+1,31%)\nCommissioni: 0,002 € (-0,18%), di cui 0,001 € all'acquisto e 0,001 € alla vendita\nRisultato finale: 0,01 € (+1,13%)"
-  },
-  {
-   "quando": "2026-12-31T05:10:58+00:00",
-   "tipo": "acquisto",
-   "moneta": "TURBO",
-   "euro": 0.93,
-   "prezzo": 0.00045171211802112694,
-   "motivo": "è in salita (+8.4% in 24 ore, +8.6% in 6 ore) e gli scambi sono 5.4 volte la media.",
-   "commissione": 0.0008,
-   "dettaglio": "Commissione: 0,001 € (0,09%), inclusa nell'importo"
-  },
-  {
-   "quando": "2026-12-31T05:10:58+00:00",
-   "tipo": "vendita",
-   "moneta": "ZEN",
-   "euro": 0.93,
-   "prezzo": 3.6464370448965853,
-   "motivo": "è salito del 3.2%: incasso il 50% e lascio correre il resto.",
-   "commissione": 0.0008,
-   "dettaglio": "Movimento del prezzo: 0,03 € (+3,23%)\nCommissioni: 0,002 € (-0,18%), di cui 0,001 € all'acquisto e 0,001 € alla vendita\nRisultato finale: 0,03 € (+3,05%)"
   }
  ],
  "pause": {
@@ -2366,7 +2376,7 @@
   "GOMINING-USD": 1798762838.3683088,
   "ZORA-USD": 1798772464.4133043,
   "OFC-USD": 1798773044.958779,
-  "SPELL-USD": 1798798247.9201386,
+  "SPELL-USD": 1798809038.943217,
   "AVT-USD": 1798775441.8996053,
   "ALLO-USD": 1798786259.3735933,
   "2Z-USD": 1798795252.0905054,
@@ -5513,15 +5523,19 @@
   [
    "2027-01-01T12:01:05+00:00",
    45.12
+  ],
+  [
+   "2027-01-01T12:10:38+00:00",
+   45.06
   ]
  ],
- "commissioni_totali": 0.965046075246281,
+ "commissioni_totali": 0.9695115857745782,
  "da_inviare": [],
  "chat": "nXqhNtbbzH1lUg==",
- "valore_totale": 45.12,
+ "valore_totale": 45.06,
  "saldo_minimo": 15,
  "analizzate": 310,
- "ultimo_controllo": "2027-01-01T12:01:05+00:00",
+ "ultimo_controllo": "2027-01-01T12:10:38+00:00",
  "regole": [
   [
    "Soldi di partenza",
