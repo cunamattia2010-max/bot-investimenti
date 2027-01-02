@@ -1,33 +1,23 @@
 {
  "capitale": 50,
- "saldo": 15.486715229857237,
+ "saldo": 19.67716145759923,
  "posizioni": {
   "WMTX-USD": {
    "moneta": "WMTX",
    "quantita": 131.15657233170464,
    "costo": 1.87,
    "prezzo_acquisto": 0.014244936161299555,
-   "prezzo_attuale": 0.013890899568800227,
+   "prezzo_attuale": 0.013920849953271378,
    "massimo": 0.014244936161299555,
    "aperta": 1798729273.2452328,
    "commissione_acquisto": 0.001683
-  },
-  "PROMPT-USD": {
-   "moneta": "PROMPT",
-   "quantita": 268.87673717029355,
-   "costo": 2.0,
-   "prezzo_acquisto": 0.00743165816808628,
-   "prezzo_attuale": 0.00715218706101597,
-   "massimo": 0.007458704202142598,
-   "aperta": 1798729839.6241667,
-   "commissione_acquisto": 0.0018
   },
   "MLN-USD": {
    "moneta": "MLN",
    "quantita": 0.7971850093031687,
    "costo": 0.625,
    "prezzo_acquisto": 0.7833031137224093,
-   "prezzo_attuale": 0.7690829629387367,
+   "prezzo_attuale": 0.7693808057783647,
    "massimo": 0.7976505050484621,
    "aperta": 1798732873.8623168,
    "commissione_acquisto": 0.0005625000000000001,
@@ -38,7 +28,7 @@
    "quantita": 7.394352620380143,
    "costo": 2.5,
    "prezzo_acquisto": 0.33779157260038684,
-   "prezzo_attuale": 0.33671324566688354,
+   "prezzo_attuale": 0.3402162078523269,
    "massimo": 0.34782073998107366,
    "aperta": 1798883437.7819388,
    "commissione_acquisto": 0.00225
@@ -48,27 +38,28 @@
    "quantita": 12.850640955378921,
    "costo": 1.0,
    "prezzo_acquisto": 0.07774709475341808,
-   "prezzo_attuale": 0.07624447622721878,
+   "prezzo_attuale": 0.07627400343351481,
    "massimo": 0.07774709475341808,
    "aperta": 1798884639.672478,
    "commissione_acquisto": 0.0009
   },
   "SPK-USD": {
    "moneta": "SPK",
-   "quantita": 172.61499899190383,
-   "costo": 2.44,
+   "quantita": 43.15374974797595,
+   "costo": 0.6099999999999999,
    "prezzo_acquisto": 0.014122781995985994,
-   "prezzo_attuale": 0.013711677633947216,
+   "prezzo_attuale": 0.013783395471213144,
    "massimo": 0.014122781995985994,
    "aperta": 1798885854.5698245,
-   "commissione_acquisto": 0.002196
+   "commissione_acquisto": 0.000549,
+   "parziale": true
   },
   "ALLO-USD": {
    "moneta": "ALLO",
    "quantita": 12.715542314306662,
    "costo": 2.0,
    "prezzo_acquisto": 0.15714626640436416,
-   "prezzo_attuale": 0.1524292086484386,
+   "prezzo_attuale": 0.1522938550570814,
    "massimo": 0.15714626640436416,
    "aperta": 1798892438.748419,
    "commissione_acquisto": 0.0018
@@ -78,7 +69,7 @@
    "quantita": 26.884053501298304,
    "costo": 1.47,
    "prezzo_acquisto": 0.05463004304499965,
-   "prezzo_attuale": 0.05462290834188807,
+   "prezzo_attuale": 0.05549787563259474,
    "massimo": 0.0556791140278882,
    "aperta": 1798894238.4162228,
    "commissione_acquisto": 0.001323
@@ -88,27 +79,28 @@
    "quantita": 18554429.293438103,
    "costo": 0.87,
    "prezzo_acquisto": 4.6846873393589336e-08,
-   "prezzo_attuale": 4.646740466584229e-08,
+   "prezzo_attuale": 4.648540010251525e-08,
    "massimo": 4.6846873393589336e-08,
    "aperta": 1798895438.8020747,
    "commissione_acquisto": 0.000783
   },
   "SD-USD": {
    "moneta": "SD",
-   "quantita": 260.83462756447767,
-   "costo": 6.19,
+   "quantita": 65.2086568911194,
+   "costo": 1.5475000000000003,
    "prezzo_acquisto": 0.02371015327890552,
-   "prezzo_attuale": 0.0233285337710147,
+   "prezzo_attuale": 0.02305296372430858,
    "massimo": 0.024276489313012135,
    "aperta": 1798896039.7802856,
-   "commissione_acquisto": 0.005571
+   "commissione_acquisto": 0.0013927499999999999,
+   "parziale": true
   },
   "XDC-USD": {
    "moneta": "XDC",
    "quantita": 44.84795972584052,
    "costo": 0.96,
    "prezzo_acquisto": 0.02138639094985105,
-   "prezzo_attuale": 0.021169221925624437,
+   "prezzo_attuale": 0.021195445083477465,
    "massimo": 0.02138639094985105,
    "aperta": 1798898465.323539,
    "commissione_acquisto": 0.0008639999999999999
@@ -118,7 +110,7 @@
    "quantita": 16.645696519019317,
    "costo": 0.65,
    "prezzo_acquisto": 0.03901398774499948,
-   "prezzo_attuale": 0.037739119103711416,
+   "prezzo_attuale": 0.03808672159011591,
    "massimo": 0.03901398774499948,
    "aperta": 1798899638.8416812,
    "commissione_acquisto": 0.000585
@@ -128,7 +120,7 @@
    "quantita": 103.81843776312247,
    "costo": 2.87,
    "prezzo_acquisto": 0.027619535236529442,
-   "prezzo_attuale": 0.02654426783676717,
+   "prezzo_attuale": 0.026695901201730186,
    "massimo": 0.027619535236529442,
    "aperta": 1798900257.4613545,
    "commissione_acquisto": 0.002583
@@ -138,13 +130,63 @@
    "quantita": 18328.13460709191,
    "costo": 2.12,
    "prezzo_acquisto": 0.00011556506133365167,
-   "prezzo_attuale": 0.00011356064711703294,
+   "prezzo_attuale": 0.00011360462576073879,
    "massimo": 0.00011556506133365167,
    "aperta": 1798903239.6900625,
    "commissione_acquisto": 0.001908
+  },
+  "MDT-USD": {
+   "moneta": "MDT",
+   "quantita": 1741.2366135459374,
+   "costo": 4.0,
+   "prezzo_acquisto": 0.0022951504516445587,
+   "prezzo_attuale": 0.002285666358869168,
+   "massimo": 0.0022951504516445587,
+   "aperta": 1798905669.1194236,
+   "commissione_acquisto": 0.0036
   }
  },
  "operazioni": [
+  {
+   "quando": "2027-01-02T16:01:09+00:00",
+   "tipo": "acquisto",
+   "moneta": "MDT",
+   "euro": 4.0,
+   "prezzo": 0.0022951504516445587,
+   "motivo": "è in salita (+3.0% in 24 ore, +1.3% in 6 ore) e gli scambi sono 2.6 volte la media.",
+   "commissione": 0.0036,
+   "dettaglio": "Commissione: 0,004 € (0,09%), inclusa nell'importo"
+  },
+  {
+   "quando": "2027-01-02T16:01:09+00:00",
+   "tipo": "vendita",
+   "moneta": "SD",
+   "euro": 4.51,
+   "prezzo": 0.02305296372430858,
+   "motivo": "l'andamento sta peggiorando: vendo il 75% e tengo il resto.",
+   "commissione": 0.0041,
+   "dettaglio": "Movimento del prezzo: -0,13 € (-2,77%)\nCommissioni: 0,008 € (-0,18%), di cui 0,004 € all'acquisto e 0,004 € alla vendita\nRisultato finale: -0,14 € (-2,95%)"
+  },
+  {
+   "quando": "2027-01-02T16:01:09+00:00",
+   "tipo": "vendita",
+   "moneta": "SPK",
+   "euro": 1.78,
+   "prezzo": 0.013783395471213144,
+   "motivo": "l'andamento sta peggiorando: vendo il 75% e tengo il resto.",
+   "commissione": 0.0016,
+   "dettaglio": "Movimento del prezzo: -0,04 € (-2,40%)\nCommissioni: 0,003 € (-0,18%), di cui 0,002 € all'acquisto e 0,002 € alla vendita\nRisultato finale: -0,05 € (-2,58%)"
+  },
+  {
+   "quando": "2027-01-02T16:01:09+00:00",
+   "tipo": "vendita",
+   "moneta": "PROMPT",
+   "euro": 1.9,
+   "prezzo": 0.007080011040103496,
+   "motivo": "il prezzo è sceso del 4.7% dall'acquisto: limito la perdita.",
+   "commissione": 0.0017,
+   "dettaglio": "Movimento del prezzo: -0,09 € (-4,73%)\nCommissioni: 0,004 € (-0,18%), di cui 0,002 € all'acquisto e 0,002 € alla vendita\nRisultato finale: -0,10 € (-4,90%)"
+  },
   {
    "quando": "2027-01-02T15:50:38+00:00",
    "tipo": "vendita",
@@ -2104,46 +2146,6 @@
    "motivo": "era salito e ora ha perso il 2.7% dal massimo: proteggo il risultato.",
    "commissione": 0.0008,
    "dettaglio": "Movimento del prezzo: 0,04 € (+4,36%)\nCommissioni: 0,002 € (-0,18%), di cui 0,001 € all'acquisto e 0,001 € alla vendita\nRisultato finale: 0,04 € (+4,18%)"
-  },
-  {
-   "quando": "2027-01-01T02:50:41+00:00",
-   "tipo": "acquisto",
-   "moneta": "C98",
-   "euro": 1.91,
-   "prezzo": 0.008727145057861254,
-   "motivo": "è in salita (+24.1% in 24 ore, +20.7% in 6 ore) e gli scambi sono 9.9 volte la media.",
-   "commissione": 0.0017,
-   "dettaglio": "Commissione: 0,002 € (0,09%), inclusa nell'importo"
-  },
-  {
-   "quando": "2027-01-01T02:50:41+00:00",
-   "tipo": "vendita",
-   "moneta": "AVT",
-   "euro": 1.91,
-   "prezzo": 0.14685794592908163,
-   "motivo": "il prezzo è sceso del 4.2% dall'acquisto: limito la perdita.",
-   "commissione": 0.0017,
-   "dettaglio": "Movimento del prezzo: -0,08 € (-4,17%)\nCommissioni: 0,004 € (-0,18%), di cui 0,002 € all'acquisto e 0,002 € alla vendita\nRisultato finale: -0,09 € (-4,35%)"
-  },
-  {
-   "quando": "2027-01-01T02:40:38+00:00",
-   "tipo": "acquisto",
-   "moneta": "XTZ",
-   "euro": 1.91,
-   "prezzo": 0.1878947120885535,
-   "motivo": "è in salita (+2.4% in 24 ore, +2.8% in 6 ore) e gli scambi sono 0.8 volte la media.",
-   "commissione": 0.0017,
-   "dettaglio": "Commissione: 0,002 € (0,09%), inclusa nell'importo"
-  },
-  {
-   "quando": "2027-01-01T02:40:38+00:00",
-   "tipo": "vendita",
-   "moneta": "SPELL",
-   "euro": 0.96,
-   "prezzo": 5.02240941325019e-05,
-   "motivo": "è salito del 4.5%: la somma è piccola, vendo tutto.",
-   "commissione": 0.0009,
-   "dettaglio": "Movimento del prezzo: 0,04 € (+4,47%)\nCommissioni: 0,002 € (-0,18%), di cui 0,001 € all'acquisto e 0,001 € alla vendita\nRisultato finale: 0,04 € (+4,29%)"
   }
  ],
  "pause": {
@@ -2310,7 +2312,8 @@
   "ALEO-USD": 1798885854.9862592,
   "MOG-USD": 1798893638.966615,
   "HFT-USD": 1798896038.748419,
-  "IMU-USD": 1798903238.8416812
+  "IMU-USD": 1798903238.8416812,
+  "PROMPT-USD": 1798909269.1194236
  },
  "storico": [
   [
@@ -6120,15 +6123,19 @@
   [
    "2027-01-02T15:50:38+00:00",
    42.45
+  ],
+  [
+   "2027-01-02T16:01:09+00:00",
+   42.42
   ]
  ],
- "commissioni_totali": 1.2326470004072374,
+ "commissioni_totali": 1.2436250422498636,
  "da_inviare": [],
  "chat": "nXqhNtbbzH1lUg==",
- "valore_totale": 42.45,
+ "valore_totale": 42.42,
  "saldo_minimo": 15,
  "analizzate": 310,
- "ultimo_controllo": "2027-01-02T15:50:38+00:00",
+ "ultimo_controllo": "2027-01-02T16:01:09+00:00",
  "regole": [
   [
    "Soldi di partenza",
